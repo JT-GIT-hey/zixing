@@ -26,13 +26,13 @@ export function Header({ activeView, onNavigate }: HeaderProps) {
   };
 
   return (
-    <header className="no-print sticky top-0 z-40 border-b border-[#E2DFD7] bg-[#FAF9F6]/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-8 px-4 sm:px-6 lg:px-10">
-        {/* Zone 1: Single-line Brand Wordmark */}
+    <header className="no-print sticky top-0 z-40 border-b border-[#E5E5E0] bg-white/95 backdrop-blur-xs">
+      <div className="flex h-14 items-stretch justify-between gap-8">
+        {/* Zone 1: Flush Brand Wordmark Cell */}
         <button
           type="button"
           onClick={() => handleSelect('overview')}
-          className="font-editorial text-xl font-semibold tracking-tight text-[#111110] whitespace-nowrap shrink-0 cursor-pointer hover:text-[#C8281E] transition-colors"
+          className="flex items-center border-r border-[#E5E5E0] px-6 font-editorial text-lg font-semibold tracking-[-0.03em] text-[#0B0B0A] whitespace-nowrap shrink-0 cursor-pointer transition-colors hover:text-[#D93025] lg:px-8"
         >
           Zixing
         </button>
@@ -40,7 +40,7 @@ export function Header({ activeView, onNavigate }: HeaderProps) {
         {/* Zone 2: 5 clean single-line navigation links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-7 text-sm font-medium"
+          className="hidden md:flex items-center gap-8 text-[13px] font-medium"
         >
           {NAV_ITEMS.map((item) => {
             const active = activeView === item.id;
@@ -50,10 +50,10 @@ export function Header({ activeView, onNavigate }: HeaderProps) {
                 type="button"
                 onClick={() => handleSelect(item.id)}
                 aria-current={active ? 'page' : undefined}
-                className={`relative py-1 whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+                className={`relative flex h-full items-center whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
                   active
-                    ? 'text-[#111110] after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[1.5px] after:bg-[#C8281E]'
-                    : 'text-[#5C5B57] hover:text-[#111110]'
+                    ? 'text-[#0B0B0A] after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[2px] after:bg-[#D93025]'
+                    : 'text-[#555550] hover:text-[#0B0B0A]'
                 }`}
               >
                 {item.label}
@@ -62,12 +62,12 @@ export function Header({ activeView, onNavigate }: HeaderProps) {
           })}
         </nav>
 
-        {/* Zone 3: 1 primary action */}
-        <div className="flex items-center gap-3 shrink-0">
+        {/* Zone 3: Flush Primary Action Cell */}
+        <div className="flex items-stretch shrink-0">
           <button
             type="button"
             onClick={() => handleSelect('practice')}
-            className="hidden sm:inline-flex items-center justify-center bg-[#111110] px-4 py-2 text-xs font-medium tracking-wide text-white whitespace-nowrap shrink-0 cursor-pointer transition-colors hover:bg-[#C8281E]"
+            className="hidden sm:inline-flex items-center justify-center border-l border-[#E5E5E0] bg-[#0B0B0A] px-6 text-xs font-semibold tracking-wide text-white whitespace-nowrap shrink-0 cursor-pointer transition-colors hover:bg-[#D93025]"
           >
             Start Practice
           </button>
@@ -77,7 +77,7 @@ export function Header({ activeView, onNavigate }: HeaderProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
-            className="inline-flex h-10 w-10 items-center justify-center border border-[#E2DFD7] text-[#111110] md:hidden"
+            className="inline-flex w-14 items-center justify-center border-l border-[#E5E5E0] text-[#0B0B0A] md:hidden cursor-pointer"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -88,9 +88,9 @@ export function Header({ activeView, onNavigate }: HeaderProps) {
       {mobileOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="border-t border-[#E2DFD7] bg-[#FAF9F6] px-4 py-3 md:hidden"
+          className="border-t border-[#E5E5E0] bg-white md:hidden"
         >
-          <div className="flex flex-col divide-y divide-[#E2DFD7]">
+          <div className="flex flex-col divide-y divide-[#E5E5E0]">
             {NAV_ITEMS.map((item) => {
               const active = activeView === item.id;
               return (
@@ -98,12 +98,12 @@ export function Header({ activeView, onNavigate }: HeaderProps) {
                   key={item.id}
                   type="button"
                   onClick={() => handleSelect(item.id)}
-                  className={`flex min-h-[44px] items-center justify-between py-2 text-left text-sm font-medium ${
-                    active ? 'text-[#C8281E]' : 'text-[#111110]'
+                  className={`flex min-h-[48px] items-center justify-between px-6 text-left text-sm font-medium ${
+                    active ? 'bg-[#F7F7F5] text-[#D93025]' : 'text-[#0B0B0A]'
                   }`}
                 >
                   <span>{item.label}</span>
-                  {active && <span className="font-mono text-xs">Active</span>}
+                  {active && <span className="font-mono text-[11px]">Current</span>}
                 </button>
               );
             })}

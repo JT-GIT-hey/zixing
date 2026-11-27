@@ -2347,28 +2347,28 @@ export const ZODIAC_ANIMALS: ZodiacAnimal[] = [
 
 export const FAQ_ITEMS = [
   {
-    q: 'Is every Pro feature really unlocked for free?',
-    a: 'Yes. Unlimited multi-page watermark-free PDF worksheets (up to 1,000 characters), Sentence & Passage writing mode, unlimited HSK Level Checker analyses, SRS Flashcards, Audio Dictation, and all HSK 2.0 & 3.0 textbook word lists are 100% free with no account wall.',
+    q: 'Which HSK standards does Zixing follow?',
+    a: 'Zixing includes the official implemented HSK 3.0 vocabulary standard (11,000 words across Levels 1–6 and Band 7–9) alongside the complete HSK 2.0 1–6 reference list, with one-click switching between Simplified and Traditional script.',
   },
   {
     q: 'How many Chinese characters have animated stroke order?',
-    a: 'Over 9,500 Simplified and Traditional characters animate stroke-by-stroke using open-source Make Me a Hanzi vector data, paired with real-time Pinyin conversion and Mandarin audio pronunciation.',
+    a: 'Over 9,500 Simplified and Traditional characters animate stroke-by-stroke using vector stroke trajectories, paired with step-by-step diagrams, radical decomposition, compound examples, and Mandarin pronunciation.',
   },
   {
-    q: 'Can I practice vocabulary from my Chinese textbook?',
-    a: 'Open the HSK & Courses workspace to browse HSK Standard Course, New HSK Course, Integrated Chinese (4th Ed.), Hanyu Jiaocheng, Developing Chinese, BCT, Kuaile Hanyu, and Short-Term Spoken Chinese — then launch Writing Drills, Flashcards, or Worksheets directly from any lesson.',
+    q: 'Can I study vocabulary from my Chinese textbook?',
+    a: 'Open HSK & Courses to browse eight structured curricula — including HSK Standard Course, New HSK Course, Integrated Chinese (4th Ed.), Hanyu Jiaocheng, Developing Chinese, BCT, Kuaile Hanyu, and Short-Term Spoken Chinese — and launch writing drills or worksheets from any lesson.',
   },
   {
-    q: 'How do I print clean handwriting practice sheets without watermarks?',
-    a: 'Go to Worksheets → Worksheet Generator, paste any characters or load an HSK level, choose Tian Zi Ge, Mi Zi Ge, or Hui Gong Ge grids, and click Print / Save PDF. Our dedicated print stylesheet formats crisp, watermark-free archival sheets.',
+    q: 'How do I print clean handwriting practice sheets?',
+    a: 'Open Worksheets, paste up to 1,000 characters or select a ready-made pack or blank writing paper, choose Mi Zi Ge, Tian Zi Ge, or Hui Gong Ge grids, and click Print / Save PDF for watermark-free A4 or US Letter sheets.',
   },
   {
     q: 'Where is my Saved Vocabulary and SRS review progress stored?',
-    a: 'Your saved vocabulary vault and spaced-repetition intervals are stored directly in your browser’s local storage with instant CSV export, so your study deck stays private and ready whenever you return.',
+    a: 'Your saved vocabulary vault and SM-2 spaced-repetition intervals are stored locally in your browser with instant CSV export, so your study deck stays private and ready whenever you return.',
   },
   {
-    q: 'How does Dictation Practice work?',
-    a: 'Dictation plays native Mandarin speech for each HSK or custom word while hiding the character outline. Write the character from memory on the stroke-validated canvas, check your strokes, and track recall accuracy.',
+    q: 'How does Audio Dictation work?',
+    a: 'Dictation plays Mandarin pronunciation for each word while hiding the character outline. Write the character from memory on the stroke-validated grid, check your accuracy, and advance through the deck.',
   },
 ];
 

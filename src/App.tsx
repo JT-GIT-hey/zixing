@@ -228,99 +228,101 @@ export default function App() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#FAF9F6] text-[#111110]">
-      <Header activeView={activeView} onNavigate={(view) => handleNavigate(view)} />
+    <div className="min-h-screen overflow-x-clip bg-[#F7F7F5] text-[#0B0B0A]">
+      <div className="mx-auto flex min-h-screen max-w-[1440px] flex-col bg-white xl:border-x xl:border-[#E5E5E0]">
+        <Header activeView={activeView} onNavigate={(view) => handleNavigate(view)} />
 
-      <main className="flex-1">
-        {activeView === 'overview' && (
-          <HomeView
-            onOpenChar={handleOpenChar}
-            onNavigate={handleNavigate}
-            onStartPracticeWithChars={handleStartPracticeWithChars}
-            onGenerateWorksheetWithChars={handleGenerateWorksheetWithChars}
-            onOpenCourse={handleOpenCourse}
-            onOpenHskLevel={handleOpenHskLevel}
-          />
-        )}
+        <main className="flex-1">
+          {activeView === 'overview' && (
+            <HomeView
+              onOpenChar={handleOpenChar}
+              onNavigate={handleNavigate}
+              onStartPracticeWithChars={handleStartPracticeWithChars}
+              onGenerateWorksheetWithChars={handleGenerateWorksheetWithChars}
+              onOpenCourse={handleOpenCourse}
+              onOpenHskLevel={handleOpenHskLevel}
+            />
+          )}
 
-        {activeView === 'dictionary' && (
-          <DictionaryView
-            selectedChar={selectedChar}
-            onSelectChar={setSelectedChar}
-            subTab={dictSubTab}
-            onSubTabChange={setDictSubTab}
-            savedChars={savedChars}
-            onToggleSave={handleToggleSave}
-            onPracticeChars={handleStartPracticeWithChars}
-            onWorksheetChars={handleGenerateWorksheetWithChars}
-          />
-        )}
+          {activeView === 'dictionary' && (
+            <DictionaryView
+              selectedChar={selectedChar}
+              onSelectChar={setSelectedChar}
+              subTab={dictSubTab}
+              onSubTabChange={setDictSubTab}
+              savedChars={savedChars}
+              onToggleSave={handleToggleSave}
+              onPracticeChars={handleStartPracticeWithChars}
+              onWorksheetChars={handleGenerateWorksheetWithChars}
+            />
+          )}
 
-        {activeView === 'practice' && (
-          <PracticeView
-            subTab={practiceSubTab}
-            onSubTabChange={setPracticeSubTab}
-            practiceQueue={practiceQueue}
-            onPracticeQueueChange={setPracticeQueue}
-            passageText={passageText}
-            savedChars={savedChars}
-            srsMap={srsMap}
-            onUpdateSrs={handleUpdateSrs}
-            onOpenChar={handleOpenChar}
-          />
-        )}
+          {activeView === 'practice' && (
+            <PracticeView
+              subTab={practiceSubTab}
+              onSubTabChange={setPracticeSubTab}
+              practiceQueue={practiceQueue}
+              onPracticeQueueChange={setPracticeQueue}
+              passageText={passageText}
+              savedChars={savedChars}
+              srsMap={srsMap}
+              onUpdateSrs={handleUpdateSrs}
+              onOpenChar={handleOpenChar}
+            />
+          )}
 
-        {activeView === 'worksheets' && (
-          <WorksheetsView
-            subTab={worksheetsSubTab}
-            onSubTabChange={setWorksheetsSubTab}
-            worksheetInput={worksheetInput}
-            onWorksheetInputChange={setWorksheetInput}
-            sheetMode={worksheetSheetMode}
-            onSheetModeChange={setWorksheetSheetMode}
-            savedChars={savedChars}
-            onOpenChar={handleOpenChar}
-            onPracticeChars={handleStartPracticeWithChars}
-          />
-        )}
+          {activeView === 'worksheets' && (
+            <WorksheetsView
+              subTab={worksheetsSubTab}
+              onSubTabChange={setWorksheetsSubTab}
+              worksheetInput={worksheetInput}
+              onWorksheetInputChange={setWorksheetInput}
+              sheetMode={worksheetSheetMode}
+              onSheetModeChange={setWorksheetSheetMode}
+              savedChars={savedChars}
+              onOpenChar={handleOpenChar}
+              onPracticeChars={handleStartPracticeWithChars}
+            />
+          )}
 
-        {activeView === 'curriculum' && (
-          <CurriculumView
-            subTab={curriculumSubTab}
-            onSubTabChange={setCurriculumSubTab}
-            selectedHskLevel={selectedHskLevel}
-            onSelectHskLevel={setSelectedHskLevel}
-            selectedCourseId={selectedCourseId}
-            onSelectCourseId={setSelectedCourseId}
-            savedChars={savedChars}
-            onToggleSave={handleToggleSave}
-            onAddSavedChars={handleAddSavedChars}
-            onOpenChar={handleOpenChar}
-            onPracticeChars={handleStartPracticeWithChars}
-            onPracticePassage={handlePracticePassage}
-            onWorksheetChars={handleGenerateWorksheetWithChars}
-          />
-        )}
-      </main>
+          {activeView === 'curriculum' && (
+            <CurriculumView
+              subTab={curriculumSubTab}
+              onSubTabChange={setCurriculumSubTab}
+              selectedHskLevel={selectedHskLevel}
+              onSelectHskLevel={setSelectedHskLevel}
+              selectedCourseId={selectedCourseId}
+              onSelectCourseId={setSelectedCourseId}
+              savedChars={savedChars}
+              onToggleSave={handleToggleSave}
+              onAddSavedChars={handleAddSavedChars}
+              onOpenChar={handleOpenChar}
+              onPracticeChars={handleStartPracticeWithChars}
+              onPracticePassage={handlePracticePassage}
+              onWorksheetChars={handleGenerateWorksheetWithChars}
+            />
+          )}
+        </main>
 
-      <Footer onNavigate={handleNavigate} />
+        <Footer onNavigate={handleNavigate} />
+      </div>
 
       {speechState.errorMessage && (
         <div
           role="alert"
-          className="no-print fixed right-4 bottom-4 z-50 flex max-w-sm items-start gap-3 border border-[#C8281E] bg-white px-4 py-3 text-xs text-[#111110]"
+          className="no-print fixed right-4 bottom-4 z-50 flex max-w-sm items-start gap-3 border border-[#D93025] bg-white px-4 py-3 text-xs text-[#0B0B0A]"
         >
           <div className="flex-1">
-            <div className="font-mono text-[10px] uppercase tracking-wider text-[#C8281E]">
+            <div className="font-mono text-[10px] uppercase tracking-wider text-[#D93025]">
               Audio Notice
             </div>
-            <p className="mt-0.5 leading-relaxed text-[#111110]">{speechState.errorMessage}</p>
+            <p className="mt-0.5 leading-relaxed text-[#0B0B0A]">{speechState.errorMessage}</p>
           </div>
           <button
             type="button"
             onClick={clearSpeechError}
             aria-label="Dismiss audio notice"
-            className="p-0.5 text-[#5C5B57] hover:text-[#111110] cursor-pointer"
+            className="p-0.5 text-[#555550] hover:text-[#0B0B0A] cursor-pointer"
           >
             <X className="h-3.5 w-3.5" />
           </button>

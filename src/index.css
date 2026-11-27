@@ -1,21 +1,21 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Fraunces", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
   --font-hanzi: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
 
-  --color-paper: #FAF9F6;
+  --color-paper: #F7F7F5;
   --color-surface: #FFFFFF;
-  --color-stone-subtle: #F2F0EB;
-  --color-ink: #111110;
-  --color-ink-muted: #5C5B57;
-  --color-ink-faint: #8C8A84;
-  --color-rule: #E2DFD7;
-  --color-rule-strong: #CCC8BD;
-  --color-seal: #C8281E;
-  --color-seal-dark: #A11F17;
+  --color-stone-subtle: #EFEFED;
+  --color-ink: #0B0B0A;
+  --color-ink-muted: #555550;
+  --color-ink-faint: #8A8A84;
+  --color-rule: #E5E5E0;
+  --color-rule-strong: #CECEC7;
+  --color-seal: #D93025;
+  --color-seal-dark: #B0231B;
   --color-jade: #1F5E4B;
 }
 
@@ -25,11 +25,13 @@
     scroll-behavior: smooth;
     background-color: var(--color-paper);
     color: var(--color-ink);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   h1, h2, .font-editorial {
     font-family: var(--font-display);
     text-wrap: balance;
+    letter-spacing: -0.028em;
   }
 
   .font-hanzi {
@@ -39,12 +41,60 @@
   .tabular-nums {
     font-variant-numeric: tabular-nums;
   }
+
+  button, a {
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    transition-duration: 150ms;
+  }
+}
+
+/* Precision architectural grid intersection markers (subtle Swiss drafting ticks) */
+.grid-band {
+  position: relative;
+}
+
+.grid-band::before,
+.grid-band::after {
+  content: "+";
+  position: absolute;
+  top: -7px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1;
+  color: #AEAEA6;
+  pointer-events: none;
+  user-select: none;
+  z-index: 10;
+}
+
+.grid-band::before {
+  left: -4px;
+}
+
+.grid-band::after {
+  right: -4px;
+}
+
+@media (max-width: 1460px) {
+  .grid-band::before,
+  .grid-band::after {
+    display: none;
+  }
+}
+
+/* Subtle architectural drafting-grid background for focal specimen stages */
+.drafting-surface {
+  background-color: #F7F7F5;
+  background-image:
+    linear-gradient(to right, rgba(11, 11, 10, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 11, 10, 0.035) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 /* Focus visibility for WCAG AA keyboard navigation */
 :focus-visible {
-  outline: 2px solid #C8281E;
-  outline-offset: 2px;
+  outline: 2px solid #D93025;
+  outline-offset: -2px;
 }
 
 /* Reduced motion compliance */
@@ -65,10 +115,15 @@
 
   body {
     background: #ffffff !important;
-    color: #111110 !important;
+    color: #0B0B0A !important;
   }
 
   .no-print {
+    display: none !important;
+  }
+
+  .grid-band::before,
+  .grid-band::after {
     display: none !important;
   }
 

@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { buildAuthenticTextbookLessons } from '../data/textbookCourses';
 import {
   analyzeHskText,
   applyToneMark,
@@ -13,12 +15,13 @@ import {
   extractChineseChars,
   findCharsByTonePinyin,
   generateChineseNames,
+  getCompoundExamplesForChar,
   getScriptPairs,
   parseAppRoute,
   resolveHanziEntry,
   searchCatalog,
 } from './hanziLogic';
-import type { FullHanziDict } from './datasetLoader';
+import type { FullHanziDict, HskVocabEntry } from './datasetLoader';
 
 test('extractChineseChars extracts only CJK ideographs and respects uniqueOnly', () => {
   assert.deepEqual(extractChineseChars('Hello 汉字, 汉! 123'), ['汉', '字', '汉']);
@@ -212,5 +215,114 @@ test('parseAppRoute and buildAppPath map all 5 dedicated feature URLs bidirectio
     '/worksheets/chinese-writing-paper'
   );
 });
+
+test('buildAuthenticTextbookLessons builds non-duplicating topic-accurate lessons across all 8 series', () => {
+  const rawVocab = JSON.parse(readFileSync('public/data/hsk-vocab.json', 'utf8')) as [
+    string,
+    string,
+    string,
+    string,
+    number,
+    number,
+    string,
+  ][];
+  const vocab: HskVocabEntry[] = rawVocab.map((t) => ({
+    simplified: t[0],
+    traditional: t[1],
+    pinyin: t[2],
+    meaning: t[3],
+    hsk3: t[4],
+    hsk2: t[5],
+    radical: t[6],
+  }));
+
+  // 1. HSK Standard Course Book 1 Lesson 1 must open with 你好 greetings (not alphabetical 爱/八/爸爸)
+  const hskStd = buildAuthenticTextbookLessons('hsk-standard-course', vocab);
+  const hskBook1L1 = hskStd[0];
+  assert.ok(hskBook1L1);
+  assert.equal(hskBook1L1.chineseTitle, '你好');
+  assert.ok(hskBook1L1.words.some((w) => w.word === '你好'));
+
+  // Zero duplicate words within any single book across all 8 textbook series
+  const allSeries = [
+    'hsk-standard-course',
+    'new-hsk-course',
+    'integrated-chinese',
+    'hanyu-jiaocheng',
+    'developing-chinese',
+    'bct-standard-course',
+    'kuaile-hanyu',
+    'short-term-spoken-chinese',
+  ];
+
+  for (const seriesId of allSeries) {
+    const lessons = buildAuthenticTextbookLessons(seriesId, vocab);
+    assert.ok(lessons.length >= 10, `${seriesId} should generate at least 10 lessons`);
+    const byBook = new Map<string, Set<string>>();
+    for (const lesson of lessons) {
+      assert.ok(lesson.words.length > 0, `${seriesId} ${lesson.id} should not be empty`);
+      const seen = byBook.get(lesson.bookLabel) ?? new Set<string>();
+      for (const w of lesson.words) {
+        assert.ok(!seen.has(w.word), `Duplicate word ${w.word} in ${seriesId} ${lesson.bookLabel}`);
+        seen.add(w.word);
+      }
+      byBook.set(lesson.bookLabel, seen);
+    }
+  }
+
+  // 2. New HSK Course Band 1 covers all 300 HSK 1 words (+ canonical lesson phrases), Band 2 covers all 200 HSK 2 words
+  const newHsk = buildAuthenticTextbookLessons('new-hsk-course', vocab);
+  const band1Count = newHsk
+    .filter((l) => l.bookLabel === 'Band 1 · 300 Words')
+    .reduce((acc, l) => acc + l.words.length, 0);
+  const band2Count = newHsk
+    .filter((l) => l.bookLabel === 'Band 2 · 200 Words')
+    .reduce((acc, l) => acc + l.words.length, 0);
+  assert.ok(band1Count >= 300 && band1Count <= 340, `Unexpected Band 1 count: ${band1Count}`);
+  assert.ok(band2Count >= 190 && band2Count <= 240, `Unexpected Band 2 count: ${band2Count}`);
+
+  // 3. Integrated Chinese Vol 1 Lesson 1 starts with Greetings (问好)
+  const ic = buildAuthenticTextbookLessons('integrated-chinese', vocab);
+  assert.equal(ic[0].chineseTitle, '问好');
+
+  // 4. BCT Standard Course stays business-focused
+  const bct = buildAuthenticTextbookLessons('bct-standard-course', vocab);
+  const bctWords = bct.flatMap((l) => l.words.map((w) => w.word));
+  assert.ok(bctWords.some((w) => ['公司', '合同', '市场', '经济', '工作', '银行'].includes(w)));
+});
+
+test('getCompoundExamplesForChar and getScriptPairs surface rich real dictionary data', () => {
+  const rawVocab = JSON.parse(readFileSync('public/data/hsk-vocab.json', 'utf8')) as [
+    string,
+    string,
+    string,
+    string,
+    number,
+    number,
+    string,
+  ][];
+  const vocab: HskVocabEntry[] = rawVocab.map((t) => ({
+    simplified: t[0],
+    traditional: t[1],
+    pinyin: t[2],
+    meaning: t[3],
+    hsk3: t[4],
+    hsk2: t[5],
+    radical: t[6],
+  }));
+  const fullDict = JSON.parse(readFileSync('public/data/hanzi-dict.json', 'utf8')) as FullHanziDict;
+
+  const dragonExamples = getCompoundExamplesForChar('龙', vocab, [], 6);
+  assert.ok(dragonExamples.length >= 2, '龙 should auto-populate real HSK compound words');
+  assert.ok(dragonExamples.every((ex) => ex.word.includes('龙') && ex.word.length >= 2));
+
+  const pairs = getScriptPairs(fullDict);
+  assert.ok(pairs.length > 1100, `Expected >1,100 S/T pairs, got ${pairs.length}`);
+  assert.ok(
+    pairs.every((p) => !p.meaning.includes('Standard Chinese character')),
+    'No script pair should have a placeholder meaning'
+  );
+});
+
 
 
