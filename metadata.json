@@ -1,0 +1,6 @@
+{
+  "name": "HanziStroke",
+  "description": "Architectural Chinese stroke order dictionary, interactive writing practice, unlimited printable worksheet generator, HSK 3.0 & 2.0 curriculum, SRS flashcards, and audio dictation — completely free.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

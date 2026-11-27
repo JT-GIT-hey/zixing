@@ -1,0 +1,216 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  analyzeHskText,
+  applyToneMark,
+  buildAppPath,
+  buildStickerMatchDeck,
+  buildWorksheetRows,
+  calculateChineseZodiac,
+  calculateNextSrsReview,
+  convertChineseScript,
+  convertToPinyinTokens,
+  extractChineseChars,
+  findCharsByTonePinyin,
+  generateChineseNames,
+  getScriptPairs,
+  parseAppRoute,
+  resolveHanziEntry,
+  searchCatalog,
+} from './hanziLogic';
+import type { FullHanziDict } from './datasetLoader';
+
+test('extractChineseChars extracts only CJK ideographs and respects uniqueOnly', () => {
+  assert.deepEqual(extractChineseChars('Hello 汉字, 汉! 123'), ['汉', '字', '汉']);
+  assert.deepEqual(extractChineseChars('Hello 汉字, 汉! 123', true), ['汉', '字']);
+});
+
+test('searchCatalog matches by character, tone-stripped pinyin, meaning, and arbitrary live Hanzi', () => {
+  const byChar = searchCatalog('清');
+  assert.equal(byChar[0]?.char, '清');
+
+  const byPinyin = searchCatalog('qing');
+  assert.ok(byPinyin.some((e) => e.char === '清'));
+  assert.ok(byPinyin.some((e) => e.char === '请'));
+
+  const byMeaning = searchCatalog('eternal');
+  assert.equal(byMeaning[0]?.char, '永');
+
+  // Dynamic synthesis for a character outside the curated list
+  const live = searchCatalog('鹏');
+  assert.equal(live[0]?.char, '鹏');
+  assert.equal(live[0]?.pinyinPlain, 'peng');
+});
+
+test('resolveHanziEntry returns curated entry or dynamic entry', () => {
+  const curated = resolveHanziEntry('国');
+  assert.equal(curated?.strokes, 8);
+  assert.equal(curated?.radical, '囗');
+
+  const dynamic = resolveHanziEntry('翠');
+  assert.equal(dynamic?.char, '翠');
+  assert.ok(dynamic?.pinyin.length && dynamic.pinyin.length > 0);
+});
+
+test('analyzeHskText computes accurate HSK 3.0 character breakdown and percentages', () => {
+  const res = analyzeHskText('我学习汉字清国是一很!', '3.0');
+  assert.equal(res.totalChars, 10);
+  assert.equal(res.uniqueChars, 10);
+  assert.equal(res.countsByLevel['HSK 1'], 9);
+  assert.equal(res.countsByLevel['HSK 2'], 1);
+  assert.equal(res.countsByLevel['Beyond / General'], 0);
+  assert.equal(res.recommendedBand, 'HSK 2');
+
+  const bed = resolveHanziEntry('床');
+  assert.equal(bed?.meaning, 'bed, couch');
+  assert.equal(bed?.hsk3, 2);
+});
+
+test('calculateNextSrsReview updates intervals and ease cleanly across all 4 ratings', () => {
+  const base = {
+    char: '永',
+    intervalDays: 0,
+    ease: 2.5,
+    repetitions: 0,
+    nextReviewAt: 0,
+  };
+  const now = 1_700_000_000_000;
+
+  const good1 = calculateNextSrsReview(base, 'good', now);
+  assert.equal(good1.repetitions, 1);
+  assert.equal(good1.intervalDays, 1);
+
+  const good2 = calculateNextSrsReview(good1, 'good', now);
+  assert.equal(good2.repetitions, 2);
+  assert.equal(good2.intervalDays, 6);
+
+  const easy = calculateNextSrsReview(base, 'easy', now);
+  assert.equal(easy.intervalDays, 4);
+  assert.ok(easy.ease > 2.5);
+
+  const again = calculateNextSrsReview(good2, 'again', now);
+  assert.equal(again.repetitions, 0);
+  assert.equal(again.intervalDays, 1);
+  assert.ok(again.ease < good2.ease);
+});
+
+test('calculateChineseZodiac computes exact Sexagenary cycle animals and elements', () => {
+  const y2024 = calculateChineseZodiac(2024);
+  assert.equal(y2024.animal.animal, 'Dragon');
+  assert.equal(y2024.animal.char, '龙');
+  assert.equal(y2024.element, 'Wood');
+  assert.equal(y2024.polarity, 'Yang (阳)');
+
+  const y2026 = calculateChineseZodiac(2026);
+  assert.equal(y2026.animal.animal, 'Horse');
+  assert.equal(y2026.element, 'Fire');
+});
+
+test('generateChineseNames returns 3 curated names matching initial surname', () => {
+  const names = generateChineseNames('Clara', 'nature');
+  assert.equal(names.length, 3);
+  assert.equal(names[0].surname, '陈');
+  assert.ok(names[0].fullName.startsWith('陈'));
+});
+
+test('buildWorksheetRows creates unlimited character rows with accurate box counts', () => {
+  const rows = buildWorksheetRows('永汉爱国', 10, 3);
+  assert.equal(rows.length, 4);
+  assert.equal(rows[0].char, '永');
+  assert.equal(rows[0].traceBoxes, 3);
+  assert.equal(rows[0].blankBoxes, 6); // 1 specimen + 3 trace + 6 blank = 10
+});
+
+test('convertToPinyinTokens annotates tone numbers and tone-marked symbols', () => {
+  const tokens = convertToPinyinTokens('你好!');
+  assert.equal(tokens.length, 3);
+  assert.equal(tokens[0].isChinese, true);
+  assert.equal(tokens[0].tone, 3);
+  assert.equal(tokens[2].isChinese, false);
+});
+
+test('applyToneMark follows canonical Pinyin vowel precedence including iu/ui', () => {
+  assert.equal(applyToneMark('ma', 1), 'mā');
+  assert.equal(applyToneMark('ma', 2), 'má');
+  assert.equal(applyToneMark('ma', 3), 'mǎ');
+  assert.equal(applyToneMark('ma', 4), 'mà');
+  assert.equal(applyToneMark('liu', 2), 'liú');
+  assert.equal(applyToneMark('gui', 4), 'guì');
+  assert.equal(applyToneMark('lü', 3), 'lǚ');
+});
+
+test('resolveHanziEntry and findCharsByTonePinyin integrate full dictionary tuples and Simplified/Traditional counterparts', () => {
+  const mockDict: FullHanziDict = {
+    龙: ['lóng', 'dragon; imperial', '龙', '⿻尤匕', 'Pictograph of a dragon', '龍', 4, 5],
+    龍: ['lóng', 'dragon (traditional)', '龍', '⿰立月', 'Traditional form of 龙', '龙', 0, 0],
+    汉: ['hàn', 'Han Chinese; Chinese language', '氵', '⿰氵又', '', '漢', 1, 1],
+  };
+
+  const dragon = resolveHanziEntry('龙', undefined, mockDict);
+  assert.equal(dragon?.char, '龙');
+  assert.equal(dragon?.pinyin, 'lóng');
+  assert.equal(dragon?.counterpart, '龍');
+  assert.equal(dragon?.hsk3, 4);
+  assert.equal(dragon?.hsk2, 5);
+
+  const han = resolveHanziEntry('汉', undefined, mockDict);
+  assert.equal(han?.counterpart, '漢');
+  assert.equal(han?.decomposition, '⿰氵又');
+
+  const matches = findCharsByTonePinyin('lóng', mockDict);
+  assert.ok(matches.some((m) => m.char === '龙' && m.hsk3 === 4));
+  assert.ok(matches.some((m) => m.char === '龍'));
+});
+
+test('buildStickerMatchDeck creates deterministic paired hanzi and clue tiles', () => {
+  const pool = [
+    { char: '龙', pinyin: 'lóng', meaning: 'dragon; imperial' },
+    { char: '凤', pinyin: 'fèng', meaning: 'phoenix' },
+    { char: '山', pinyin: 'shān', meaning: 'mountain' },
+    { char: '水', pinyin: 'shuǐ', meaning: 'water' },
+  ];
+
+  const deckA = buildStickerMatchDeck(pool, 3, 42);
+  const deckB = buildStickerMatchDeck(pool, 3, 42);
+  assert.equal(deckA.length, 6);
+  assert.deepEqual(deckA, deckB);
+  assert.equal(deckA.filter((c) => c.kind === 'hanzi').length, 3);
+  assert.equal(deckA.filter((c) => c.kind === 'clue').length, 3);
+  const dragonClue = deckA.find((c) => c.char === '龙' && c.kind === 'clue');
+  if (dragonClue) {
+    assert.equal(dragonClue.meaning, 'dragon');
+  }
+});
+
+test('convertChineseScript converts accurately between Simplified and Traditional', () => {
+  assert.equal(convertChineseScript('汉国爱学', 'traditional', null), '漢國愛學');
+  assert.equal(convertChineseScript('漢國愛學', 'simplified', null), '汉国爱学');
+  assert.equal(convertChineseScript('我学习汉语，热爱中国', 'traditional', null), '我學習漢語，熱愛中國');
+
+  const pairs = getScriptPairs(null);
+  assert.ok(pairs.some((p) => p.simplified === '汉' && p.traditional === '漢'));
+  assert.ok(pairs.some((p) => p.simplified === '国' && p.traditional === '國'));
+});
+
+test('parseAppRoute and buildAppPath map all 5 dedicated feature URLs bidirectionally', () => {
+  assert.deepEqual(parseAppRoute('/pinyin'), { view: 'dictionary', subTab: 'pinyin-chart' });
+  assert.deepEqual(parseAppRoute('/tools/hanzi-sticker-match'), { view: 'practice', subTab: 'match' });
+  assert.deepEqual(parseAppRoute('/poetry'), { view: 'curriculum', subTab: 'poetry' });
+  assert.deepEqual(parseAppRoute('/traditional'), { view: 'dictionary', subTab: 'traditional' });
+  assert.deepEqual(parseAppRoute('/worksheets/chinese-writing-paper'), {
+    view: 'worksheets',
+    subTab: 'generator',
+    worksheetMode: 'blank-paper',
+  });
+
+  assert.equal(buildAppPath('dictionary', 'pinyin-chart'), '/pinyin');
+  assert.equal(buildAppPath('practice', 'match'), '/tools/hanzi-sticker-match');
+  assert.equal(buildAppPath('curriculum', 'poetry'), '/poetry');
+  assert.equal(buildAppPath('dictionary', 'traditional'), '/traditional');
+  assert.equal(
+    buildAppPath('worksheets', 'generator', 'blank-paper'),
+    '/worksheets/chinese-writing-paper'
+  );
+});
+
+

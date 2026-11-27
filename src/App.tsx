@@ -1,0 +1,331 @@
+import { useEffect, useState } from 'react';
+import { X } from 'lucide-react';
+import { CurriculumView, type CurriculumSubTab } from './components/CurriculumView';
+import { DictionaryView, type DictionarySubTab } from './components/DictionaryView';
+import { Footer } from './components/Footer';
+import { Header, type AppView } from './components/Header';
+import { HomeView } from './components/HomeView';
+import { PracticeView, type PracticeSubTab } from './components/PracticeView';
+import { WorksheetsView, type WorksheetsSubTab } from './components/WorksheetsView';
+import {
+  buildAppPath,
+  parseAppRoute,
+  type SrsRecord,
+} from './utils/hanziLogic';
+import { loadFullHanziDict } from './utils/datasetLoader';
+import {
+  clearSpeechError,
+  getSpeechState,
+  subscribeSpeechState,
+  type SpeechState,
+} from './utils/speech';
+
+const STORAGE_SAVED_KEY = 'hanzistroke_saved_vocab_v1';
+const STORAGE_SRS_KEY = 'hanzistroke_srs_map_v1';
+const DEFAULT_SAVED_CHARS = ['永', '汉', '清', '国', '爱', '学'];
+
+function loadSavedChars(): string[] {
+  try {
+    const raw = localStorage.getItem(STORAGE_SAVED_KEY);
+    if (!raw) return DEFAULT_SAVED_CHARS;
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : DEFAULT_SAVED_CHARS;
+  } catch {
+    return DEFAULT_SAVED_CHARS;
+  }
+}
+
+function loadSrsMap(): Record<string, SrsRecord> {
+  try {
+    const raw = localStorage.getItem(STORAGE_SRS_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function getInitialRoute() {
+  if (typeof window === 'undefined') return parseAppRoute('/');
+  return parseAppRoute(window.location.pathname);
+}
+
+export default function App() {
+  const initialRoute = getInitialRoute();
+
+  const [activeView, setActiveView] = useState<AppView>(initialRoute.view);
+  const [selectedChar, setSelectedChar] = useState<string>('清');
+
+  const [dictSubTab, setDictSubTab] = useState<DictionarySubTab>(
+    initialRoute.view === 'dictionary' && initialRoute.subTab
+      ? (initialRoute.subTab as DictionarySubTab)
+      : 'lookup'
+  );
+  const [practiceSubTab, setPracticeSubTab] = useState<PracticeSubTab>(
+    initialRoute.view === 'practice' && initialRoute.subTab
+      ? (initialRoute.subTab as PracticeSubTab)
+      : 'drill'
+  );
+  const [worksheetsSubTab, setWorksheetsSubTab] = useState<WorksheetsSubTab>(
+    initialRoute.view === 'worksheets' && initialRoute.subTab
+      ? (initialRoute.subTab as WorksheetsSubTab)
+      : 'generator'
+  );
+  const [worksheetSheetMode, setWorksheetSheetMode] = useState<'characters' | 'blank-paper'>(
+    initialRoute.worksheetMode ?? 'characters'
+  );
+  const [curriculumSubTab, setCurriculumSubTab] = useState<CurriculumSubTab>(
+    initialRoute.view === 'curriculum' && initialRoute.subTab
+      ? (initialRoute.subTab as CurriculumSubTab)
+      : 'hsk'
+  );
+
+  const [practiceQueue, setPracticeQueue] = useState<string>('永汉清国爱学写字');
+  const [passageText, setPassageText] = useState<string>('');
+  const [worksheetInput, setWorksheetInput] = useState<string>('永汉清国爱学习写');
+  const [selectedHskLevel, setSelectedHskLevel] = useState<number>(1);
+  const [selectedCourseId, setSelectedCourseId] = useState<string>('hsk-standard-course');
+
+  const [savedChars, setSavedChars] = useState<string[]>(loadSavedChars);
+  const [srsMap, setSrsMap] = useState<Record<string, SrsRecord>>(loadSrsMap);
+  const [speechState, setSpeechState] = useState<SpeechState>(getSpeechState);
+
+  useEffect(() => subscribeSpeechState(setSpeechState), []);
+
+  useEffect(() => {
+    void loadFullHanziDict().catch(() => {});
+  }, []);
+
+  // Keep browser URL in sync with active view / sub-tab / worksheet mode
+  useEffect(() => {
+    const activeSubTab =
+      activeView === 'dictionary'
+        ? dictSubTab
+        : activeView === 'practice'
+          ? practiceSubTab
+          : activeView === 'worksheets'
+            ? worksheetsSubTab
+            : activeView === 'curriculum'
+              ? curriculumSubTab
+              : undefined;
+    const nextPath = buildAppPath(activeView, activeSubTab, worksheetSheetMode);
+    if (typeof window !== 'undefined' && window.location.pathname !== nextPath) {
+      window.history.pushState({}, '', nextPath);
+    }
+  }, [activeView, dictSubTab, practiceSubTab, worksheetsSubTab, worksheetSheetMode, curriculumSubTab]);
+
+  // Support browser Back/Forward across dedicated tool URLs
+  useEffect(() => {
+    const onPopState = () => {
+      const parsed = parseAppRoute(window.location.pathname);
+      setActiveView(parsed.view);
+      if (parsed.view === 'dictionary' && parsed.subTab) {
+        setDictSubTab(parsed.subTab as DictionarySubTab);
+      } else if (parsed.view === 'practice' && parsed.subTab) {
+        setPracticeSubTab(parsed.subTab as PracticeSubTab);
+      } else if (parsed.view === 'worksheets') {
+        if (parsed.subTab) setWorksheetsSubTab(parsed.subTab as WorksheetsSubTab);
+        setWorksheetSheetMode(parsed.worksheetMode ?? 'characters');
+      } else if (parsed.view === 'curriculum' && parsed.subTab) {
+        setCurriculumSubTab(parsed.subTab as CurriculumSubTab);
+      }
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_SAVED_KEY, JSON.stringify(savedChars));
+    } catch {
+      // ignore quota errors
+    }
+  }, [savedChars]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_SRS_KEY, JSON.stringify(srsMap));
+    } catch {
+      // ignore quota errors
+    }
+  }, [srsMap]);
+
+  const handleNavigate = (view: AppView, subTab?: string) => {
+    setActiveView(view);
+    if (view === 'dictionary' && subTab) setDictSubTab(subTab as DictionarySubTab);
+    if (view === 'practice' && subTab) setPracticeSubTab(subTab as PracticeSubTab);
+    if (view === 'worksheets' && subTab) {
+      if (subTab === 'blank-paper') {
+        setWorksheetsSubTab('generator');
+        setWorksheetSheetMode('blank-paper');
+      } else {
+        setWorksheetsSubTab(subTab as WorksheetsSubTab);
+        if (subTab === 'generator') setWorksheetSheetMode('characters');
+      }
+    }
+    if (view === 'curriculum' && subTab) {
+      const normalized = subTab === 'vocab' ? 'vault' : subTab;
+      setCurriculumSubTab(normalized as CurriculumSubTab);
+    }
+  };
+
+  const handleOpenChar = (char: string) => {
+    setSelectedChar(char);
+    setDictSubTab('lookup');
+    setActiveView('dictionary');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleStartPracticeWithChars = (chars: string) => {
+    if (chars.trim()) setPracticeQueue(chars);
+    setPracticeSubTab('drill');
+    setActiveView('practice');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handlePracticePassage = (text: string) => {
+    if (text.trim()) setPassageText(text);
+    setPracticeSubTab('sentence');
+    setActiveView('practice');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleGenerateWorksheetWithChars = (chars: string) => {
+    if (chars.trim()) setWorksheetInput(chars);
+    setWorksheetsSubTab('generator');
+    setWorksheetSheetMode('characters');
+    setActiveView('worksheets');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleOpenCourse = (seriesId: string) => {
+    setSelectedCourseId(seriesId);
+    setCurriculumSubTab('courses');
+    setActiveView('curriculum');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleOpenHskLevel = (level: number) => {
+    setSelectedHskLevel(level);
+    setCurriculumSubTab('hsk');
+    setActiveView('curriculum');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleToggleSave = (char: string) => {
+    setSavedChars((prev) =>
+      prev.includes(char) ? prev.filter((c) => c !== char) : [char, ...prev]
+    );
+  };
+
+  const handleAddSavedChars = (chars: string[]) => {
+    setSavedChars((prev) => Array.from(new Set([...chars, ...prev])));
+  };
+
+  const handleUpdateSrs = (record: SrsRecord) => {
+    setSrsMap((prev) => ({ ...prev, [record.char]: record }));
+  };
+
+  return (
+    <div className="flex min-h-screen flex-col bg-[#FAF9F6] text-[#111110]">
+      <Header activeView={activeView} onNavigate={(view) => handleNavigate(view)} />
+
+      <main className="flex-1">
+        {activeView === 'overview' && (
+          <HomeView
+            onOpenChar={handleOpenChar}
+            onNavigate={handleNavigate}
+            onStartPracticeWithChars={handleStartPracticeWithChars}
+            onGenerateWorksheetWithChars={handleGenerateWorksheetWithChars}
+            onOpenCourse={handleOpenCourse}
+            onOpenHskLevel={handleOpenHskLevel}
+          />
+        )}
+
+        {activeView === 'dictionary' && (
+          <DictionaryView
+            selectedChar={selectedChar}
+            onSelectChar={setSelectedChar}
+            subTab={dictSubTab}
+            onSubTabChange={setDictSubTab}
+            savedChars={savedChars}
+            onToggleSave={handleToggleSave}
+            onPracticeChars={handleStartPracticeWithChars}
+            onWorksheetChars={handleGenerateWorksheetWithChars}
+          />
+        )}
+
+        {activeView === 'practice' && (
+          <PracticeView
+            subTab={practiceSubTab}
+            onSubTabChange={setPracticeSubTab}
+            practiceQueue={practiceQueue}
+            onPracticeQueueChange={setPracticeQueue}
+            passageText={passageText}
+            savedChars={savedChars}
+            srsMap={srsMap}
+            onUpdateSrs={handleUpdateSrs}
+            onOpenChar={handleOpenChar}
+          />
+        )}
+
+        {activeView === 'worksheets' && (
+          <WorksheetsView
+            subTab={worksheetsSubTab}
+            onSubTabChange={setWorksheetsSubTab}
+            worksheetInput={worksheetInput}
+            onWorksheetInputChange={setWorksheetInput}
+            sheetMode={worksheetSheetMode}
+            onSheetModeChange={setWorksheetSheetMode}
+            savedChars={savedChars}
+            onOpenChar={handleOpenChar}
+            onPracticeChars={handleStartPracticeWithChars}
+          />
+        )}
+
+        {activeView === 'curriculum' && (
+          <CurriculumView
+            subTab={curriculumSubTab}
+            onSubTabChange={setCurriculumSubTab}
+            selectedHskLevel={selectedHskLevel}
+            onSelectHskLevel={setSelectedHskLevel}
+            selectedCourseId={selectedCourseId}
+            onSelectCourseId={setSelectedCourseId}
+            savedChars={savedChars}
+            onToggleSave={handleToggleSave}
+            onAddSavedChars={handleAddSavedChars}
+            onOpenChar={handleOpenChar}
+            onPracticeChars={handleStartPracticeWithChars}
+            onPracticePassage={handlePracticePassage}
+            onWorksheetChars={handleGenerateWorksheetWithChars}
+          />
+        )}
+      </main>
+
+      <Footer onNavigate={handleNavigate} />
+
+      {speechState.errorMessage && (
+        <div
+          role="alert"
+          className="no-print fixed right-4 bottom-4 z-50 flex max-w-sm items-start gap-3 border border-[#C8281E] bg-white px-4 py-3 text-xs text-[#111110]"
+        >
+          <div className="flex-1">
+            <div className="font-mono text-[10px] uppercase tracking-wider text-[#C8281E]">
+              Audio Notice
+            </div>
+            <p className="mt-0.5 leading-relaxed text-[#111110]">{speechState.errorMessage}</p>
+          </div>
+          <button
+            type="button"
+            onClick={clearSpeechError}
+            aria-label="Dismiss audio notice"
+            className="p-0.5 text-[#5C5B57] hover:text-[#111110] cursor-pointer"
+          >
+            <X className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
