@@ -167,9 +167,9 @@ const WORKSPACE_MODULES = [
   {
     icon: BookOpen,
     category: 'Grammar & Context',
-    title: 'HSK Grammar & Graded Reading',
+    title: '112 HSK Grammar Patterns & 700 Readings',
     description:
-      'Master HSK 1–9 sentence formulas with mistake guides and sentence-building drills, then read level-graded stories with clickable vocabulary and narration.',
+      'Master all 112 HSK 1–9 sentence formulas with mistake guides and drills, then climb 100 progressively tougher stories per level with clickable vocabulary and narration.',
     primaryLabel: 'HSK Grammar',
     primaryView: 'curriculum' as const,
     primarySubTab: 'grammar',

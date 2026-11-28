@@ -1,13 +1,17 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   AlertCircle,
+  ArrowLeft,
+  ArrowRight,
   CheckCircle2,
   Eye,
   EyeOff,
   Lightbulb,
   PenLine,
   RotateCcw,
+  Search,
   Volume2,
+  X,
   XCircle,
 } from 'lucide-react';
 import { HSK_GRAMMAR_PATTERNS } from '../data/grammarData';
@@ -15,6 +19,7 @@ import {
   evaluateSentenceConstruction,
   formatHskBandLabel,
   scrambleExerciseTokens,
+  type GrammarCategory,
   type GrammarPattern,
 } from '../utils/grammarAndReadingLogic';
 import { speakMandarin } from '../utils/speech';
@@ -50,6 +55,8 @@ export function GrammarView({
   onPracticePassage,
 }: GrammarViewProps) {
   const [selectedPatternId, setSelectedPatternId] = useState<string>('');
+  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [categoryFilter, setCategoryFilter] = useState<'All' | GrammarCategory>('All');
   const [exerciseIdx, setExerciseIdx] = useState<number>(0);
   const [showExercisePinyin, setShowExercisePinyin] = useState<boolean>(true);
   const [completedExerciseIds, setCompletedExerciseIds] = useState<string[]>(loadCompletedExercises);
@@ -77,10 +84,63 @@ export function GrammarView({
     [selectedHskLevel]
   );
 
+  // Preserve stable 1-based numbering within each HSK level
+  const levelNumberById = useMemo(() => {
+    const map = new Map<string, number>();
+    patternsInLevel.forEach((p, i) => map.set(p.id, i + 1));
+    return map;
+  }, [patternsInLevel]);
+
+  const categoriesInLevel = useMemo(() => {
+    const counts = new Map<GrammarCategory, number>();
+    for (const p of patternsInLevel) {
+      if (p.category) {
+        counts.set(p.category, (counts.get(p.category) || 0) + 1);
+      }
+    }
+    return Array.from(counts.entries()).map(([category, count]) => ({ category, count }));
+  }, [patternsInLevel]);
+
+  // Reset filters when HSK level changes externally
+  useEffect(() => {
+    setCategoryFilter('All');
+    setSearchQuery('');
+  }, [selectedHskLevel]);
+
+  const filteredPatterns = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return patternsInLevel.filter((p) => {
+      if (categoryFilter !== 'All' && p.category !== categoryFilter) return false;
+      if (!q) return true;
+      return (
+        p.title.toLowerCase().includes(q) ||
+        p.patternChinese.toLowerCase().includes(q) ||
+        p.patternPinyin.toLowerCase().includes(q) ||
+        p.summary.toLowerCase().includes(q) ||
+        (p.category ? p.category.toLowerCase().includes(q) : false)
+      );
+    });
+  }, [patternsInLevel, categoryFilter, searchQuery]);
+
   const activePattern: GrammarPattern = useMemo(() => {
-    const found = patternsInLevel.find((p) => p.id === selectedPatternId);
-    return found || patternsInLevel[0] || HSK_GRAMMAR_PATTERNS[0];
-  }, [patternsInLevel, selectedPatternId]);
+    const inFiltered = filteredPatterns.find((p) => p.id === selectedPatternId);
+    if (inFiltered) return inFiltered;
+    if (filteredPatterns.length > 0) return filteredPatterns[0];
+    const inLevel = patternsInLevel.find((p) => p.id === selectedPatternId);
+    return inLevel || patternsInLevel[0] || HSK_GRAMMAR_PATTERNS[0];
+  }, [filteredPatterns, patternsInLevel, selectedPatternId]);
+
+  const activePatternLevelIdx = useMemo(
+    () => patternsInLevel.findIndex((p) => p.id === activePattern.id),
+    [patternsInLevel, activePattern.id]
+  );
+
+  const prevPatternInLevel =
+    activePatternLevelIdx > 0 ? patternsInLevel[activePatternLevelIdx - 1] : null;
+  const nextPatternInLevel =
+    activePatternLevelIdx >= 0 && activePatternLevelIdx < patternsInLevel.length - 1
+      ? patternsInLevel[activePatternLevelIdx + 1]
+      : null;
 
   const activeExercise = activePattern.exercises[exerciseIdx] || activePattern.exercises[0];
 
@@ -249,6 +309,8 @@ export function GrammarView({
                 aria-selected={active}
                 onClick={() => {
                   onSelectHskLevel(level);
+                  setCategoryFilter('All');
+                  setSearchQuery('');
                   const first = HSK_GRAMMAR_PATTERNS.find((p) => p.hskLevel === level);
                   if (first) setSelectedPatternId(first.id);
                 }}
@@ -281,50 +343,147 @@ export function GrammarView({
         >
           <div className="mb-3 flex items-center justify-between text-xs text-slate-500">
             <span className="font-semibold text-[#0F172A]">
-              {formatHskBandLabel(selectedHskLevel)} Patterns
+              {formatHskBandLabel(selectedHskLevel)} Syllabus
             </span>
-            <span className="font-mono tabular-nums">{patternsInLevel.length} structures</span>
+            <span className="font-mono tabular-nums">
+              {filteredPatterns.length}/{patternsInLevel.length} structures
+            </span>
           </div>
 
-          <div className="space-y-2.5">
-            {patternsInLevel.map((pattern, idx) => {
-              const selected = pattern.id === activePattern.id;
-              const mastered = isPatternMastered(pattern);
-              const solvedCount = pattern.exercises.filter((ex) => completedSet.has(ex.id)).length;
-              return (
-                <button
-                  key={pattern.id}
-                  type="button"
-                  onClick={() => setSelectedPatternId(pattern.id)}
-                  aria-pressed={selected}
-                  className={`w-full rounded-xl border p-4 text-left transition-colors cursor-pointer ${
-                    selected
-                      ? 'border-[#0F766E] bg-white shadow-xs'
-                      : 'border-slate-200 bg-white/80 hover:border-slate-300 hover:bg-white'
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-2 text-xs text-slate-500">
-                    <span className="font-mono tabular-nums">
-                      0{idx + 1}. {formatHskBandLabel(pattern.hskLevel)}
-                    </span>
-                    <span
-                      className={`inline-flex items-center gap-1 font-mono text-[11px] tabular-nums ${
-                        mastered ? 'font-semibold text-[#0F766E]' : 'text-slate-500'
-                      }`}
-                    >
-                      {mastered && <CheckCircle2 className="h-3.5 w-3.5" />}
-                      {solvedCount}/{pattern.exercises.length} built
-                    </span>
-                  </div>
+          {/* Search Patterns Within Level */}
+          <div className="relative">
+            <Search
+              className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400"
+              aria-hidden="true"
+            />
+            <label htmlFor="grammar-pattern-search" className="sr-only">
+              Search grammar patterns in {formatHskBandLabel(selectedHskLevel)}
+            </label>
+            <input
+              id="grammar-pattern-search"
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={`Search ${formatHskBandLabel(selectedHskLevel)} pattern, pinyin, or rule...`}
+              className="w-full rounded-lg border border-slate-200 bg-white py-2 pr-8 pl-8 text-xs text-[#0F172A] placeholder:text-slate-400 focus:border-[#0F766E] focus:outline-none"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                aria-label="Clear grammar search"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#0F172A] cursor-pointer"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
+          </div>
 
-                  <div className="mt-1.5 font-hanzi text-lg font-bold text-[#0F172A]">
-                    {pattern.patternChinese}
-                  </div>
-                  <div className="mt-0.5 text-sm font-semibold text-[#0F172A]">{pattern.title}</div>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-600">{pattern.summary}</p>
+          {/* Semantic Grammar Category Filter */}
+          {categoriesInLevel.length > 1 && (
+            <div
+              role="group"
+              aria-label="Filter grammar patterns by category"
+              className="mt-3 flex flex-wrap gap-1.5"
+            >
+              <button
+                type="button"
+                aria-pressed={categoryFilter === 'All'}
+                onClick={() => setCategoryFilter('All')}
+                className={`rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
+                  categoryFilter === 'All'
+                    ? 'bg-[#0F172A] text-white'
+                    : 'border border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-[#0F172A]'
+                }`}
+              >
+                <span>All</span>{' '}
+                <span className="font-mono text-[10px] opacity-80">({patternsInLevel.length})</span>
+              </button>
+              {categoriesInLevel.map(({ category, count }) => {
+                const active = categoryFilter === category;
+                return (
+                  <button
+                    key={category}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setCategoryFilter(category)}
+                    className={`rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
+                      active
+                        ? 'bg-[#0F766E] text-white'
+                        : 'border border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-[#0F172A]'
+                    }`}
+                  >
+                    <span>{category}</span>{' '}
+                    <span className="font-mono text-[10px] opacity-80">({count})</span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          {/* Pattern List */}
+          <div className="mt-4 max-h-[380px] space-y-2.5 overflow-y-auto pr-1 lg:max-h-[780px]">
+            {filteredPatterns.length === 0 ? (
+              <div className="rounded-xl border border-slate-200 bg-white p-5 text-center">
+                <p className="text-xs font-medium text-slate-600">
+                  No grammar patterns match “{searchQuery}”.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery('');
+                    setCategoryFilter('All');
+                  }}
+                  className="mt-2.5 rounded-lg border border-slate-200 bg-[#F8FAFC] px-3 py-1.5 text-xs font-semibold text-[#0F766E] hover:border-[#0F766E] cursor-pointer"
+                >
+                  Reset filters
                 </button>
-              );
-            })}
+              </div>
+            ) : (
+              filteredPatterns.map((pattern) => {
+                const selected = pattern.id === activePattern.id;
+                const mastered = isPatternMastered(pattern);
+                const solvedCount = pattern.exercises.filter((ex) =>
+                  completedSet.has(ex.id)
+                ).length;
+                const seqNum = levelNumberById.get(pattern.id) ?? 1;
+                return (
+                  <button
+                    key={pattern.id}
+                    type="button"
+                    onClick={() => setSelectedPatternId(pattern.id)}
+                    aria-pressed={selected}
+                    className={`w-full rounded-xl border p-4 text-left transition-colors cursor-pointer ${
+                      selected
+                        ? 'border-[#0F766E] bg-white shadow-xs'
+                        : 'border-slate-200 bg-white/80 hover:border-slate-300 hover:bg-white'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2 text-xs text-slate-500">
+                      <span className="truncate font-mono tabular-nums">
+                        {String(seqNum).padStart(2, '0')}. {pattern.category || formatHskBandLabel(pattern.hskLevel)}
+                      </span>
+                      <span
+                        className={`inline-flex shrink-0 items-center gap-1 font-mono text-[11px] tabular-nums ${
+                          mastered ? 'font-semibold text-[#0F766E]' : 'text-slate-500'
+                        }`}
+                      >
+                        {mastered && <CheckCircle2 className="h-3.5 w-3.5" />}
+                        {solvedCount}/{pattern.exercises.length} built
+                      </span>
+                    </div>
+
+                    <div className="mt-1.5 font-hanzi text-lg font-bold text-[#0F172A]">
+                      {pattern.patternChinese}
+                    </div>
+                    <div className="mt-0.5 text-sm font-semibold text-[#0F172A]">
+                      {pattern.title}
+                    </div>
+                    <p className="mt-1 text-xs leading-relaxed text-slate-600">{pattern.summary}</p>
+                  </button>
+                );
+              })
+            )}
           </div>
         </aside>
 
@@ -334,12 +493,18 @@ export function GrammarView({
           <div className="border-b border-slate-200 pb-6">
             <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
               <span className="font-semibold text-[#0F766E]">
-                {formatHskBandLabel(activePattern.hskLevel)}
+                {formatHskBandLabel(activePattern.hskLevel)} · Pattern{' '}
+                {String((activePatternLevelIdx >= 0 ? activePatternLevelIdx : 0) + 1).padStart(2, '0')}
+                /{patternsInLevel.length}
               </span>
+              {activePattern.category && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span className="font-medium text-slate-700">{activePattern.category}</span>
+                </>
+              )}
               <span aria-hidden="true">·</span>
               <span className="font-mono">{activePattern.patternPinyin}</span>
-              <span aria-hidden="true">·</span>
-              <span>{activePattern.exercises.length} interactive exercises</span>
             </div>
 
             <h3 className="mt-2 font-editorial text-2xl font-bold tracking-tight text-[#0F172A]">
@@ -715,6 +880,56 @@ export function GrammarView({
               </div>
             </div>
           )}
+
+          {/* Pattern Progression Footer */}
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-6">
+            <button
+              type="button"
+              disabled={!prevPatternInLevel}
+              onClick={() => {
+                if (prevPatternInLevel) setSelectedPatternId(prevPatternInLevel.id);
+              }}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-[#0F172A] transition-colors hover:border-[#0F766E] hover:text-[#0F766E] disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              <span>Previous Pattern</span>
+            </button>
+
+            <span className="font-mono text-xs text-slate-500 tabular-nums">
+              {formatHskBandLabel(activePattern.hskLevel)} ·{' '}
+              {String((activePatternLevelIdx >= 0 ? activePatternLevelIdx : 0) + 1).padStart(2, '0')}{' '}
+              / {patternsInLevel.length}
+            </span>
+
+            {nextPatternInLevel ? (
+              <button
+                type="button"
+                onClick={() => setSelectedPatternId(nextPatternInLevel.id)}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F172A] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#0F766E] cursor-pointer"
+              >
+                <span>Next Pattern</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            ) : selectedHskLevel < 7 ? (
+              <button
+                type="button"
+                onClick={() => {
+                  const nextLv = selectedHskLevel + 1;
+                  onSelectHskLevel(nextLv);
+                  const first = HSK_GRAMMAR_PATTERNS.find((p) => p.hskLevel === nextLv);
+                  if (first) setSelectedPatternId(first.id);
+                }}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F766E] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#115E59] cursor-pointer"
+              >
+                <span>Continue to {formatHskBandLabel(selectedHskLevel + 1)}</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            ) : (
+              <span className="font-mono text-xs font-semibold text-[#0F766E]">
+                End of HSK 7–9 Syllabus
+              </span>
+            )}
+          </div>
         </div>
       </div>
     </section>

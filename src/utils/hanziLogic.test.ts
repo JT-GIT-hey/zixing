@@ -36,6 +36,11 @@ import {
 } from './grammarAndReadingLogic';
 import { HSK_GRAMMAR_PATTERNS } from '../data/grammarData';
 import { GRADED_READINGS } from '../data/readingLibrary';
+import {
+  getReadingsForHskLevel,
+  READINGS_PER_HSK_LEVEL,
+  TOTAL_GRADED_READINGS_COUNT,
+} from '../data/readingCorpusEngine';
 
 test('extractChineseChars extracts only CJK ideographs and respects uniqueOnly', () => {
   assert.deepEqual(extractChineseChars('Hello 汉字, 汉! 123'), ['汉', '字', '汉']);
@@ -465,22 +470,54 @@ test('Graded reading unfamiliar vocabulary highlighting adapts to learner HSK ma
   );
 });
 
-test('HSK grammar and graded reading datasets cover all 7 HSK bands with valid routing and quizzes', () => {
+test('HSK grammar and graded reading datasets cover all 7 HSK bands with complete 112-pattern grammar syllabus', () => {
   assert.deepEqual(parseAppRoute('/grammar'), { view: 'curriculum', subTab: 'grammar' });
   assert.deepEqual(parseAppRoute('/reading'), { view: 'curriculum', subTab: 'reading' });
   assert.equal(buildAppPath('curriculum', 'grammar'), '/grammar');
   assert.equal(buildAppPath('curriculum', 'reading'), '/reading');
 
+  assert.equal(HSK_GRAMMAR_PATTERNS.length, 112, 'Expected complete 112-pattern HSK 1–9 grammar syllabus');
+  const seenPatternIds = new Set<string>();
+  const seenExerciseIds = new Set<string>();
+  const punctSet = new Set(['。', '？', '！', '，', '、', '；', '：']);
+
   for (let lv = 1; lv <= 7; lv += 1) {
     const grammarForBand = HSK_GRAMMAR_PATTERNS.filter((p) => p.hskLevel === lv);
-    assert.ok(grammarForBand.length >= 3, `Expected >= 3 grammar patterns for HSK band ${lv}`);
+    assert.equal(grammarForBand.length, 16, `Expected exactly 16 grammar patterns for HSK band ${lv}`);
     for (const p of grammarForBand) {
-      assert.ok(p.formulaParts.length >= 2);
-      assert.ok(p.examples.length >= 2);
-      assert.ok(p.commonMistakes.length >= 1);
-      assert.ok(p.exercises.length >= 1);
+      assert.ok(!seenPatternIds.has(p.id), `Duplicate grammar pattern ID: ${p.id}`);
+      seenPatternIds.add(p.id);
+      assert.ok(p.category && p.category.trim().length > 0, `Missing category on ${p.id}`);
+      assert.ok(p.explanation.trim().length > 20, `Explanation too short on ${p.id}`);
+      assert.ok(p.formulaParts.length >= 2, `Missing formula parts on ${p.id}`);
+      assert.ok(p.examples.length >= 2, `Expected >= 2 examples on ${p.id}`);
+      assert.ok(p.commonMistakes.length >= 1, `Expected >= 1 common mistake on ${p.id}`);
+      assert.ok(p.exercises.length >= 1, `Expected >= 1 exercise on ${p.id}`);
       for (const ex of p.exercises) {
-        assert.ok(ex.correctOrder.length >= 3);
+        assert.ok(!seenExerciseIds.has(ex.id), `Duplicate exercise ID: ${ex.id}`);
+        seenExerciseIds.add(ex.id);
+        assert.ok(ex.correctOrder.length >= 3, `Too few blocks in ${ex.id}`);
+        for (const chunk of ex.correctOrder) {
+          assert.ok(
+            chunk in ex.chunkPinyin,
+            `Missing chunkPinyin key "${chunk}" in exercise ${ex.id}`
+          );
+          if (!punctSet.has(chunk)) {
+            assert.ok(
+              ex.chunkPinyin[chunk].trim().length > 0,
+              `Empty pinyin for non-punctuation chunk "${chunk}" in ${ex.id}`
+            );
+          }
+        }
+        const scrambled = scrambleExerciseTokens(ex.correctOrder, ex.id);
+        assert.equal(scrambled.length, ex.correctOrder.length);
+        const evalRes = evaluateSentenceConstruction(
+          ex.correctOrder,
+          ex.correctOrder,
+          ex.alternateOrders
+        );
+        assert.equal(evalRes.isComplete, true);
+        assert.equal(evalRes.isCorrect, true);
       }
     }
 
@@ -495,6 +532,111 @@ test('HSK grammar and graded reading datasets cover all 7 HSK bands with valid r
     }
   }
 });
+
+test('readingCorpusEngine serves 100 progressively tougher graded readings per HSK level (700 total)', () => {
+  assert.equal(READINGS_PER_HSK_LEVEL, 100);
+  assert.equal(TOTAL_GRADED_READINGS_COUNT, 700);
+
+  let totalReadings = 0;
+  const globalIds = new Set<string>();
+
+  for (let lv = 1; lv <= 7; lv += 1) {
+    const stories = getReadingsForHskLevel(lv);
+    assert.equal(stories.length, 100, `HSK band ${lv} must have exactly 100 readings`);
+    totalReadings += stories.length;
+
+    const titlesInBand = new Set<string>();
+    const tierCharTotals: Record<string, number[]> = {
+      'Warm-Up': [],
+      Core: [],
+      Expanding: [],
+      Stretch: [],
+      Mastery: [],
+    };
+    const tierSentenceTotals: Record<string, number[]> = {
+      'Warm-Up': [],
+      Core: [],
+      Expanding: [],
+      Stretch: [],
+      Mastery: [],
+    };
+
+    stories.forEach((story, index) => {
+      const expectedNum = index + 1;
+      assert.equal(story.hskLevel, lv);
+      assert.equal(story.storyNumber, expectedNum);
+      assert.equal(story.difficultyScore, expectedNum);
+      assert.ok(!globalIds.has(story.id), `Duplicate global story ID: ${story.id}`);
+      globalIds.add(story.id);
+
+      assert.ok(
+        !titlesInBand.has(story.titleChinese),
+        `Duplicate title in HSK ${lv}: ${story.titleChinese}`
+      );
+      titlesInBand.add(story.titleChinese);
+
+      assert.ok(story.difficultyTier && story.difficultyTier in tierCharTotals);
+      assert.ok((story.wordCount ?? 0) >= 30, `Story ${story.id} too short: ${story.wordCount}`);
+      tierCharTotals[story.difficultyTier].push(story.wordCount ?? 0);
+      tierSentenceTotals[story.difficultyTier].push(story.sentences.length);
+
+      // Every sentence must have valid clickable tokens & English translation
+      const minSentences = expectedNum <= 2 ? 3 : 4;
+      assert.ok(
+        story.sentences.length >= minSentences,
+        `Story ${story.id} needs >= ${minSentences} sentences`
+      );
+      for (const s of story.sentences) {
+        assert.ok(s.english.trim().length > 5);
+        for (const tok of s.tokens) {
+          if (!tok.isPunctuation) {
+            assert.ok(tok.text.trim().length > 0);
+            assert.ok(tok.pinyin.trim().length > 0, `Missing pinyin on ${tok.text} in ${story.id}`);
+            assert.ok(
+              tok.meaning.trim().length > 0,
+              `Missing meaning on ${tok.text} in ${story.id}`
+            );
+            assert.ok(
+              !tok.text.includes('“') && !tok.text.includes('”'),
+              `Punctuation embedded in clickable token ${tok.text} in ${story.id}`
+            );
+          }
+        }
+      }
+
+      // Every story must have 3 comprehension questions with 4 unique options
+      assert.equal(story.questions.length, 3);
+      for (const q of story.questions) {
+        assert.equal(q.options.length, 4, `Expected 4 options in ${story.id} ${q.id}`);
+        assert.equal(
+          new Set(q.options).size,
+          4,
+          `Expected 4 distinct options in ${story.id} ${q.id}: ${q.options.join(' | ')}`
+        );
+        assert.ok(q.correctIndex >= 0 && q.correctIndex < 4);
+      }
+    });
+
+    // Verify monotonic toughness escalation across all 5 tiers (Warm-Up -> Core -> Expanding -> Stretch -> Mastery)
+    const avg = (arr: number[]) => arr.reduce((a, b) => a + b, 0) / arr.length;
+    const tiers = ['Warm-Up', 'Core', 'Expanding', 'Stretch', 'Mastery'] as const;
+    for (let i = 0; i < tiers.length - 1; i += 1) {
+      const curr = tiers[i];
+      const next = tiers[i + 1];
+      assert.ok(
+        avg(tierCharTotals[curr]) < avg(tierCharTotals[next]),
+        `HSK ${lv} avg char count should rise from ${curr} (${avg(tierCharTotals[curr]).toFixed(1)}) to ${next} (${avg(tierCharTotals[next]).toFixed(1)})`
+      );
+      assert.ok(
+        avg(tierSentenceTotals[curr]) < avg(tierSentenceTotals[next]),
+        `HSK ${lv} avg sentence count should rise from ${curr} to ${next}`
+      );
+    }
+  }
+
+  assert.equal(totalReadings, 700);
+});
+
 
 
 

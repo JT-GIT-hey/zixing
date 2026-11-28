@@ -30,9 +30,20 @@ export interface GrammarExercise {
   explanation: string;
 }
 
+export type GrammarCategory =
+  | 'Word Order & Core'
+  | 'Questions & Negation'
+  | 'Aspect & Time'
+  | 'Complements'
+  | 'Comparisons & Prepositions'
+  | 'Conjunctions & Logic'
+  | 'Emphasis & Modality'
+  | 'Formal & Literary';
+
 export interface GrammarPattern {
   id: string;
   hskLevel: number; // 1..6, 7 represents HSK 7-9
+  category?: GrammarCategory;
   title: string;
   patternChinese: string;
   patternPinyin: string;
@@ -70,9 +81,16 @@ export interface ReadingQuestion {
   explanation: string;
 }
 
+export type ReadingDifficultyTier = 'Warm-Up' | 'Core' | 'Expanding' | 'Stretch' | 'Mastery';
+
 export interface GradedReading {
   id: string;
   hskLevel: number; // 1..6, 7 represents HSK 7-9
+  storyNumber?: number; // 1..100 within each HSK level
+  difficultyScore?: number; // 1..100 strictly increasing within each HSK level
+  difficultyTier?: ReadingDifficultyTier;
+  wordCount?: number;
+  focusGrammar?: string;
   category: 'Short Story' | 'Culture & Life' | 'Dialogue' | 'Modern Essay';
   titleChinese: string;
   titlePinyin: string;

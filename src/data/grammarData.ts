@@ -1,11 +1,14 @@
-import type { GrammarPattern } from '../utils/grammarAndReadingLogic';
+import type { GrammarCategory, GrammarPattern } from '../utils/grammarAndReadingLogic';
+import { HSK_GRAMMAR_BASIC_EXTENDED } from './grammarSyllabusBasic';
+import { HSK_GRAMMAR_ADVANCED_EXTENDED } from './grammarSyllabusAdvanced';
 
 /**
- * Structured Mandarin Grammar Library organised across all 7 HSK 3.0 bands (HSK 1 through HSK 7–9).
- * Each pattern includes plain-English explanations, reusable sentence formulas, authentic examples,
- * common learner mistakes with corrections, and interactive sentence-construction exercises.
+ * Complete HSK 3.0 Mandarin Grammar Library organised across all 7 HSK bands (HSK 1 through HSK 7–9).
+ * Contains 112 core grammar patterns (16 authentic patterns per level), each with plain-English
+ * explanations, reusable sentence formulas, authentic examples, common learner mistakes, and
+ * interactive sentence-construction exercises.
  */
-export const HSK_GRAMMAR_PATTERNS: GrammarPattern[] = [
+const FLAGSHIP_GRAMMAR_PATTERNS: GrammarPattern[] = [
   // ============================================================
   // HSK 1
   // ============================================================
@@ -1311,3 +1314,45 @@ export const HSK_GRAMMAR_PATTERNS: GrammarPattern[] = [
     ],
   },
 ];
+
+const FLAGSHIP_CATEGORIES: Record<string, GrammarCategory> = {
+  'hsk1-shi': 'Word Order & Core',
+  'hsk1-zai-location': 'Word Order & Core',
+  'hsk1-ma-questions': 'Questions & Negation',
+  'hsk2-bi-comparison': 'Comparisons & Prepositions',
+  'hsk2-zhengzai': 'Aspect & Time',
+  'hsk2-le-completion': 'Aspect & Time',
+  'hsk3-ba-structure': 'Word Order & Core',
+  'hsk3-yuelaiyue': 'Conjunctions & Logic',
+  'hsk3-yibian': 'Aspect & Time',
+  'hsk4-budan-erqie': 'Conjunctions & Logic',
+  'hsk4-bei-passive': 'Word Order & Core',
+  'hsk4-jiran-jiu': 'Conjunctions & Logic',
+  'hsk5-jinguan-haishi': 'Conjunctions & Logic',
+  'hsk5-lian-dou': 'Emphasis & Modality',
+  'hsk5-ningke-yebu': 'Conjunctions & Logic',
+  'hsk6-yuqi-buru': 'Conjunctions & Logic',
+  'hsk6-wulun-dou': 'Conjunctions & Logic',
+  'hsk6-zhisuoyi': 'Conjunctions & Logic',
+  'hsk7-fei-buke': 'Emphasis & Modality',
+  'hsk7-guran-danshi': 'Formal & Literary',
+  'hsk7-napa-ye': 'Formal & Literary',
+};
+
+const ALL_GRAMMAR_UNSORTED: GrammarPattern[] = [
+  ...FLAGSHIP_GRAMMAR_PATTERNS.map((p) => ({
+    ...p,
+    category: p.category ?? FLAGSHIP_CATEGORIES[p.id] ?? 'Word Order & Core',
+  })),
+  ...HSK_GRAMMAR_BASIC_EXTENDED,
+  ...HSK_GRAMMAR_ADVANCED_EXTENDED,
+];
+
+/**
+ * Full 112-pattern HSK 1–9 Grammar Syllabus (16 core grammar structures per HSK band),
+ * grouped cleanly in sequential HSK level order.
+ */
+export const HSK_GRAMMAR_PATTERNS: GrammarPattern[] = [1, 2, 3, 4, 5, 6, 7].flatMap((lv) =>
+  ALL_GRAMMAR_UNSORTED.filter((p) => p.hskLevel === lv)
+);
+
