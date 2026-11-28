@@ -11,112 +11,110 @@ export function Footer({ onNavigate }: FooterProps) {
   };
 
   return (
-    <footer className="no-print grid-band border-t border-[#E5E5E0] bg-white text-[#0B0B0A]">
-      <div className="grid grid-cols-1 divide-y divide-[#E5E5E0] lg:grid-cols-12 lg:divide-x lg:divide-y-0">
-        {/* Col 1: Brand & Colophon */}
-        <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-4 lg:p-10">
-          <div>
-            <div className="font-editorial text-2xl font-semibold tracking-[-0.03em]">
+    <footer className="no-print mt-auto border-t border-slate-800 bg-[#0F172A] text-slate-300">
+      <div className="mx-auto max-w-[1320px] px-4 py-14 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
+          {/* Col 1: Brand Summary */}
+          <div className="lg:col-span-4">
+            <div className="font-editorial text-xl font-bold tracking-[-0.03em] text-white">
               Zixing
             </div>
-            <p className="mt-3 max-w-xs text-sm leading-relaxed text-[#555550]">
-              Chinese stroke-order atlas, handwriting drill desk, printable calligraphy grid
-              sheets, and official HSK 3.0 &amp; textbook curricula.
+            <p className="mt-3 max-w-xs text-sm leading-relaxed text-slate-400">
+              A modern Mandarin learning platform built around the official HSK 3.0 standard,
+              university textbooks, spaced repetition, and interactive character study.
+            </p>
+            <p className="mt-6 font-mono text-xs text-slate-400 tabular-nums">
+              11,000 HSK 3.0 Words · 9,574 Hanzi · 8 Textbook Tracks
             </p>
           </div>
-          <p className="mt-8 font-mono text-[11px] text-[#8A8A84] tabular-nums">
-            9,574 Hanzi · 11,000 HSK 3.0 Words · 293 Radicals
+
+          {/* Col 2: HSK & Curriculum */}
+          <div className="lg:col-span-3">
+            <h3 className="text-xs font-semibold tracking-wide text-white">
+              HSK &amp; Curriculum
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              {[
+                { label: 'HSK 3.0 & 2.0 Lexicon', view: 'curriculum' as const, tab: 'hsk' },
+                { label: '8 Textbook Courses', view: 'curriculum' as const, tab: 'courses' },
+                { label: 'Classic Tang Poetry', view: 'curriculum' as const, tab: 'poetry' },
+                { label: 'My Vocabulary Vault', view: 'curriculum' as const, tab: 'vault' },
+                { label: 'HSK Level Checker', view: 'worksheets' as const, tab: 'hsk-checker' },
+              ].map((link) => (
+                <li key={link.label}>
+                  <button
+                    type="button"
+                    onClick={() => go(link.view, link.tab)}
+                    className="text-slate-400 transition-colors hover:text-[#2DD4BF] cursor-pointer"
+                  >
+                    {link.label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Col 3: Active Study */}
+          <div className="lg:col-span-2">
+            <h3 className="text-xs font-semibold tracking-wide text-white">
+              Practice
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              {[
+                { label: 'Writing Practice', view: 'practice' as const, tab: 'drill' },
+                { label: 'SRS Flashcards', view: 'practice' as const, tab: 'flashcards' },
+                { label: 'Audio Dictation', view: 'practice' as const, tab: 'dictation' },
+                { label: 'Passage Writing', view: 'practice' as const, tab: 'sentence' },
+                { label: 'Hanzi Sticker Match', view: 'practice' as const, tab: 'match' },
+              ].map((link) => (
+                <li key={link.label}>
+                  <button
+                    type="button"
+                    onClick={() => go(link.view, link.tab)}
+                    className="text-slate-400 transition-colors hover:text-[#2DD4BF] cursor-pointer"
+                  >
+                    {link.label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Col 4: Reference & Tools */}
+          <div className="lg:col-span-3">
+            <h3 className="text-xs font-semibold tracking-wide text-white">
+              Dictionary &amp; Sheets
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              {[
+                { label: 'Character Dictionary', view: 'dictionary' as const, tab: 'lookup' },
+                { label: 'Kangxi Radicals (293)', view: 'dictionary' as const, tab: 'radicals' },
+                { label: '4-Tone Pinyin Chart', view: 'dictionary' as const, tab: 'pinyin-chart' },
+                { label: 'Simplified ↔ Traditional', view: 'dictionary' as const, tab: 'traditional' },
+                { label: 'Worksheet Generator', view: 'worksheets' as const, tab: 'generator' },
+                { label: 'Blank Practice Paper', view: 'worksheets' as const, tab: 'blank-paper' },
+                { label: 'Pinyin & Name Tools', view: 'worksheets' as const, tab: 'pinyin' },
+              ].map((link) => (
+                <li key={link.label}>
+                  <button
+                    type="button"
+                    onClick={() => go(link.view, link.tab)}
+                    className="text-slate-400 transition-colors hover:text-[#2DD4BF] cursor-pointer"
+                  >
+                    {link.label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-slate-800 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center">
+          <p>© 2026 Zixing. Independent Mandarin &amp; HSK 3.0 study platform.</p>
+          <p className="font-mono text-[11px] text-slate-500">
+            HSK 3.0 · HSK 2.0 · Simplified &amp; Traditional
           </p>
         </div>
-
-        {/* Col 2: Dictionary */}
-        <div className="p-6 sm:p-8 lg:col-span-2 lg:p-10">
-          <h3 className="font-mono text-[11px] font-medium text-[#8A8A84]">
-            Dictionary
-          </h3>
-          <ul className="mt-4 space-y-2.5 text-sm">
-            {[
-              { label: 'Stroke Lookup', view: 'dictionary' as const, tab: 'lookup' },
-              { label: 'Kangxi Radicals', view: 'dictionary' as const, tab: 'radicals' },
-              { label: 'Character Compare', view: 'dictionary' as const, tab: 'compare' },
-              { label: 'Pinyin Chart', view: 'dictionary' as const, tab: 'pinyin-chart' },
-              { label: 'Simplified ↔ Traditional', view: 'dictionary' as const, tab: 'traditional' },
-              { label: 'HSK 3.0 & 2.0', view: 'curriculum' as const, tab: 'hsk' },
-            ].map((link) => (
-              <li key={link.label}>
-                <button
-                  type="button"
-                  onClick={() => go(link.view, link.tab)}
-                  className="text-[#0B0B0A] hover:text-[#D93025] cursor-pointer transition-colors"
-                >
-                  {link.label}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Col 3: Practice & Review */}
-        <div className="p-6 sm:p-8 lg:col-span-3 lg:p-10">
-          <h3 className="font-mono text-[11px] font-medium text-[#8A8A84]">
-            Practice &amp; Study
-          </h3>
-          <ul className="mt-4 space-y-2.5 text-sm">
-            {[
-              { label: 'Writing Practice', view: 'practice' as const, tab: 'drill' },
-              { label: 'Sentence & Passage Mode', view: 'practice' as const, tab: 'sentence' },
-              { label: 'SRS Flashcards', view: 'practice' as const, tab: 'flashcards' },
-              { label: 'Audio Dictation', view: 'practice' as const, tab: 'dictation' },
-              { label: 'Hanzi Sticker Match', view: 'practice' as const, tab: 'match' },
-              { label: 'My Vocabulary Vault', view: 'curriculum' as const, tab: 'vault' },
-            ].map((link) => (
-              <li key={link.label}>
-                <button
-                  type="button"
-                  onClick={() => go(link.view, link.tab)}
-                  className="text-[#0B0B0A] hover:text-[#D93025] cursor-pointer transition-colors"
-                >
-                  {link.label}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Col 4: Worksheets & Curriculum */}
-        <div className="p-6 sm:p-8 lg:col-span-3 lg:p-10">
-          <h3 className="font-mono text-[11px] font-medium text-[#8A8A84]">
-            Worksheets &amp; Library
-          </h3>
-          <ul className="mt-4 space-y-2.5 text-sm">
-            {[
-              { label: 'Worksheet Generator', view: 'worksheets' as const, tab: 'generator' },
-              { label: 'Blank Writing Paper', view: 'worksheets' as const, tab: 'blank-paper' },
-              { label: 'HSK Level Checker', view: 'worksheets' as const, tab: 'hsk-checker' },
-              { label: 'Pinyin Converter', view: 'worksheets' as const, tab: 'pinyin' },
-              { label: 'Zodiac & Chinese Names', view: 'worksheets' as const, tab: 'culture' },
-              { label: '8 Textbook Courses', view: 'curriculum' as const, tab: 'courses' },
-              { label: 'Classic Tang Poetry', view: 'curriculum' as const, tab: 'poetry' },
-            ].map((link) => (
-              <li key={link.label}>
-                <button
-                  type="button"
-                  onClick={() => go(link.view, link.tab)}
-                  className="text-[#0B0B0A] hover:text-[#D93025] cursor-pointer transition-colors"
-                >
-                  {link.label}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-
-      <div className="flex flex-col items-start justify-between gap-3 border-t border-[#E5E5E0] bg-[#F7F7F5] px-6 py-4 text-xs text-[#555550] sm:flex-row sm:items-center lg:px-10">
-        <p>© 2026 Zixing. Open Chinese writing studio for personal and classroom study.</p>
-        <p className="font-mono text-[11px] text-[#8A8A84]">
-          Mi Zi Ge · Tian Zi Ge · Official HSK 3.0
-        </p>
       </div>
     </footer>
   );

@@ -30,7 +30,7 @@ interface HanziCanvasProps {
 
 export function GridOverlaySvg({
   style,
-  color = '#D4D4CE',
+  color = '#CBD5E1',
 }: {
   style: GridStyle;
   color?: string;
@@ -127,7 +127,7 @@ export const HanziCanvas = forwardRef<HanziCanvasHandle, HanziCanvasProps>(
       size = 240,
       mode = 'animate',
       gridStyle = 'mizige',
-      gridColor = '#D4D4CE',
+      gridColor = '#CBD5E1',
       showOutline = true,
       highlightRadical = true,
       speed = 1,
@@ -163,11 +163,11 @@ export const HanziCanvas = forwardRef<HanziCanvasHandle, HanziCanvasProps>(
           padding: Math.round(size * 0.09),
           showOutline,
           showCharacter: mode !== 'quiz',
-          strokeColor: '#0B0B0A',
-          radicalColor: highlightRadical ? '#D93025' : '#0B0B0A',
-          outlineColor: '#D8D8D2',
-          drawingColor: '#0B0B0A',
-          highlightColor: '#D93025',
+          strokeColor: '#0F172A',
+          radicalColor: highlightRadical ? '#0F766E' : '#0F172A',
+          outlineColor: '#CBD5E1',
+          drawingColor: '#0F172A',
+          highlightColor: '#0F766E',
           drawingWidth: Math.max(14, Math.round(size * 0.085)),
           strokeAnimationSpeed: speed,
           delayBetweenStrokes: Math.max(120, Math.round(320 / speed)),
@@ -250,7 +250,7 @@ export const HanziCanvas = forwardRef<HanziCanvasHandle, HanziCanvasProps>(
         data-char={char}
         data-mode={mode}
         style={{ width: size, height: size }}
-        className={`relative select-none border border-[#CECEC7] bg-white ${
+        className={`relative select-none overflow-hidden rounded-xl border border-slate-200 bg-white ${
           mode === 'quiz' ? 'cursor-crosshair touch-none' : 'cursor-pointer'
         } ${className}`}
         onClick={() => {
@@ -264,7 +264,7 @@ export const HanziCanvas = forwardRef<HanziCanvasHandle, HanziCanvasProps>(
         {loadError && (
           <div className="absolute inset-0 z-20 flex items-center justify-center bg-white/95">
             <span
-              className="font-hanzi text-[#0B0B0A]"
+              className="font-hanzi text-[#0F172A]"
               style={{ fontSize: Math.round(size * 0.62), lineHeight: 1 }}
             >
               {char}
@@ -349,7 +349,7 @@ export function StrokeSequenceStrip({
           <div
             key={i}
             style={{ width: frameSize, height: frameSize }}
-            className="border border-[#E5E5E0] bg-[#F7F7F5]"
+            className="rounded-lg border border-slate-200 bg-slate-50"
           />
         ))}
       </div>
@@ -358,7 +358,7 @@ export function StrokeSequenceStrip({
 
   if (!data || !data.strokes.length) {
     return (
-      <p className="text-xs text-[#555550]">
+      <p className="text-xs text-slate-500">
         Stroke frames unavailable offline for “{char}”.
       </p>
     );
@@ -375,9 +375,9 @@ export function StrokeSequenceStrip({
         <div
           key={stepIdx}
           style={{ width: frameSize, height: frameSize }}
-          className="relative border border-[#E5E5E0] bg-white"
+          className="relative rounded-lg border border-slate-200 bg-white"
         >
-          <span className="pointer-events-none absolute top-0.5 left-1 font-mono text-[9px] leading-none text-[#8A8A84] tabular-nums">
+          <span className="pointer-events-none absolute top-0.5 left-1 font-mono text-[9px] leading-none text-slate-400 tabular-nums">
             {stepIdx + 1}
           </span>
           <svg
@@ -388,14 +388,14 @@ export function StrokeSequenceStrip({
             <g transform="scale(1, -1) translate(0, -900)">
               {/* Faint full character ghost */}
               {data.strokes.map((pathD, j) => (
-                <path key={`g-${j}`} d={pathD} fill="#EAEAE5" />
+                <path key={`g-${j}`} d={pathD} fill="#E2E8F0" />
               ))}
-              {/* Completed strokes in ink */}
+              {/* Completed strokes in slate ink */}
               {data.strokes.slice(0, stepIdx).map((pathD, j) => (
-                <path key={`p-${j}`} d={pathD} fill="#0B0B0A" />
+                <path key={`p-${j}`} d={pathD} fill="#0F172A" />
               ))}
-              {/* Current step stroke in seal vermilion */}
-              <path d={data.strokes[stepIdx]} fill="#D93025" />
+              {/* Current step stroke in imperial jade */}
+              <path d={data.strokes[stepIdx]} fill="#0F766E" />
             </g>
           </svg>
         </div>

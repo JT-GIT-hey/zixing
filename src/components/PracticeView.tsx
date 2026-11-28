@@ -293,22 +293,22 @@ export function PracticeView({
   };
 
   return (
-    <div className="bg-white text-[#0B0B0A]">
-      {/* Architectural Workspace Masthead */}
-      <section className="border-b border-[#E5E5E0] bg-white px-6 py-8 sm:px-10 lg:px-14">
-        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#8A8A84]">
-          Handwriting Practice Studio · Stroke Validation &amp; Active Recall
+    <div className="bg-white text-[#0F172A]">
+      {/* Modern Platform Workspace Header */}
+      <section className="border-b border-slate-200 bg-white px-6 py-7 sm:px-8">
+        <p className="text-xs font-medium text-[#0F766E]">
+          Active Recall Studio · Writing Drills · SM-2 Flashcards · Audio Dictation
         </p>
-        <h1 className="mt-2 font-editorial text-3xl font-semibold sm:text-4xl">
-          Write, Recall &amp; Master Stroke Sequence
+        <h1 className="mt-1.5 font-editorial text-2xl font-bold text-[#0F172A] sm:text-3xl">
+          Interactive Practice &amp; Memory Training
         </h1>
       </section>
 
-      {/* Flush Full-Grid Sub-Tab Bar */}
+      {/* Sleek Segmented Workspace Sub-Tab Bar */}
       <div
         role="tablist"
         aria-label="Practice modes"
-        className="flex overflow-x-auto border-b border-[#E5E5E0] bg-[#F7F7F5]"
+        className="flex items-center gap-1.5 overflow-x-auto border-b border-slate-200 bg-slate-50 px-6 py-2.5 sm:px-8"
       >
         {(
           [
@@ -325,10 +325,10 @@ export function PracticeView({
             type="button"
             aria-selected={subTab === tab.id}
             onClick={() => onSubTabChange(tab.id)}
-            className={`relative border-r border-[#E5E5E0] px-5 py-3.5 text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors ${
+            className={`rounded-lg px-4 py-2 text-xs font-semibold whitespace-nowrap cursor-pointer transition-all ${
               subTab === tab.id
-                ? 'bg-white text-[#0B0B0A] after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[2px] after:bg-[#D93025]'
-                : 'text-[#555550] hover:bg-white/60 hover:text-[#0B0B0A]'
+                ? 'bg-[#0F766E] text-white shadow-xs'
+                : 'text-slate-600 hover:bg-white hover:text-[#0F172A]'
             }`}
           >
             {tab.label}
@@ -341,19 +341,19 @@ export function PracticeView({
          ============================================================ */}
       {subTab === 'drill' && (
         <section className="bg-white">
-          <div className="grid grid-cols-1 lg:grid-cols-12 lg:divide-x lg:divide-[#E5E5E0]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 lg:divide-x lg:divide-[#E2E8F0]">
             {/* Left Stage (7 cols) */}
             <div className="drafting-surface flex flex-col items-center justify-between p-6 sm:p-10 lg:col-span-7">
               {/* Top Info Bar */}
-              <div className="flex w-full items-center justify-between border-b border-[#E5E5E0] pb-4">
+              <div className="flex w-full items-center justify-between border-b border-[#E2E8F0] pb-4">
                 <div>
                   <div className="flex items-baseline gap-3">
-                    <span className="font-mono text-lg text-[#D93025]">
+                    <span className="font-mono text-lg text-[#0F766E]">
                       {activeDrillEntry?.pinyin}
                     </span>
-                    <span className="text-sm text-[#0B0B0A]">{activeDrillEntry?.meaning}</span>
+                    <span className="text-sm text-[#0F172A]">{activeDrillEntry?.meaning}</span>
                   </div>
-                  <div className="mt-1 font-mono text-xs text-[#555550] tabular-nums">
+                  <div className="mt-1 font-mono text-xs text-[#475569] tabular-nums">
                     Character {safeDrillIndex + 1} of {drillChars.length} · Mistakes: {drillMistakes} · Completed: {drillCompleted.length}
                   </div>
                 </div>
@@ -361,7 +361,7 @@ export function PracticeView({
                   type="button"
                   onClick={() => speakMandarin(activeDrillChar)}
                   aria-label={`Pronounce ${activeDrillChar}`}
-                  className="inline-flex h-9 w-9 items-center justify-center border border-[#E5E5E0] hover:border-[#0B0B0A] cursor-pointer"
+                  className="inline-flex h-9 w-9 items-center justify-center border border-[#E2E8F0] hover:border-[#0F172A] cursor-pointer"
                 >
                   <Volume2 className="h-4 w-4" />
                 </button>
@@ -395,26 +395,26 @@ export function PracticeView({
                 />
                 <p
                   aria-live="polite"
-                  className="mt-4 text-xs font-medium text-[#555550]"
+                  className="mt-4 text-xs font-medium text-[#475569]"
                 >
                   {drillStatusMsg}
                 </p>
               </div>
 
               {/* Canvas Action Bar */}
-              <div className="flex w-full flex-wrap items-center justify-between gap-2 border-t border-[#E5E5E0] pt-4">
+              <div className="flex w-full flex-wrap items-center justify-between gap-2 border-t border-[#E2E8F0] pt-4">
                 <div className="flex flex-wrap gap-2">
                   <button
                     type="button"
                     onClick={() => drillCanvasRef.current?.animate()}
-                    className="inline-flex items-center gap-1.5 border border-[#E5E5E0] bg-[#F7F7F5] px-3 py-2 text-xs font-medium text-[#0B0B0A] hover:border-[#0B0B0A] cursor-pointer"
+                    className="rounded-lg inline-flex items-center gap-1.5 border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-xs font-medium text-[#0F172A] hover:border-[#0F172A] cursor-pointer"
                   >
                     <Play className="h-3.5 w-3.5" /> Demo
                   </button>
                   <button
                     type="button"
                     onClick={() => drillCanvasRef.current?.showHint()}
-                    className="inline-flex items-center gap-1.5 border border-[#E5E5E0] bg-[#F7F7F5] px-3 py-2 text-xs font-medium text-[#0B0B0A] hover:border-[#0B0B0A] cursor-pointer"
+                    className="rounded-lg inline-flex items-center gap-1.5 border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-xs font-medium text-[#0F172A] hover:border-[#0F172A] cursor-pointer"
                   >
                     <HelpCircle className="h-3.5 w-3.5" /> Hint
                   </button>
@@ -425,7 +425,7 @@ export function PracticeView({
                       setDrillNonce((n) => n + 1);
                       setDrillStatusMsg('Canvas reset. Begin with stroke 1.');
                     }}
-                    className="inline-flex items-center gap-1.5 border border-[#E5E5E0] bg-[#F7F7F5] px-3 py-2 text-xs font-medium text-[#0B0B0A] hover:border-[#0B0B0A] cursor-pointer"
+                    className="rounded-lg inline-flex items-center gap-1.5 border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-xs font-medium text-[#0F172A] hover:border-[#0F172A] cursor-pointer"
                   >
                     <RotateCcw className="h-3.5 w-3.5" /> Retry
                   </button>
@@ -440,7 +440,7 @@ export function PracticeView({
                       setDrillMistakes(0);
                       setDrillStatusMsg('Trace stroke 1 along the guide.');
                     }}
-                    className="border border-[#E5E5E0] px-3 py-2 text-xs font-medium text-[#0B0B0A] disabled:opacity-40 hover:border-[#0B0B0A] cursor-pointer"
+                    className="border border-[#E2E8F0] px-3 py-2 text-xs font-medium text-[#0F172A] disabled:opacity-40 hover:border-[#0F172A] cursor-pointer"
                   >
                     Previous
                   </button>
@@ -451,7 +451,7 @@ export function PracticeView({
                       setDrillMistakes(0);
                       setDrillStatusMsg('Trace stroke 1 along the guide.');
                     }}
-                    className="bg-[#0B0B0A] px-4 py-2 text-xs font-medium text-white hover:bg-[#D93025] cursor-pointer"
+                    className="bg-[#0F172A] px-4 py-2 text-xs font-medium text-white hover:bg-[#0F766E] cursor-pointer"
                   >
                     Next Character
                   </button>
@@ -460,19 +460,19 @@ export function PracticeView({
             </div>
 
             {/* Right Control & Deck Sidebar (5 cols) */}
-            <div className="flex flex-col justify-between border-t border-[#E5E5E0] p-6 sm:p-8 lg:col-span-5 lg:border-t-0">
+            <div className="flex flex-col justify-between border-t border-[#E2E8F0] p-6 sm:p-8 lg:col-span-5 lg:border-t-0">
               <div className="space-y-6">
                 {/* Mode & Grid Controls */}
                 <div>
-                  <h2 className="text-xs font-semibold text-[#0B0B0A]">Session Configuration</h2>
-                  <div className="mt-3 grid grid-cols-2 border border-[#E5E5E0]">
+                  <h2 className="text-xs font-semibold text-[#0F172A]">Session Configuration</h2>
+                  <div className="mt-3 grid grid-cols-2 border border-[#E2E8F0]">
                     <button
                       type="button"
                       onClick={() => setDrillRecallMode(false)}
-                      className={`px-3 py-2.5 text-xs font-medium cursor-pointer ${
+                      className={`rounded-lg px-3 py-2.5 text-xs font-medium cursor-pointer ${
                         !drillRecallMode
-                          ? 'bg-[#0B0B0A] text-white'
-                          : 'bg-[#F7F7F5] text-[#555550] hover:text-[#0B0B0A]'
+                          ? 'bg-[#0F172A] text-white'
+                          : 'bg-[#F8FAFC] text-[#475569] hover:text-[#0F172A]'
                       }`}
                     >
                       Guided Tracing
@@ -480,10 +480,10 @@ export function PracticeView({
                     <button
                       type="button"
                       onClick={() => setDrillRecallMode(true)}
-                      className={`px-3 py-2.5 text-xs font-medium cursor-pointer ${
+                      className={`rounded-lg px-3 py-2.5 text-xs font-medium cursor-pointer ${
                         drillRecallMode
-                          ? 'bg-[#D93025] text-white'
-                          : 'bg-[#F7F7F5] text-[#555550] hover:text-[#0B0B0A]'
+                          ? 'bg-[#0F766E] text-white'
+                          : 'bg-[#F8FAFC] text-[#475569] hover:text-[#0F172A]'
                       }`}
                     >
                       Blind Recall
@@ -491,8 +491,8 @@ export function PracticeView({
                   </div>
 
                   <div className="mt-4 flex items-center justify-between">
-                    <span className="text-xs text-[#555550]">Grid Style</span>
-                    <div className="flex border border-[#E5E5E0]">
+                    <span className="text-xs text-[#475569]">Grid Style</span>
+                    <div className="flex border border-[#E2E8F0]">
                       {(
                         [
                           { id: 'mizige', label: 'Mi Zi' },
@@ -505,10 +505,10 @@ export function PracticeView({
                           key={g.id}
                           type="button"
                           onClick={() => setGridStyle(g.id)}
-                          className={`px-2.5 py-1.5 text-[11px] font-medium cursor-pointer ${
+                          className={`rounded-lg px-2.5 py-1.5 text-[11px] font-medium cursor-pointer ${
                             gridStyle === g.id
-                              ? 'bg-[#0B0B0A] text-white'
-                              : 'bg-white text-[#555550] hover:text-[#0B0B0A]'
+                              ? 'bg-[#0F172A] text-white'
+                              : 'bg-white text-[#475569] hover:text-[#0F172A]'
                           }`}
                         >
                           {g.label}
@@ -519,8 +519,8 @@ export function PracticeView({
                 </div>
 
                 {/* Custom Character Queue Input */}
-                <div className="border-t border-[#E5E5E0] pt-5">
-                  <label htmlFor="custom-drill-input" className="text-xs font-semibold text-[#0B0B0A]">
+                <div className="border-t border-[#E2E8F0] pt-5">
+                  <label htmlFor="custom-drill-input" className="text-xs font-semibold text-[#0F172A]">
                     Custom Practice Characters (Unlimited)
                   </label>
                   <input
@@ -532,7 +532,7 @@ export function PracticeView({
                       setDrillIndex(0);
                     }}
                     placeholder="Paste any Chinese characters..."
-                    className="mt-2 w-full border border-[#E5E5E0] bg-[#F7F7F5] px-3 py-2 font-hanzi text-base text-[#0B0B0A] focus:border-[#0B0B0A] focus:outline-none"
+                    className="mt-2 w-full border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 font-hanzi text-base text-[#0F172A] focus:border-[#0F172A] focus:outline-none"
                   />
                   <div className="mt-2.5 flex flex-wrap gap-1.5">
                     <button
@@ -541,7 +541,7 @@ export function PracticeView({
                         onPracticeQueueChange('二川十人月国小犬');
                         setDrillIndex(0);
                       }}
-                      className="border border-[#E5E5E0] bg-white px-2.5 py-1 text-[11px] text-[#555550] hover:border-[#0B0B0A] hover:text-[#0B0B0A] cursor-pointer"
+                      className="border border-[#E2E8F0] bg-white px-2.5 py-1 text-[11px] text-[#475569] hover:border-[#0F172A] hover:text-[#0F172A] cursor-pointer"
                     >
                       8 Stroke Rules
                     </button>
@@ -551,7 +551,7 @@ export function PracticeView({
                         onPracticeQueueChange('你好我学习汉字中国朋友');
                         setDrillIndex(0);
                       }}
-                      className="border border-[#E5E5E0] bg-white px-2.5 py-1 text-[11px] text-[#555550] hover:border-[#0B0B0A] hover:text-[#0B0B0A] cursor-pointer"
+                      className="border border-[#E2E8F0] bg-white px-2.5 py-1 text-[11px] text-[#475569] hover:border-[#0F172A] hover:text-[#0F172A] cursor-pointer"
                     >
                       HSK 1 Core
                     </button>
@@ -561,7 +561,7 @@ export function PracticeView({
                         onPracticeQueueChange('清请情晴精静');
                         setDrillIndex(0);
                       }}
-                      className="border border-[#E5E5E0] bg-white px-2.5 py-1 text-[11px] text-[#555550] hover:border-[#0B0B0A] hover:text-[#0B0B0A] cursor-pointer"
+                      className="border border-[#E2E8F0] bg-white px-2.5 py-1 text-[11px] text-[#475569] hover:border-[#0F172A] hover:text-[#0F172A] cursor-pointer"
                     >
                       青 Family
                     </button>
@@ -572,7 +572,7 @@ export function PracticeView({
                           onPracticeQueueChange(savedChars.join(''));
                           setDrillIndex(0);
                         }}
-                        className="border border-[#D93025] bg-white px-2.5 py-1 text-[11px] text-[#D93025] hover:bg-[#D93025] hover:text-white cursor-pointer"
+                        className="border border-[#0F766E] bg-white px-2.5 py-1 text-[11px] text-[#0F766E] hover:bg-[#0F766E] hover:text-white cursor-pointer"
                       >
                         My Vocabulary ({savedChars.length})
                       </button>
@@ -581,9 +581,9 @@ export function PracticeView({
                 </div>
 
                 {/* Active Queue Tile Matrix */}
-                <div className="border-t border-[#E5E5E0] pt-5">
-                  <div className="flex items-center justify-between text-xs text-[#555550]">
-                    <span className="font-semibold text-[#0B0B0A]">Drill Queue</span>
+                <div className="border-t border-[#E2E8F0] pt-5">
+                  <div className="flex items-center justify-between text-xs text-[#475569]">
+                    <span className="font-semibold text-[#0F172A]">Drill Queue</span>
                     <span className="font-mono tabular-nums">{drillChars.length} chars</span>
                   </div>
                   <div className="mt-3 flex flex-wrap gap-1.5">
@@ -600,10 +600,10 @@ export function PracticeView({
                           }}
                           className={`relative flex h-10 w-10 items-center justify-center border font-hanzi text-lg cursor-pointer transition-colors ${
                             active
-                              ? 'border-[#D93025] bg-[#D93025] text-white'
+                              ? 'border-[#0F766E] bg-[#0F766E] text-white'
                               : done
                                 ? 'border-[#1F5E4B] bg-[#1F5E4B]/10 text-[#1F5E4B]'
-                                : 'border-[#E5E5E0] bg-[#F7F7F5] text-[#0B0B0A] hover:border-[#0B0B0A]'
+                                : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] hover:border-[#0F172A]'
                           }`}
                         >
                           {ch}
@@ -617,11 +617,11 @@ export function PracticeView({
                 </div>
               </div>
 
-              <div className="mt-6 border-t border-[#E5E5E0] pt-4 text-xs text-[#555550]">
+              <div className="mt-6 border-t border-[#E2E8F0] pt-4 text-xs text-[#475569]">
                 <button
                   type="button"
                   onClick={() => onOpenChar(activeDrillChar)}
-                  className="font-medium text-[#0B0B0A] underline underline-offset-4 hover:text-[#D93025] cursor-pointer"
+                  className="font-medium text-[#0F172A] underline underline-offset-4 hover:text-[#0F766E] cursor-pointer"
                 >
                   Open full stroke breakdown for “{activeDrillChar}” in Dictionary →
                 </button>
@@ -636,22 +636,22 @@ export function PracticeView({
          ============================================================ */}
       {subTab === 'sentence' && (
         <section className="bg-white">
-          <div className="grid grid-cols-1 lg:grid-cols-12 lg:divide-x lg:divide-[#E5E5E0]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 lg:divide-x lg:divide-[#E2E8F0]">
             {/* Left Passage Selector & Text Matrix (7 cols) */}
             <div className="p-6 sm:p-10 lg:col-span-7">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E0] pb-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] pb-4">
                 <div>
                   <h2 className="font-editorial text-2xl font-medium">
                     Sentence &amp; Passage Writing Mode
                   </h2>
-                  <p className="mt-1 text-xs text-[#555550]">
+                  <p className="mt-1 text-xs text-[#475569]">
                     Practice full Tang poems, textbook sentences, or paste any Chinese passage up to 1,000 characters.
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => speakMandarin(customPassageText, 0.85)}
-                  className="inline-flex items-center gap-1.5 border border-[#0B0B0A] bg-white px-3 py-1.5 text-xs font-medium text-[#0B0B0A] hover:bg-[#0B0B0A] hover:text-white cursor-pointer"
+                  className="rounded-lg inline-flex items-center gap-1.5 border border-[#0F172A] bg-white px-3 py-1.5 text-xs font-medium text-[#0F172A] hover:bg-[#0F172A] hover:text-white cursor-pointer"
                 >
                   <Volume2 className="h-3.5 w-3.5" /> Listen Passage
                 </button>
@@ -673,14 +673,14 @@ export function PracticeView({
                       }}
                       className={`border p-3 text-left cursor-pointer transition-colors ${
                         selected
-                          ? 'border-[#0B0B0A] bg-[#0B0B0A] text-white'
-                          : 'border-[#E5E5E0] bg-[#F7F7F5] text-[#0B0B0A] hover:border-[#0B0B0A]'
+                          ? 'border-[#0F172A] bg-[#0F172A] text-white'
+                          : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] hover:border-[#0F172A]'
                       }`}
                     >
                       <div className="text-xs font-semibold">{p.title}</div>
                       <div
                         className={`mt-0.5 font-mono text-[11px] ${
-                          selected ? 'text-white/75' : 'text-[#555550]'
+                          selected ? 'text-white/75' : 'text-[#475569]'
                         }`}
                       >
                         {p.author} · {p.level}
@@ -692,7 +692,7 @@ export function PracticeView({
 
               {/* Custom Passage Textarea */}
               <div className="mt-5">
-                <label htmlFor="passage-textarea" className="text-xs font-semibold text-[#0B0B0A]">
+                <label htmlFor="passage-textarea" className="text-xs font-semibold text-[#0F172A]">
                   Or Paste Your Own Chinese Sentence / Essay
                 </label>
                 <textarea
@@ -705,13 +705,13 @@ export function PracticeView({
                     setPassageDoneIndices([]);
                   }}
                   placeholder="Paste any Chinese sentences here (up to 1,000 characters)..."
-                  className="mt-2 w-full border border-[#E5E5E0] bg-[#F7F7F5] p-3 font-hanzi text-base text-[#0B0B0A] focus:border-[#0B0B0A] focus:outline-none"
+                  className="mt-2 w-full border border-[#E2E8F0] bg-[#F8FAFC] p-3 font-hanzi text-base text-[#0F172A] focus:border-[#0F172A] focus:outline-none"
                 />
               </div>
 
               {/* Interactive Character Sequence Grid */}
-              <div className="mt-6 border-t border-[#E5E5E0] pt-5">
-                <div className="flex items-center justify-between text-xs text-[#555550]">
+              <div className="mt-6 border-t border-[#E2E8F0] pt-5">
+                <div className="flex items-center justify-between text-xs text-[#475569]">
                   <span>
                     Passage Sequence ({passageDoneIndices.length}/{passageChars.length} written)
                   </span>
@@ -733,10 +733,10 @@ export function PracticeView({
                         onClick={() => setPassageIndex(idx)}
                         className={`flex h-11 w-11 items-center justify-center border font-hanzi text-xl cursor-pointer transition-colors ${
                           active
-                            ? 'border-[#D93025] bg-[#D93025] text-white'
+                            ? 'border-[#0F766E] bg-[#0F766E] text-white'
                             : done
                               ? 'border-[#1F5E4B] bg-[#1F5E4B]/10 text-[#1F5E4B]'
-                              : 'border-[#E5E5E0] bg-white text-[#0B0B0A] hover:border-[#0B0B0A]'
+                              : 'border-[#E2E8F0] bg-white text-[#0F172A] hover:border-[#0F172A]'
                         }`}
                       >
                         {ch}
@@ -746,7 +746,7 @@ export function PracticeView({
                 </div>
 
                 {activePresetPassage && customPassageText === activePresetPassage.text && (
-                  <p className="mt-4 border-t border-[#E5E5E0] pt-3 text-xs italic leading-relaxed text-[#555550]">
+                  <p className="mt-4 border-t border-[#E2E8F0] pt-3 text-xs italic leading-relaxed text-[#475569]">
                     “{activePresetPassage.translation}”
                   </p>
                 )}
@@ -754,18 +754,18 @@ export function PracticeView({
             </div>
 
             {/* Right Active Passage Writing Stage (5 cols) */}
-            <div className="drafting-surface flex flex-col items-center justify-between border-t border-[#E5E5E0] p-6 sm:p-10 lg:col-span-5 lg:border-t-0">
-              <div className="flex w-full items-center justify-between border-b border-[#E5E5E0] pb-4">
+            <div className="rounded-xl drafting-surface flex flex-col items-center justify-between border-t border-[#E2E8F0] p-6 sm:p-10 lg:col-span-5 lg:border-t-0">
+              <div className="flex w-full items-center justify-between border-b border-[#E2E8F0] pb-4">
                 <div>
-                  <div className="font-mono text-base text-[#D93025]">
+                  <div className="font-mono text-base text-[#0F766E]">
                     {activePassageEntry?.pinyin}
                   </div>
-                  <div className="text-xs text-[#555550]">{activePassageEntry?.meaning}</div>
+                  <div className="text-xs text-[#475569]">{activePassageEntry?.meaning}</div>
                 </div>
                 <button
                   type="button"
                   onClick={() => setPassageOutline((v) => !v)}
-                  className="inline-flex items-center gap-1.5 border border-[#E5E5E0] px-3 py-1.5 text-xs text-[#0B0B0A] hover:border-[#0B0B0A] cursor-pointer"
+                  className="rounded-lg inline-flex items-center gap-1.5 border border-[#E2E8F0] px-3 py-1.5 text-xs text-[#0F172A] hover:border-[#0F172A] cursor-pointer"
                 >
                   {passageOutline ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
                   {passageOutline ? 'Outline On' : 'Recall Mode'}
@@ -793,11 +793,11 @@ export function PracticeView({
                 />
               </div>
 
-              <div className="flex w-full items-center justify-between border-t border-[#E5E5E0] pt-4">
+              <div className="flex w-full items-center justify-between border-t border-[#E2E8F0] pt-4">
                 <button
                   type="button"
                   onClick={() => passageCanvasRef.current?.animate()}
-                  className="inline-flex items-center gap-1.5 border border-[#E5E5E0] px-3 py-2 text-xs font-medium text-[#0B0B0A] hover:border-[#0B0B0A] cursor-pointer"
+                  className="rounded-lg inline-flex items-center gap-1.5 border border-[#E2E8F0] px-3 py-2 text-xs font-medium text-[#0F172A] hover:border-[#0F172A] cursor-pointer"
                 >
                   <Play className="h-3.5 w-3.5" /> Demo Stroke
                 </button>
@@ -806,14 +806,14 @@ export function PracticeView({
                     type="button"
                     disabled={safePassageIndex === 0}
                     onClick={() => setPassageIndex((i) => Math.max(0, i - 1))}
-                    className="border border-[#E5E5E0] px-3 py-2 text-xs font-medium disabled:opacity-40 cursor-pointer"
+                    className="border border-[#E2E8F0] px-3 py-2 text-xs font-medium disabled:opacity-40 cursor-pointer"
                   >
                     Prev
                   </button>
                   <button
                     type="button"
                     onClick={() => setPassageIndex((i) => (i + 1) % passageChars.length)}
-                    className="bg-[#0B0B0A] px-4 py-2 text-xs font-medium text-white hover:bg-[#D93025] cursor-pointer"
+                    className="bg-[#0F172A] px-4 py-2 text-xs font-medium text-white hover:bg-[#0F766E] cursor-pointer"
                   >
                     Next
                   </button>
@@ -829,11 +829,11 @@ export function PracticeView({
          ============================================================ */}
       {subTab === 'flashcards' && (
         <section className="bg-white">
-          <div className="grid grid-cols-1 lg:grid-cols-12 lg:divide-x lg:divide-[#E5E5E0]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 lg:divide-x lg:divide-[#E2E8F0]">
             {/* Left Deck Selector & Session Stats (4 cols) */}
             <div className="p-6 sm:p-10 lg:col-span-4">
               <h2 className="font-editorial text-2xl font-medium">SRS Review Deck</h2>
-              <p className="mt-1 text-xs text-[#555550]">
+              <p className="mt-1 text-xs text-[#475569]">
                 SM-2 spaced repetition intervals persist automatically in your browser.
               </p>
 
@@ -857,8 +857,8 @@ export function PracticeView({
                     }}
                     className={`flex w-full items-center justify-between border px-4 py-3 text-left text-xs font-medium cursor-pointer disabled:cursor-not-allowed disabled:opacity-45 ${
                       deckSource === d.id
-                        ? 'border-[#0B0B0A] bg-[#0B0B0A] text-white'
-                        : 'border-[#E5E5E0] bg-[#F7F7F5] text-[#0B0B0A] hover:border-[#0B0B0A]'
+                        ? 'border-[#0F172A] bg-[#0F172A] text-white'
+                        : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] hover:border-[#0F172A]'
                     }`}
                   >
                     <span>{d.label}</span>
@@ -867,28 +867,28 @@ export function PracticeView({
                 ))}
               </div>
 
-              <div className="mt-8 grid grid-cols-2 divide-x divide-[#E5E5E0] border border-[#E5E5E0] bg-[#F7F7F5]">
+              <div className="mt-8 grid grid-cols-2 divide-x divide-[#E2E8F0] border border-[#E2E8F0] bg-[#F8FAFC]">
                 <div className="p-4">
                   <div
                     data-testid="srs-reviewed-count"
-                    className="font-mono text-2xl font-medium text-[#0B0B0A] tabular-nums"
+                    className="font-mono text-2xl font-medium text-[#0F172A] tabular-nums"
                   >
                     {sessionReviewed}
                   </div>
-                  <div className="mt-1 text-xs text-[#555550]">Reviewed this session</div>
+                  <div className="mt-1 text-xs text-[#475569]">Reviewed this session</div>
                 </div>
                 <div className="p-4">
-                  <div className="font-mono text-2xl font-medium text-[#0B0B0A] tabular-nums">
+                  <div className="font-mono text-2xl font-medium text-[#0F172A] tabular-nums">
                     {currentSrs.intervalDays}d
                   </div>
-                  <div className="mt-1 text-xs text-[#555550]">Current card interval</div>
+                  <div className="mt-1 text-xs text-[#475569]">Current card interval</div>
                 </div>
               </div>
             </div>
 
             {/* Right Active Flashcard Stage (8 cols) */}
-            <div className="drafting-surface flex flex-col items-center justify-between border-t border-[#E5E5E0] p-6 sm:p-10 lg:col-span-8 lg:border-t-0">
-              <div className="flex w-full items-center justify-between text-xs text-[#555550] font-mono tabular-nums">
+            <div className="rounded-xl drafting-surface flex flex-col items-center justify-between border-t border-[#E2E8F0] p-6 sm:p-10 lg:col-span-8 lg:border-t-0">
+              <div className="flex w-full items-center justify-between text-xs text-[#475569] font-mono tabular-nums">
                 <span>
                   Card {safeCardIndex + 1} / {flashcardDeck.length}
                 </span>
@@ -897,25 +897,25 @@ export function PracticeView({
                 </span>
               </div>
 
-              <div className="my-8 flex w-full max-w-lg flex-col items-center border border-[#0B0B0A] bg-[#F7F7F5] p-8 text-center">
+              <div className="my-8 flex w-full max-w-lg flex-col items-center border border-[#0F172A] bg-[#F8FAFC] p-8 text-center">
                 {!cardFlipped ? (
                   <>
-                    <span className="font-mono text-xs text-[#8A8A84]">Recall Pinyin, Meaning &amp; Strokes</span>
-                    <div className="my-6 font-hanzi text-8xl text-[#0B0B0A]">
+                    <span className="font-mono text-xs text-[#64748B]">Recall Pinyin, Meaning &amp; Strokes</span>
+                    <div className="my-6 font-hanzi text-8xl text-[#0F172A]">
                       {currentCard.char}
                     </div>
                     <div className="flex items-center gap-3">
                       <button
                         type="button"
                         onClick={() => speakMandarin(currentCard.char)}
-                        className="inline-flex items-center gap-1.5 border border-[#E5E5E0] bg-white px-3.5 py-2 text-xs font-medium text-[#0B0B0A] hover:border-[#0B0B0A] cursor-pointer"
+                        className="rounded-lg inline-flex items-center gap-1.5 border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs font-medium text-[#0F172A] hover:border-[#0F172A] cursor-pointer"
                       >
                         <Volume2 className="h-3.5 w-3.5" /> Play Audio
                       </button>
                       <button
                         type="button"
                         onClick={() => setCardFlipped(true)}
-                        className="bg-[#0B0B0A] px-6 py-2 text-xs font-semibold text-white hover:bg-[#D93025] cursor-pointer"
+                        className="bg-[#0F172A] px-6 py-2 text-xs font-semibold text-white hover:bg-[#0F766E] cursor-pointer"
                       >
                         Show Answer
                       </button>
@@ -932,27 +932,27 @@ export function PracticeView({
                         autoAnimate
                       />
                       <div>
-                        <div className="font-mono text-xl text-[#D93025]">{currentCard.pinyin}</div>
-                        <div className="mt-1 text-base font-semibold text-[#0B0B0A]">
+                        <div className="font-mono text-xl text-[#0F766E]">{currentCard.pinyin}</div>
+                        <div className="mt-1 text-base font-semibold text-[#0F172A]">
                           {currentCard.meaning}
                         </div>
-                        <div className="mt-2 font-mono text-xs text-[#555550]">
+                        <div className="mt-2 font-mono text-xs text-[#475569]">
                           Radical: {currentCard.radical} · {currentCard.structure}
                         </div>
                         {currentCard.examples[0] && (
-                          <div className="mt-2 text-xs text-[#555550]">
-                            Example: <span className="font-hanzi text-sm text-[#0B0B0A]">{currentCard.examples[0].word}</span> ({currentCard.examples[0].meaning})
+                          <div className="mt-2 text-xs text-[#475569]">
+                            Example: <span className="font-hanzi text-sm text-[#0F172A]">{currentCard.examples[0].word}</span> ({currentCard.examples[0].meaning})
                           </div>
                         )}
                       </div>
                     </div>
 
-                    <div className="mt-8 grid w-full grid-cols-4 gap-2 border-t border-[#E5E5E0] pt-5">
+                    <div className="mt-8 grid w-full grid-cols-4 gap-2 border-t border-[#E2E8F0] pt-5">
                       {(
                         [
-                          { id: 'again', label: 'Again', sub: '1d', accent: 'hover:bg-[#D93025] hover:text-white hover:border-[#D93025]' },
-                          { id: 'hard', label: 'Hard', sub: '1–2d', accent: 'hover:bg-[#0B0B0A] hover:text-white' },
-                          { id: 'good', label: 'Good', sub: currentSrs.repetitions === 0 ? '1d' : '6d+', accent: 'bg-[#0B0B0A] text-white hover:bg-[#1F5E4B]' },
+                          { id: 'again', label: 'Again', sub: '1d', accent: 'hover:bg-[#0F766E] hover:text-white hover:border-[#0F766E]' },
+                          { id: 'hard', label: 'Hard', sub: '1–2d', accent: 'hover:bg-[#0F172A] hover:text-white' },
+                          { id: 'good', label: 'Good', sub: currentSrs.repetitions === 0 ? '1d' : '6d+', accent: 'bg-[#0F172A] text-white hover:bg-[#1F5E4B]' },
                           { id: 'easy', label: 'Easy', sub: '4d+', accent: 'hover:bg-[#1F5E4B] hover:text-white hover:border-[#1F5E4B]' },
                         ] as const
                       ).map((btn) => (
@@ -960,8 +960,8 @@ export function PracticeView({
                           key={btn.id}
                           type="button"
                           onClick={() => handleRateFlashcard(btn.id)}
-                          className={`border border-[#0B0B0A] px-2 py-2.5 text-center cursor-pointer transition-colors ${
-                            btn.id === 'good' ? btn.accent : `bg-white text-[#0B0B0A] ${btn.accent}`
+                          className={`rounded-lg border border-[#0F172A] px-2 py-2.5 text-center cursor-pointer transition-colors ${
+                            btn.id === 'good' ? btn.accent : `bg-white text-[#0F172A] ${btn.accent}`
                           }`}
                         >
                           <div className="text-xs font-semibold">{btn.label}</div>
@@ -973,7 +973,7 @@ export function PracticeView({
                 )}
               </div>
 
-              <p className="text-xs text-[#8A8A84]">
+              <p className="text-xs text-[#64748B]">
                 Rate your recall honestly after flipping to optimize long-term retention.
               </p>
             </div>
@@ -986,35 +986,35 @@ export function PracticeView({
          ============================================================ */}
       {subTab === 'dictation' && (
         <section className="bg-white">
-          <div className="grid grid-cols-1 lg:grid-cols-12 lg:divide-x lg:divide-[#E5E5E0]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 lg:divide-x lg:divide-[#E2E8F0]">
             {/* Left Audio Prompt Panel (5 cols) */}
             <div className="flex flex-col justify-between p-6 sm:p-10 lg:col-span-5">
               <div>
-                <p className="font-mono text-xs text-[#D93025]">
+                <p className="font-mono text-xs text-[#0F766E]">
                   Active Listening &amp; Memory Recall
                 </p>
                 <h2 className="mt-2 font-editorial text-2xl font-medium">
                   Mandarin Audio Dictation
                 </h2>
-                <p className="mt-2 text-xs leading-relaxed text-[#555550]">
+                <p className="mt-2 text-xs leading-relaxed text-[#475569]">
                   Listen to the pronunciation clue and write the Chinese character from memory on
                   the blank grid. Reveal the guide only when you need a hint.
                 </p>
 
-                <div className="mt-6 border border-[#E5E5E0] bg-[#F7F7F5] p-5">
-                  <div className="font-mono text-xs text-[#555550] tabular-nums">
+                <div className="mt-6 border border-[#E2E8F0] bg-[#F8FAFC] p-5">
+                  <div className="font-mono text-xs text-[#475569] tabular-nums">
                     Prompt {(dictIndex % dictationDeck.length) + 1} of {dictationDeck.length}
                   </div>
-                  <div className="mt-2 text-lg font-semibold text-[#0B0B0A]">
+                  <div className="mt-2 text-lg font-semibold text-[#0F172A]">
                     Meaning: “{activeDictEntry.meaning}”
                   </div>
-                  <div className="mt-1 font-mono text-sm text-[#D93025]">
+                  <div className="mt-1 font-mono text-sm text-[#0F766E]">
                     Pinyin: {activeDictEntry.pinyin}
                   </div>
                   {dictRevealed && (
-                    <div className="mt-3 border-t border-[#E5E5E0] pt-3">
-                      <span className="text-xs text-[#555550]">Answer: </span>
-                      <span className="font-hanzi text-2xl text-[#0B0B0A]">
+                    <div className="mt-3 border-t border-[#E2E8F0] pt-3">
+                      <span className="text-xs text-[#475569]">Answer: </span>
+                      <span className="font-hanzi text-2xl text-[#0F172A]">
                         {activeDictEntry.char}
                       </span>
                     </div>
@@ -1024,7 +1024,7 @@ export function PracticeView({
                     <button
                       type="button"
                       onClick={() => void speakMandarin(activeDictEntry.char, 0.95)}
-                      className="inline-flex items-center gap-1.5 bg-[#0B0B0A] px-4 py-2 text-xs font-medium text-white hover:bg-[#D93025] cursor-pointer"
+                      className="rounded-lg inline-flex items-center gap-1.5 bg-[#0F172A] px-4 py-2 text-xs font-medium text-white hover:bg-[#0F766E] cursor-pointer"
                     >
                       {speechState.activeText === activeDictEntry.char &&
                       speechState.status === 'loading' ? (
@@ -1037,11 +1037,11 @@ export function PracticeView({
                     <button
                       type="button"
                       onClick={() => void speakMandarin(activeDictEntry.char, 0.65)}
-                      className="border border-[#0B0B0A] bg-white px-4 py-2 text-xs font-medium text-[#0B0B0A] hover:bg-[#EFEFED] cursor-pointer"
+                      className="border border-[#0F172A] bg-white px-4 py-2 text-xs font-medium text-[#0F172A] hover:bg-[#F1F5F9] cursor-pointer"
                     >
                       Play Slow
                     </button>
-                    <div className="ml-auto flex border border-[#E5E5E0] bg-white">
+                    <div className="ml-auto flex border border-[#E2E8F0] bg-white">
                       {(
                         [
                           { id: 'Kore', label: 'Female' },
@@ -1052,10 +1052,10 @@ export function PracticeView({
                           key={v.id}
                           type="button"
                           onClick={() => setPreferredVoice(v.id)}
-                          className={`px-2.5 py-1.5 text-[11px] font-medium cursor-pointer ${
+                          className={`rounded-lg px-2.5 py-1.5 text-[11px] font-medium cursor-pointer ${
                             speechState.voice === v.id
-                              ? 'bg-[#0B0B0A] text-white'
-                              : 'text-[#555550] hover:text-[#0B0B0A]'
+                              ? 'bg-[#0F172A] text-white'
+                              : 'text-[#475569] hover:text-[#0F172A]'
                           }`}
                         >
                           {v.label}
@@ -1066,20 +1066,20 @@ export function PracticeView({
                 </div>
               </div>
 
-              <div className="mt-6 grid grid-cols-2 divide-x divide-[#E5E5E0] border border-[#E5E5E0]">
+              <div className="mt-6 grid grid-cols-2 divide-x divide-[#E2E8F0] border border-[#E2E8F0]">
                 <div className="p-4">
                   <div className="font-mono text-xl font-medium tabular-nums">{dictCompleted}</div>
-                  <div className="text-xs text-[#555550]">Characters recalled</div>
+                  <div className="text-xs text-[#475569]">Characters recalled</div>
                 </div>
                 <div className="p-4">
                   <div className="font-mono text-xl font-medium tabular-nums">{dictMistakes}</div>
-                  <div className="text-xs text-[#555550]">Current mistakes</div>
+                  <div className="text-xs text-[#475569]">Current mistakes</div>
                 </div>
               </div>
             </div>
 
             {/* Right Blank Recall Grid (7 cols) */}
-            <div className="drafting-surface flex flex-col items-center justify-between border-t border-[#E5E5E0] p-6 sm:p-10 lg:col-span-7 lg:border-t-0">
+            <div className="rounded-xl drafting-surface flex flex-col items-center justify-between border-t border-[#E2E8F0] p-6 sm:p-10 lg:col-span-7 lg:border-t-0">
               <HanziCanvas
                 key={`dict-${activeDictEntry.char}-${dictRevealed}-${dictNonce}`}
                 ref={dictCanvasRef}
@@ -1101,7 +1101,7 @@ export function PracticeView({
                 <button
                   type="button"
                   onClick={() => setDictRevealed((v) => !v)}
-                  className="inline-flex items-center gap-1.5 border border-[#E5E5E0] bg-white px-4 py-2 text-xs font-medium text-[#0B0B0A] hover:border-[#0B0B0A] cursor-pointer"
+                  className="rounded-lg inline-flex items-center gap-1.5 border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-medium text-[#0F172A] hover:border-[#0F172A] cursor-pointer"
                 >
                   {dictRevealed ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
                   {dictRevealed ? 'Hide Outline' : 'Reveal Character'}
@@ -1112,7 +1112,7 @@ export function PracticeView({
                     setDictMistakes(0);
                     setDictNonce((n) => n + 1);
                   }}
-                  className="border border-[#E5E5E0] bg-white px-4 py-2 text-xs font-medium text-[#0B0B0A] hover:border-[#0B0B0A] cursor-pointer"
+                  className="border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-medium text-[#0F172A] hover:border-[#0F172A] cursor-pointer"
                 >
                   Clear Grid
                 </button>
@@ -1124,7 +1124,7 @@ export function PracticeView({
                     setDictMistakes(0);
                     setDictNonce((n) => n + 1);
                   }}
-                  className="bg-[#0B0B0A] px-5 py-2 text-xs font-medium text-white hover:bg-[#D93025] cursor-pointer"
+                  className="bg-[#0F172A] px-5 py-2 text-xs font-medium text-white hover:bg-[#0F766E] cursor-pointer"
                 >
                   Next Word →
                 </button>
@@ -1140,20 +1140,20 @@ export function PracticeView({
       {subTab === 'match' && (
         <section className="bg-white">
           <div className="p-6 sm:p-10">
-            <div className="flex flex-col justify-between gap-4 border-b border-[#E5E5E0] pb-6 lg:flex-row lg:items-center">
+            <div className="flex flex-col justify-between gap-4 border-b border-[#E2E8F0] pb-6 lg:flex-row lg:items-center">
               <div>
-                <p className="font-mono text-xs text-[#D93025]">
+                <p className="font-mono text-xs text-[#0F766E]">
                   Visual Recognition · Pinyin &amp; Meaning Pairing
                 </p>
                 <h2 className="mt-1 font-editorial text-2xl font-medium">Hanzi Sticker Match</h2>
-                <p className="mt-1 text-xs text-[#555550]">
+                <p className="mt-1 text-xs text-[#475569]">
                   Match each Chinese character tile to its pinyin and English meaning tile. Every
                   correct match plays authentic Beijing Putonghua pronunciation.
                 </p>
               </div>
 
               <div className="flex flex-wrap items-center gap-3">
-                <div className="flex border border-[#E5E5E0] bg-[#F7F7F5] p-1">
+                <div className="flex border border-[#E2E8F0] bg-[#F8FAFC] p-1">
                   {(
                     [
                       { id: 'hsk1', label: 'HSK 1' },
@@ -1170,10 +1170,10 @@ export function PracticeView({
                         setMatchSource(src.id);
                         resetStickerMatch();
                       }}
-                      className={`px-2.5 py-1.5 text-xs font-medium cursor-pointer ${
+                      className={`rounded-lg px-2.5 py-1.5 text-xs font-medium cursor-pointer ${
                         matchSource === src.id
-                          ? 'bg-[#0B0B0A] text-white'
-                          : 'text-[#555550] hover:text-[#0B0B0A]'
+                          ? 'bg-[#0F172A] text-white'
+                          : 'text-[#475569] hover:text-[#0F172A]'
                       }`}
                     >
                       {src.label}
@@ -1181,7 +1181,7 @@ export function PracticeView({
                   ))}
                 </div>
 
-                <div className="flex border border-[#E5E5E0] bg-[#F7F7F5] p-1">
+                <div className="flex border border-[#E2E8F0] bg-[#F8FAFC] p-1">
                   {([6, 8, 12] as const).map((cnt) => (
                     <button
                       key={cnt}
@@ -1190,10 +1190,10 @@ export function PracticeView({
                         setMatchPairCount(cnt);
                         resetStickerMatch();
                       }}
-                      className={`px-2.5 py-1.5 font-mono text-xs cursor-pointer ${
+                      className={`rounded-lg px-2.5 py-1.5 font-mono text-xs cursor-pointer ${
                         matchPairCount === cnt
-                          ? 'bg-[#0B0B0A] text-white'
-                          : 'text-[#555550] hover:text-[#0B0B0A]'
+                          ? 'bg-[#0F172A] text-white'
+                          : 'text-[#475569] hover:text-[#0F172A]'
                       }`}
                     >
                       {cnt} Pairs
@@ -1204,7 +1204,7 @@ export function PracticeView({
                 <button
                   type="button"
                   onClick={() => resetStickerMatch()}
-                  className="inline-flex items-center gap-1.5 bg-[#0B0B0A] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#D93025] cursor-pointer"
+                  className="rounded-lg inline-flex items-center gap-1.5 bg-[#0F172A] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#0F766E] cursor-pointer"
                 >
                   <RotateCcw className="h-3.5 w-3.5" /> New Round
                 </button>
@@ -1212,23 +1212,23 @@ export function PracticeView({
             </div>
 
             {/* Telemetry Strip */}
-            <div className="mt-5 grid grid-cols-3 divide-x divide-[#E5E5E0] border border-[#E5E5E0] bg-[#F7F7F5]">
+            <div className="mt-5 grid grid-cols-3 divide-x divide-[#E2E8F0] border border-[#E2E8F0] bg-[#F8FAFC]">
               <div className="p-4">
                 <div className="font-mono text-xl font-medium tabular-nums">
                   {matchedPairIds.length} / {stickerMatchCards.length / 2}
                 </div>
-                <div className="text-xs text-[#555550]">Pairs matched</div>
+                <div className="text-xs text-[#475569]">Pairs matched</div>
               </div>
               <div className="p-4">
                 <div className="font-mono text-xl font-medium tabular-nums">{matchMoves}</div>
-                <div className="text-xs text-[#555550]">Attempts</div>
+                <div className="text-xs text-[#475569]">Attempts</div>
               </div>
               <div className="p-4">
                 <div className="font-mono text-xl font-medium tabular-nums">
                   {Math.floor(matchElapsedSec / 60)}:
                   {String(matchElapsedSec % 60).padStart(2, '0')}
                 </div>
-                <div className="text-xs text-[#555550]">Elapsed time</div>
+                <div className="text-xs text-[#475569]">Elapsed time</div>
               </div>
             </div>
 
@@ -1239,7 +1239,7 @@ export function PracticeView({
                   <div className="font-mono text-xs uppercase tracking-wider text-[#1F5E4B]">
                     Round Complete
                   </div>
-                  <p className="mt-1 text-sm text-[#0B0B0A]">
+                  <p className="mt-1 text-sm text-[#0F172A]">
                     Matched all {stickerMatchCards.length / 2} pairs in {matchMoves} attempts (
                     {matchMoves > 0
                       ? Math.round(((stickerMatchCards.length / 2) / matchMoves) * 100)
@@ -1254,14 +1254,14 @@ export function PracticeView({
                       onPracticeQueueChange(matchedPairIds.join(''));
                       onSubTabChange('drill');
                     }}
-                    className="bg-[#0B0B0A] px-4 py-2 text-xs font-medium text-white hover:bg-[#D93025] cursor-pointer"
+                    className="bg-[#0F172A] px-4 py-2 text-xs font-medium text-white hover:bg-[#0F766E] cursor-pointer"
                   >
                     Write These Characters →
                   </button>
                   <button
                     type="button"
                     onClick={() => resetStickerMatch()}
-                    className="border border-[#0B0B0A] bg-white px-4 py-2 text-xs font-medium text-[#0B0B0A] hover:bg-[#EFEFED] cursor-pointer"
+                    className="border border-[#0F172A] bg-white px-4 py-2 text-xs font-medium text-[#0F172A] hover:bg-[#F1F5F9] cursor-pointer"
                   >
                     Play Another Round
                   </button>
@@ -1270,7 +1270,7 @@ export function PracticeView({
             )}
 
             {/* Exposed-Grid Matching Tile Board */}
-            <div className="mt-6 grid grid-cols-2 border-t border-l border-[#E5E5E0] sm:grid-cols-3 md:grid-cols-4">
+            <div className="mt-6 grid grid-cols-2 border-t border-l border-[#E2E8F0] sm:grid-cols-3 md:grid-cols-4">
               {stickerMatchCards.map((card) => {
                 const isMatched = matchedPairIds.includes(card.pairId);
                 const isSelected = selectedTileIds.includes(card.id);
@@ -1282,14 +1282,14 @@ export function PracticeView({
                     type="button"
                     disabled={isMatched}
                     onClick={() => handleTileClick(card.id)}
-                    className={`flex min-h-[112px] flex-col items-center justify-center border-r border-b border-[#E5E5E0] p-4 text-center transition-colors ${
+                    className={`flex min-h-[112px] flex-col items-center justify-center border-r border-b border-[#E2E8F0] p-4 text-center transition-colors ${
                       isMatched
-                        ? 'bg-[#F7F7F5] text-[#8A8A84] opacity-45 cursor-default'
+                        ? 'bg-[#F8FAFC] text-[#64748B] opacity-45 cursor-default'
                         : isMismatch
-                          ? 'bg-[#D93025] text-white cursor-pointer'
+                          ? 'bg-[#0F766E] text-white cursor-pointer'
                           : isSelected
-                            ? 'bg-[#0B0B0A] text-white cursor-pointer'
-                            : 'bg-white text-[#0B0B0A] hover:bg-[#F7F7F5] cursor-pointer'
+                            ? 'bg-[#0F172A] text-white cursor-pointer'
+                            : 'bg-white text-[#0F172A] hover:bg-[#F8FAFC] cursor-pointer'
                     }`}
                   >
                     {card.kind === 'hanzi' ? (
@@ -1303,7 +1303,7 @@ export function PracticeView({
                       <>
                         <span
                           className={`font-mono text-sm font-medium ${
-                            isSelected || isMismatch ? 'text-white' : 'text-[#D93025]'
+                            isSelected || isMismatch ? 'text-white' : 'text-[#0F766E]'
                           }`}
                         >
                           {card.pinyin}
@@ -1319,7 +1319,7 @@ export function PracticeView({
             </div>
 
             {/* Quick Tang Poem Switch Link */}
-            <div className="mt-6 flex items-center justify-between border-t border-[#E5E5E0] pt-4 text-xs text-[#555550]">
+            <div className="mt-6 flex items-center justify-between border-t border-[#E2E8F0] pt-4 text-xs text-[#475569]">
               <span>
                 Want sentence writing instead? Switch to Sentence &amp; Passage ({CLASSIC_POEMS.length}{' '}
                 Tang poems available).
@@ -1327,7 +1327,7 @@ export function PracticeView({
               <button
                 type="button"
                 onClick={() => onSubTabChange('sentence')}
-                className="font-medium text-[#0B0B0A] underline underline-offset-4 hover:text-[#D93025] cursor-pointer"
+                className="font-medium text-[#0F172A] underline underline-offset-4 hover:text-[#0F766E] cursor-pointer"
               >
                 Open Passage Mode →
               </button>

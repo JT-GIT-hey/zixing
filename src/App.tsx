@@ -228,34 +228,38 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#F7F7F5] text-[#0B0B0A]">
-      <div className="mx-auto flex min-h-screen max-w-[1440px] flex-col bg-white xl:border-x xl:border-[#E5E5E0]">
-        <Header activeView={activeView} onNavigate={(view) => handleNavigate(view)} />
+    <div className="flex min-h-screen flex-col overflow-x-clip bg-[#F8FAFC] text-[#0F172A]">
+      <Header activeView={activeView} onNavigate={(view) => handleNavigate(view)} />
 
-        <main className="flex-1">
-          {activeView === 'overview' && (
-            <HomeView
-              onOpenChar={handleOpenChar}
-              onNavigate={handleNavigate}
-              onStartPracticeWithChars={handleStartPracticeWithChars}
-              onGenerateWorksheetWithChars={handleGenerateWorksheetWithChars}
-              onOpenCourse={handleOpenCourse}
-              onOpenHskLevel={handleOpenHskLevel}
-            />
-          )}
+      <main className="flex-1">
+        {activeView === 'overview' && (
+          <HomeView
+            onOpenChar={handleOpenChar}
+            onNavigate={handleNavigate}
+            onStartPracticeWithChars={handleStartPracticeWithChars}
+            onGenerateWorksheetWithChars={handleGenerateWorksheetWithChars}
+            onOpenCourse={handleOpenCourse}
+            onOpenHskLevel={handleOpenHskLevel}
+            savedCount={savedChars.length}
+            srsReviewedCount={Object.keys(srsMap).length}
+          />
+        )}
 
-          {activeView === 'dictionary' && (
-            <DictionaryView
-              selectedChar={selectedChar}
-              onSelectChar={setSelectedChar}
-              subTab={dictSubTab}
-              onSubTabChange={setDictSubTab}
-              savedChars={savedChars}
-              onToggleSave={handleToggleSave}
-              onPracticeChars={handleStartPracticeWithChars}
-              onWorksheetChars={handleGenerateWorksheetWithChars}
-            />
-          )}
+        {activeView !== 'overview' && (
+          <div className="mx-auto max-w-[1320px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+              {activeView === 'dictionary' && (
+                <DictionaryView
+                  selectedChar={selectedChar}
+                  onSelectChar={setSelectedChar}
+                  subTab={dictSubTab}
+                  onSubTabChange={setDictSubTab}
+                  savedChars={savedChars}
+                  onToggleSave={handleToggleSave}
+                  onPracticeChars={handleStartPracticeWithChars}
+                  onWorksheetChars={handleGenerateWorksheetWithChars}
+                />
+              )}
 
           {activeView === 'practice' && (
             <PracticeView
@@ -302,27 +306,29 @@ export default function App() {
               onWorksheetChars={handleGenerateWorksheetWithChars}
             />
           )}
-        </main>
+            </div>
+          </div>
+        )}
+      </main>
 
-        <Footer onNavigate={handleNavigate} />
-      </div>
+      <Footer onNavigate={handleNavigate} />
 
       {speechState.errorMessage && (
         <div
           role="alert"
-          className="no-print fixed right-4 bottom-4 z-50 flex max-w-sm items-start gap-3 border border-[#D93025] bg-white px-4 py-3 text-xs text-[#0B0B0A]"
+          className="no-print fixed right-4 bottom-4 z-50 flex max-w-sm items-start gap-3 rounded-xl border border-slate-300 bg-white px-4 py-3 text-xs text-[#0F172A] shadow-lg"
         >
           <div className="flex-1">
-            <div className="font-mono text-[10px] uppercase tracking-wider text-[#D93025]">
+            <div className="font-mono text-[11px] font-medium text-[#0F766E]">
               Audio Notice
             </div>
-            <p className="mt-0.5 leading-relaxed text-[#0B0B0A]">{speechState.errorMessage}</p>
+            <p className="mt-0.5 leading-relaxed text-slate-700">{speechState.errorMessage}</p>
           </div>
           <button
             type="button"
             onClick={clearSpeechError}
             aria-label="Dismiss audio notice"
-            className="p-0.5 text-[#555550] hover:text-[#0B0B0A] cursor-pointer"
+            className="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-[#0F172A] cursor-pointer"
           >
             <X className="h-3.5 w-3.5" />
           </button>

@@ -1,41 +1,46 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
-  --font-hanzi: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-hanzi: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-hanzi-serif: "Noto Serif SC", "Songti SC", "STSong", serif;
 
-  --color-paper: #F7F7F5;
+  --color-canvas: #F8FAFC;
   --color-surface: #FFFFFF;
-  --color-stone-subtle: #EFEFED;
-  --color-ink: #0B0B0A;
-  --color-ink-muted: #555550;
-  --color-ink-faint: #8A8A84;
-  --color-rule: #E5E5E0;
-  --color-rule-strong: #CECEC7;
-  --color-seal: #D93025;
-  --color-seal-dark: #B0231B;
-  --color-jade: #1F5E4B;
+  --color-surface-subtle: #F1F5F9;
+  --color-ink: #0F172A;
+  --color-ink-muted: #475569;
+  --color-ink-faint: #64748B;
+  --color-rule: #E2E8F0;
+  --color-rule-strong: #CBD5E1;
+  --color-jade: #0F766E;
+  --color-jade-hover: #115E59;
+  --color-jade-bright: #14B8A6;
+  --color-cobalt: #2563EB;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
-    background-color: var(--color-paper);
+    background-color: var(--color-canvas);
     color: var(--color-ink);
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
-  h1, h2, .font-editorial {
+  h1, h2, h3, .font-editorial {
     font-family: var(--font-display);
     text-wrap: balance;
-    letter-spacing: -0.028em;
+    letter-spacing: -0.025em;
   }
 
   .font-hanzi {
     font-family: var(--font-hanzi);
+  }
+
+  .font-hanzi-serif {
+    font-family: var(--font-hanzi-serif);
   }
 
   .tabular-nums {
@@ -48,53 +53,17 @@
   }
 }
 
-/* Precision architectural grid intersection markers (subtle Swiss drafting ticks) */
-.grid-band {
-  position: relative;
-}
-
-.grid-band::before,
-.grid-band::after {
-  content: "+";
-  position: absolute;
-  top: -7px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  line-height: 1;
-  color: #AEAEA6;
-  pointer-events: none;
-  user-select: none;
-  z-index: 10;
-}
-
-.grid-band::before {
-  left: -4px;
-}
-
-.grid-band::after {
-  right: -4px;
-}
-
-@media (max-width: 1460px) {
-  .grid-band::before,
-  .grid-band::after {
-    display: none;
-  }
-}
-
-/* Subtle architectural drafting-grid background for focal specimen stages */
+/* Modern sleek studio dot-matrix backdrop for interactive learning stages */
 .drafting-surface {
-  background-color: #F7F7F5;
-  background-image:
-    linear-gradient(to right, rgba(11, 11, 10, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(11, 11, 10, 0.035) 1px, transparent 1px);
-  background-size: 24px 24px;
+  background-color: #F8FAFC;
+  background-image: radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
 }
 
 /* Focus visibility for WCAG AA keyboard navigation */
 :focus-visible {
-  outline: 2px solid #D93025;
-  outline-offset: -2px;
+  outline: 2px solid #0F766E;
+  outline-offset: 2px;
 }
 
 /* Reduced motion compliance */
@@ -107,7 +76,7 @@
   }
 }
 
-/* Dedicated print stylesheet for watermark-free calligraphy worksheets */
+/* Dedicated print stylesheet for watermark-free worksheets */
 @media print {
   @page {
     margin: 12mm;
@@ -115,15 +84,10 @@
 
   body {
     background: #ffffff !important;
-    color: #0B0B0A !important;
+    color: #0F172A !important;
   }
 
   .no-print {
-    display: none !important;
-  }
-
-  .grid-band::before,
-  .grid-band::after {
     display: none !important;
   }
 

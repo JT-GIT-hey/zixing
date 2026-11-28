@@ -39,9 +39,9 @@ interface WorksheetsViewProps {
 }
 
 const GRID_COLOR_OPTIONS = [
-  { id: 'cinnabar', label: 'Cinnabar Red', stroke: '#DF9B95', border: '#D47B73' },
-  { id: 'sumi', label: 'Sumi Gray', stroke: '#CFCBC2', border: '#9E9A90' },
-  { id: 'jade', label: 'Jade Green', stroke: '#95BDB0', border: '#5A8F7E' },
+  { id: 'jade', label: 'Jade Green', stroke: '#99D5CD', border: '#5A9E95' },
+  { id: 'slate', label: 'Slate Gray', stroke: '#CBD5E1', border: '#94A3B8' },
+  { id: 'classic-red', label: 'Classic Red', stroke: '#E5A8A3', border: '#D47B73' },
 ] as const;
 
 export function WorksheetsView({
@@ -67,7 +67,7 @@ export function WorksheetsView({
   const [blankRowCount, setBlankRowCount] = useState(12);
   const [sheetTitle, setSheetTitle] = useState('Chinese Character Stroke Order Practice');
   const [gridStyle, setGridStyle] = useState<GridStyle>('mizige');
-  const [gridColorId, setGridColorId] = useState<(typeof GRID_COLOR_OPTIONS)[number]['id']>('cinnabar');
+  const [gridColorId, setGridColorId] = useState<(typeof GRID_COLOR_OPTIONS)[number]['id']>('jade');
   const [boxesPerRow, setBoxesPerRow] = useState(10);
   const [traceCount, setTraceCount] = useState(3);
   const [showStrokeSteps, setShowStrokeSteps] = useState(true);
@@ -200,22 +200,22 @@ export function WorksheetsView({
   };
 
   return (
-    <div className="bg-white text-[#0B0B0A]">
-      {/* Architectural Workspace Masthead (Hidden in Print) */}
-      <section className="no-print border-b border-[#E5E5E0] bg-white px-6 py-8 sm:px-10 lg:px-14">
-        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#8A8A84]">
-          Printable Calligraphy Press · HSK Analyzer · Pinyin &amp; Naming Tools
+    <div className="bg-white text-[#0F172A]">
+      {/* Modern Platform Workspace Header (Hidden in Print) */}
+      <section className="no-print border-b border-slate-200 bg-white px-6 py-7 sm:px-8">
+        <p className="text-xs font-medium text-[#0F766E]">
+          Study Sheets · HSK Text Diagnostic · Pinyin Converter · Cultural Tools
         </p>
-        <h1 className="mt-2 font-editorial text-3xl font-semibold sm:text-4xl">
-          Worksheets, HSK Analyzer &amp; Language Utilities
+        <h1 className="mt-1.5 font-editorial text-2xl font-bold text-[#0F172A] sm:text-3xl">
+          Printable Worksheets &amp; Language Utilities
         </h1>
       </section>
 
-      {/* Flush Full-Grid Sub-Tab Bar (Hidden in Print) */}
+      {/* Sleek Segmented Workspace Sub-Tab Bar (Hidden in Print) */}
       <div
         role="tablist"
         aria-label="Worksheet and utility tools"
-        className="no-print flex overflow-x-auto border-b border-[#E5E5E0] bg-[#F7F7F5]"
+        className="no-print flex items-center gap-1.5 overflow-x-auto border-b border-slate-200 bg-slate-50 px-6 py-2.5 sm:px-8"
       >
         {(
           [
@@ -231,10 +231,10 @@ export function WorksheetsView({
             type="button"
             aria-selected={subTab === tab.id}
             onClick={() => onSubTabChange(tab.id)}
-            className={`relative border-r border-[#E5E5E0] px-5 py-3.5 text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors ${
+            className={`rounded-lg px-4 py-2 text-xs font-semibold whitespace-nowrap cursor-pointer transition-all ${
               subTab === tab.id
-                ? 'bg-white text-[#0B0B0A] after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[2px] after:bg-[#D93025]'
-                : 'text-[#555550] hover:bg-white/60 hover:text-[#0B0B0A]'
+                ? 'bg-[#0F766E] text-white shadow-xs'
+                : 'text-slate-600 hover:bg-white hover:text-[#0F172A]'
             }`}
           >
             {tab.label}
@@ -247,10 +247,10 @@ export function WorksheetsView({
          ============================================================ */}
       {subTab === 'generator' && (
         <section className="bg-white">
-          <div className="grid grid-cols-1 lg:grid-cols-12 lg:divide-x lg:divide-[#E5E5E0]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 lg:divide-x lg:divide-[#E2E8F0]">
             {/* Left Configuration Panel (4 cols, hidden when printing) */}
-            <div className="no-print border-b border-[#E5E5E0] bg-white p-6 sm:p-8 lg:col-span-4 lg:border-b-0">
-              <div className="flex items-baseline justify-between border-b border-[#E5E5E0] pb-4">
+            <div className="no-print border-b border-[#E2E8F0] bg-white p-6 sm:p-8 lg:col-span-4 lg:border-b-0">
+              <div className="flex items-baseline justify-between border-b border-[#E2E8F0] pb-4">
                 <h2 className="font-editorial text-xl font-medium">Sheet Settings</h2>
                 <span className="font-mono text-xs text-[#1F5E4B] tabular-nums">
                   {sheetMode === 'blank-paper'
@@ -262,15 +262,15 @@ export function WorksheetsView({
               <div className="mt-5 space-y-5">
                 {/* Sheet Mode: Character Practice vs Blank Chinese Writing Paper */}
                 <div>
-                  <span className="text-xs font-semibold text-[#0B0B0A]">Paper Type</span>
-                  <div className="mt-2 grid grid-cols-2 border border-[#0B0B0A]">
+                  <span className="text-xs font-semibold text-[#0F172A]">Paper Type</span>
+                  <div className="mt-2 grid grid-cols-2 border border-[#0F172A]">
                     <button
                       type="button"
                       onClick={() => setSheetMode('characters')}
                       className={`py-2 text-xs font-medium cursor-pointer ${
                         sheetMode === 'characters'
-                          ? 'bg-[#0B0B0A] text-white'
-                          : 'bg-white text-[#555550] hover:text-[#0B0B0A]'
+                          ? 'bg-[#0F172A] text-white'
+                          : 'bg-white text-[#475569] hover:text-[#0F172A]'
                       }`}
                     >
                       Character Practice
@@ -280,8 +280,8 @@ export function WorksheetsView({
                       onClick={() => setSheetMode('blank-paper')}
                       className={`py-2 text-xs font-medium cursor-pointer ${
                         sheetMode === 'blank-paper'
-                          ? 'bg-[#0B0B0A] text-white'
-                          : 'bg-white text-[#555550] hover:text-[#0B0B0A]'
+                          ? 'bg-[#0F172A] text-white'
+                          : 'bg-white text-[#475569] hover:text-[#0F172A]'
                       }`}
                     >
                       Blank Writing Paper
@@ -290,7 +290,7 @@ export function WorksheetsView({
                 </div>
 
                 <div>
-                  <label htmlFor="ws-title" className="text-xs font-semibold text-[#0B0B0A]">
+                  <label htmlFor="ws-title" className="text-xs font-semibold text-[#0F172A]">
                     Worksheet Header Title
                   </label>
                   <input
@@ -298,15 +298,15 @@ export function WorksheetsView({
                     type="text"
                     value={sheetTitle}
                     onChange={(e) => setSheetTitle(e.target.value)}
-                    className="mt-1.5 w-full border border-[#E5E5E0] bg-[#F7F7F5] px-3 py-2 text-xs text-[#0B0B0A] focus:border-[#0B0B0A] focus:outline-none"
+                    className="mt-1.5 w-full border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-xs text-[#0F172A] focus:border-[#0F172A] focus:outline-none"
                   />
                 </div>
 
                 {sheetMode === 'blank-paper' ? (
                   <div>
-                    <label htmlFor="blank-rows" className="block text-xs font-semibold text-[#0B0B0A]">
+                    <label htmlFor="blank-rows" className="block text-xs font-semibold text-[#0F172A]">
                       Grid Rows per Sheet:{' '}
-                      <strong className="font-mono text-[#D93025]">{blankRowCount}</strong>
+                      <strong className="font-mono text-[#0F766E]">{blankRowCount}</strong>
                     </label>
                     <input
                       id="blank-rows"
@@ -315,16 +315,16 @@ export function WorksheetsView({
                       max={16}
                       value={blankRowCount}
                       onChange={(e) => setBlankRowCount(Number(e.target.value))}
-                      className="mt-2 w-full accent-[#D93025]"
+                      className="mt-2 w-full accent-[#0F766E]"
                     />
-                    <p className="mt-1.5 text-[11px] text-[#555550]">
+                    <p className="mt-1.5 text-[11px] text-[#475569]">
                       Generates pure blank Mi Zi Ge, Tian Zi Ge, or Hui Gong Ge Chinese writing
                       paper ready for A4 or US Letter printing.
                     </p>
                   </div>
                 ) : (
                   <div>
-                    <label htmlFor="ws-chars" className="text-xs font-semibold text-[#0B0B0A]">
+                    <label htmlFor="ws-chars" className="text-xs font-semibold text-[#0F172A]">
                       Characters to Print (Up to 1,000)
                     </label>
                     <textarea
@@ -333,9 +333,9 @@ export function WorksheetsView({
                       value={worksheetInput}
                       onChange={(e) => onWorksheetInputChange(e.target.value)}
                       placeholder="Paste Chinese characters or sentences..."
-                      className="mt-1.5 w-full border border-[#0B0B0A] bg-[#F7F7F5] p-3 font-hanzi text-lg text-[#0B0B0A] focus:outline-none"
+                      className="mt-1.5 w-full border border-[#0F172A] bg-[#F8FAFC] p-3 font-hanzi text-lg text-[#0F172A] focus:outline-none"
                     />
-                    <div className="mt-2.5 text-[11px] font-medium text-[#555550]">
+                    <div className="mt-2.5 text-[11px] font-medium text-[#475569]">
                       Ready-Made Printable Packs:
                     </div>
                     <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -347,7 +347,7 @@ export function WorksheetsView({
                             onWorksheetInputChange(pack.chars);
                             setSheetTitle(pack.label);
                           }}
-                          className="border border-[#E5E5E0] px-2 py-1 text-[11px] text-[#555550] hover:border-[#0B0B0A] hover:text-[#0B0B0A] cursor-pointer"
+                          className="border border-[#E2E8F0] px-2 py-1 text-[11px] text-[#475569] hover:border-[#0F172A] hover:text-[#0F172A] cursor-pointer"
                         >
                           {pack.label}
                         </button>
@@ -359,7 +359,7 @@ export function WorksheetsView({
                             onWorksheetInputChange(savedChars.join(''));
                             setSheetTitle('My Saved Vocabulary Sheet');
                           }}
-                          className="border border-[#D93025] px-2 py-1 text-[11px] text-[#D93025] hover:bg-[#D93025] hover:text-white cursor-pointer"
+                          className="border border-[#0F766E] px-2 py-1 text-[11px] text-[#0F766E] hover:bg-[#0F766E] hover:text-white cursor-pointer"
                         >
                           My Vocab ({savedChars.length})
                         </button>
@@ -370,8 +370,8 @@ export function WorksheetsView({
 
                 {/* Grid Style */}
                 <div>
-                  <span className="text-xs font-semibold text-[#0B0B0A]">Grid Style</span>
-                  <div className="mt-2 grid grid-cols-3 border border-[#E5E5E0]">
+                  <span className="text-xs font-semibold text-[#0F172A]">Grid Style</span>
+                  <div className="mt-2 grid grid-cols-3 border border-[#E2E8F0]">
                     {(
                       [
                         { id: 'mizige', label: 'Mi Zi Ge' },
@@ -385,8 +385,8 @@ export function WorksheetsView({
                         onClick={() => setGridStyle(g.id)}
                         className={`py-2 text-xs font-medium cursor-pointer ${
                           gridStyle === g.id
-                            ? 'bg-[#0B0B0A] text-white'
-                            : 'bg-[#F7F7F5] text-[#555550] hover:text-[#0B0B0A]'
+                            ? 'bg-[#0F172A] text-white'
+                            : 'bg-[#F8FAFC] text-[#475569] hover:text-[#0F172A]'
                         }`}
                       >
                         {g.label}
@@ -398,7 +398,7 @@ export function WorksheetsView({
                 {/* Grid Color & Paper Size */}
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <span className="text-xs font-semibold text-[#0B0B0A]">Grid Ink</span>
+                    <span className="text-xs font-semibold text-[#0F172A]">Grid Ink</span>
                     <div className="mt-2 flex flex-col gap-1">
                       {GRID_COLOR_OPTIONS.map((c) => (
                         <button
@@ -407,8 +407,8 @@ export function WorksheetsView({
                           onClick={() => setGridColorId(c.id)}
                           className={`flex items-center justify-between border px-2.5 py-1.5 text-xs cursor-pointer ${
                             gridColorId === c.id
-                              ? 'border-[#0B0B0A] bg-[#0B0B0A] text-white'
-                              : 'border-[#E5E5E0] bg-white text-[#555550]'
+                              ? 'border-[#0F172A] bg-[#0F172A] text-white'
+                              : 'border-[#E2E8F0] bg-white text-[#475569]'
                           }`}
                         >
                           <span>{c.label}</span>
@@ -423,8 +423,8 @@ export function WorksheetsView({
                   </div>
 
                   <div>
-                    <span className="text-xs font-semibold text-[#0B0B0A]">Paper Format</span>
-                    <div className="mt-2 grid grid-cols-2 border border-[#E5E5E0]">
+                    <span className="text-xs font-semibold text-[#0F172A]">Paper Format</span>
+                    <div className="mt-2 grid grid-cols-2 border border-[#E2E8F0]">
                       {(['A4', 'Letter'] as const).map((fmt) => (
                         <button
                           key={fmt}
@@ -432,8 +432,8 @@ export function WorksheetsView({
                           onClick={() => setPageFormat(fmt)}
                           className={`py-2 text-xs font-medium cursor-pointer ${
                             pageFormat === fmt
-                              ? 'bg-[#0B0B0A] text-white'
-                              : 'bg-[#F7F7F5] text-[#555550]'
+                              ? 'bg-[#0F172A] text-white'
+                              : 'bg-[#F8FAFC] text-[#475569]'
                           }`}
                         >
                           {fmt}
@@ -441,8 +441,8 @@ export function WorksheetsView({
                       ))}
                     </div>
 
-                    <label htmlFor="boxes-per-row" className="mt-3 block text-xs text-[#555550]">
-                      Boxes / Row: <strong className="font-mono text-[#0B0B0A]">{boxesPerRow}</strong>
+                    <label htmlFor="boxes-per-row" className="mt-3 block text-xs text-[#475569]">
+                      Boxes / Row: <strong className="font-mono text-[#0F172A]">{boxesPerRow}</strong>
                     </label>
                     <input
                       id="boxes-per-row"
@@ -451,13 +451,13 @@ export function WorksheetsView({
                       max={12}
                       value={boxesPerRow}
                       onChange={(e) => setBoxesPerRow(Number(e.target.value))}
-                      className="mt-1 w-full accent-[#D93025]"
+                      className="mt-1 w-full accent-[#0F766E]"
                     />
 
                     {sheetMode === 'characters' && (
                       <>
-                        <label htmlFor="trace-count" className="mt-2 block text-xs text-[#555550]">
-                          Faded Traces: <strong className="font-mono text-[#0B0B0A]">{traceCount}</strong>
+                        <label htmlFor="trace-count" className="mt-2 block text-xs text-[#475569]">
+                          Faded Traces: <strong className="font-mono text-[#0F172A]">{traceCount}</strong>
                         </label>
                         <input
                           id="trace-count"
@@ -466,7 +466,7 @@ export function WorksheetsView({
                           max={Math.max(1, boxesPerRow - 2)}
                           value={traceCount}
                           onChange={(e) => setTraceCount(Number(e.target.value))}
-                          className="mt-1 w-full accent-[#D93025]"
+                          className="mt-1 w-full accent-[#0F766E]"
                         />
                       </>
                     )}
@@ -475,13 +475,13 @@ export function WorksheetsView({
 
                 {/* Toggles (Character Practice mode only) */}
                 {sheetMode === 'characters' && (
-                  <div className="space-y-2 border-t border-[#E5E5E0] pt-4 text-xs">
+                  <div className="space-y-2 border-t border-[#E2E8F0] pt-4 text-xs">
                     <label className="flex items-center gap-2 cursor-pointer">
                       <input
                         type="checkbox"
                         checked={showStrokeSteps}
                         onChange={(e) => setShowStrokeSteps(e.target.checked)}
-                        className="accent-[#0B0B0A]"
+                        className="accent-[#0F172A]"
                       />
                       <span>Include stroke-order step sequence row</span>
                     </label>
@@ -490,7 +490,7 @@ export function WorksheetsView({
                         type="checkbox"
                         checked={showPinyinHeader}
                         onChange={(e) => setShowPinyinHeader(e.target.checked)}
-                        className="accent-[#0B0B0A]"
+                        className="accent-[#0F172A]"
                       />
                       <span>Show Pinyin &amp; English meaning header</span>
                     </label>
@@ -498,12 +498,12 @@ export function WorksheetsView({
                 )}
 
                 {/* Export Actions */}
-                <div className="flex flex-col gap-2 border-t border-[#E5E5E0] pt-4">
+                <div className="flex flex-col gap-2 border-t border-[#E2E8F0] pt-4">
                   <button
                     type="button"
                     disabled={sheetMode === 'characters' && worksheetRows.length === 0}
                     onClick={() => window.print()}
-                    className="inline-flex items-center justify-center gap-2 bg-[#0B0B0A] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#D93025] cursor-pointer disabled:opacity-40"
+                    className="rounded-lg inline-flex items-center justify-center gap-2 bg-[#0F172A] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#0F766E] cursor-pointer disabled:opacity-40"
                   >
                     <Printer className="h-3.5 w-3.5" /> Print / Save Clean PDF ({pageFormat})
                   </button>
@@ -511,7 +511,7 @@ export function WorksheetsView({
                     type="button"
                     disabled={sheetMode === 'characters' && worksheetRows.length === 0}
                     onClick={handleDownloadHtmlSheet}
-                    className="inline-flex items-center justify-center gap-2 border border-[#0B0B0A] bg-white px-4 py-2 text-xs font-medium text-[#0B0B0A] hover:bg-[#EFEFED] cursor-pointer disabled:opacity-40"
+                    className="rounded-lg inline-flex items-center justify-center gap-2 border border-[#0F172A] bg-white px-4 py-2 text-xs font-medium text-[#0F172A] hover:bg-[#F1F5F9] cursor-pointer disabled:opacity-40"
                   >
                     <Download className="h-3.5 w-3.5" /> Export Standalone HTML Sheet
                   </button>
@@ -523,24 +523,24 @@ export function WorksheetsView({
             <div className="drafting-surface p-6 sm:p-10 lg:col-span-8">
               <div
                 data-testid="worksheet-preview-sheet"
-                className="print-sheet border border-[#CECEC7] bg-white p-6 sm:p-10"
+                className="print-sheet border border-[#CBD5E1] bg-white p-6 sm:p-10"
               >
                 {/* Sheet Masthead */}
-                <div className="flex items-end justify-between border-b border-[#0B0B0A] pb-4">
+                <div className="flex items-end justify-between border-b border-[#0F172A] pb-4">
                   <div>
-                    <h2 className="font-editorial text-2xl font-medium text-[#0B0B0A]">
+                    <h2 className="font-editorial text-2xl font-medium text-[#0F172A]">
                       {sheetMode === 'blank-paper'
                         ? sheetTitle || 'Blank Chinese Calligraphy Paper'
                         : sheetTitle || 'Chinese Character Practice Sheet'}
                     </h2>
-                    <div className="mt-1 font-mono text-[11px] text-[#555550] tabular-nums">
+                    <div className="mt-1 font-mono text-[11px] text-[#475569] tabular-nums">
                       {sheetMode === 'blank-paper'
                         ? `${blankRowCount} Rows × ${boxesPerRow} Squares`
                         : `${worksheetRows.length} Characters`}{' '}
                       · {pageFormat} · Name: ___________________ · Date: ____________
                     </div>
                   </div>
-                  <div className="font-mono text-[11px] text-[#8A8A84]">
+                  <div className="font-mono text-[11px] text-[#64748B]">
                     Watermark-Free Archival Grid
                   </div>
                 </div>
@@ -569,7 +569,7 @@ export function WorksheetsView({
                     ))}
                   </div>
                 ) : worksheetRows.length === 0 ? (
-                  <div className="py-16 text-center text-sm text-[#555550]">
+                  <div className="py-16 text-center text-sm text-[#475569]">
                     Enter at least one Chinese character on the left to generate your practice sheet.
                   </div>
                 ) : (
@@ -580,12 +580,12 @@ export function WorksheetsView({
                         {showPinyinHeader && (
                           <div className="mb-1.5 flex items-baseline justify-between gap-2 text-xs">
                             <div className="flex items-baseline gap-2.5">
-                              <span className="font-mono text-sm font-medium text-[#D93025]">
+                              <span className="font-mono text-sm font-medium text-[#0F766E]">
                                 {row.pinyin}
                               </span>
-                              <span className="text-[#555550]">{row.meaning}</span>
+                              <span className="text-[#475569]">{row.meaning}</span>
                             </div>
-                            <span className="font-mono text-[10px] text-[#8A8A84] tabular-nums">
+                            <span className="font-mono text-[10px] text-[#64748B] tabular-nums">
                               #{rIdx + 1}
                             </span>
                           </div>
@@ -612,7 +612,7 @@ export function WorksheetsView({
                             style={{ borderColor: activeGridColor.border }}
                           >
                             <GridOverlaySvg style={gridStyle} color={activeGridColor.stroke} />
-                            <span className="relative z-10 font-hanzi text-2xl sm:text-3xl text-[#0B0B0A]">
+                            <span className="relative z-10 font-hanzi text-2xl sm:text-3xl text-[#0F172A]">
                               {row.char}
                             </span>
                           </div>
@@ -657,26 +657,26 @@ export function WorksheetsView({
          ============================================================ */}
       {subTab === 'hsk-checker' && (
         <section className="bg-white">
-          <div className="grid grid-cols-1 lg:grid-cols-12 lg:divide-x lg:divide-[#E5E5E0]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 lg:divide-x lg:divide-[#E2E8F0]">
             {/* Left Text Input (6 cols) */}
             <div className="p-6 sm:p-10 lg:col-span-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h2 className="font-editorial text-2xl font-semibold">HSK Level Checker</h2>
-                  <p className="mt-1 text-xs text-[#555550]">
+                  <p className="mt-1 text-xs text-[#475569]">
                     Paste any Chinese article, dialogue, or essay for instant band analysis.
                   </p>
                 </div>
-                <div className="flex border border-[#E5E5E0]">
+                <div className="flex border border-[#E2E8F0]">
                   {(['3.0', '2.0'] as const).map((ver) => (
                     <button
                       key={ver}
                       type="button"
                       onClick={() => setHskVersion(ver)}
-                      className={`px-3 py-1.5 text-xs font-medium cursor-pointer ${
+                      className={`rounded-lg px-3 py-1.5 text-xs font-medium cursor-pointer ${
                         hskVersion === ver
-                          ? 'bg-[#0B0B0A] text-white'
-                          : 'bg-[#F7F7F5] text-[#555550]'
+                          ? 'bg-[#0F172A] text-white'
+                          : 'bg-[#F8FAFC] text-[#475569]'
                       }`}
                     >
                       HSK {ver}
@@ -694,14 +694,14 @@ export function WorksheetsView({
                 value={hskInput}
                 onChange={(e) => setHskInput(e.target.value)}
                 placeholder="Paste Chinese text here..."
-                className="mt-4 w-full border border-[#0B0B0A] bg-[#F7F7F5] p-4 font-hanzi text-lg leading-relaxed text-[#0B0B0A] focus:outline-none"
+                className="mt-4 w-full border border-[#0F172A] bg-[#F8FAFC] p-4 font-hanzi text-lg leading-relaxed text-[#0F172A] focus:outline-none"
               />
 
               <div className="mt-4 flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={() => onPracticeChars(hskInput)}
-                  className="inline-flex items-center gap-1.5 bg-[#0B0B0A] px-4 py-2 text-xs font-medium text-white hover:bg-[#D93025] cursor-pointer"
+                  className="rounded-lg inline-flex items-center gap-1.5 bg-[#0F172A] px-4 py-2 text-xs font-medium text-white hover:bg-[#0F766E] cursor-pointer"
                 >
                   <PenLine className="h-3.5 w-3.5" /> Drill These Characters
                 </button>
@@ -711,21 +711,21 @@ export function WorksheetsView({
                     onWorksheetInputChange(hskInput);
                     onSubTabChange('generator');
                   }}
-                  className="border border-[#0B0B0A] bg-white px-4 py-2 text-xs font-medium text-[#0B0B0A] hover:bg-[#EFEFED] cursor-pointer"
+                  className="border border-[#0F172A] bg-white px-4 py-2 text-xs font-medium text-[#0F172A] hover:bg-[#F1F5F9] cursor-pointer"
                 >
                   Generate Printable Sheet
                 </button>
               </div>
 
               {/* Interactive Annotated Character Output */}
-              <div className="mt-8 border-t border-[#E5E5E0] pt-5">
-                <h3 className="text-xs font-semibold text-[#0B0B0A]">
+              <div className="mt-8 border-t border-[#E2E8F0] pt-5">
+                <h3 className="text-xs font-semibold text-[#0F172A]">
                   Character-by-Character Annotation (Click any character to inspect stroke order)
                 </h3>
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {hskAnalysis.tokens.map((tok, i) =>
                     !tok.isChinese ? (
-                      <span key={i} className="self-end px-0.5 text-base text-[#8A8A84]">
+                      <span key={i} className="self-end px-0.5 text-base text-[#64748B]">
                         {tok.char}
                       </span>
                     ) : (
@@ -733,13 +733,13 @@ export function WorksheetsView({
                         key={`${tok.char}-${i}`}
                         type="button"
                         onClick={() => onOpenChar(tok.char)}
-                        className="group flex flex-col items-center border border-[#E5E5E0] bg-[#F7F7F5] px-2 py-1.5 hover:border-[#0B0B0A] hover:bg-white cursor-pointer"
+                        className="group flex flex-col items-center border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-1.5 hover:border-[#0F172A] hover:bg-white cursor-pointer"
                       >
-                        <span className="font-mono text-[10px] text-[#555550]">{tok.pinyin}</span>
-                        <span className="font-hanzi text-xl text-[#0B0B0A] group-hover:text-[#D93025]">
+                        <span className="font-mono text-[10px] text-[#475569]">{tok.pinyin}</span>
+                        <span className="font-hanzi text-xl text-[#0F172A] group-hover:text-[#0F766E]">
                           {tok.char}
                         </span>
-                        <span className="font-mono text-[9px] text-[#8A8A84]">
+                        <span className="font-mono text-[9px] text-[#64748B]">
                           {tok.level === 'beyond'
                             ? 'Ext'
                             : tok.level === 7
@@ -754,8 +754,8 @@ export function WorksheetsView({
             </div>
 
             {/* Right Quantitative Breakdown (6 cols) */}
-            <div className="border-t border-[#E5E5E0] p-6 sm:p-8 lg:col-span-6 lg:border-t-0">
-              <div className="grid grid-cols-3 divide-x divide-[#E5E5E0] border border-[#E5E5E0] bg-[#F7F7F5]">
+            <div className="border-t border-[#E2E8F0] p-6 sm:p-8 lg:col-span-6 lg:border-t-0">
+              <div className="grid grid-cols-3 divide-x divide-[#E2E8F0] border border-[#E2E8F0] bg-[#F8FAFC]">
                 <div className="p-4">
                   <div
                     data-testid="hsk-total-chars"
@@ -763,24 +763,24 @@ export function WorksheetsView({
                   >
                     {hskAnalysis.totalChars}
                   </div>
-                  <div className="mt-1 text-xs text-[#555550]">Total Hanzi</div>
+                  <div className="mt-1 text-xs text-[#475569]">Total Hanzi</div>
                 </div>
                 <div className="p-4">
                   <div className="font-mono text-2xl font-medium tabular-nums">
                     {hskAnalysis.uniqueChars}
                   </div>
-                  <div className="mt-1 text-xs text-[#555550]">Unique Hanzi</div>
+                  <div className="mt-1 text-xs text-[#475569]">Unique Hanzi</div>
                 </div>
                 <div className="p-4">
-                  <div className="font-mono text-lg font-medium text-[#D93025]">
+                  <div className="font-mono text-lg font-medium text-[#0F766E]">
                     {hskAnalysis.recommendedBand}
                   </div>
-                  <div className="mt-1 text-xs text-[#555550]">Estimated Band</div>
+                  <div className="mt-1 text-xs text-[#475569]">Estimated Band</div>
                 </div>
               </div>
 
               <div className="mt-8 space-y-4">
-                <h3 className="text-xs font-semibold text-[#0B0B0A]">
+                <h3 className="text-xs font-semibold text-[#0F172A]">
                   HSK {hskVersion} Level Distribution
                 </h3>
                 {Object.entries(hskAnalysis.countsByLevel).map(([label, count]) => {
@@ -788,17 +788,17 @@ export function WorksheetsView({
                   return (
                     <div key={label} className="space-y-1.5">
                       <div className="flex items-center justify-between text-xs">
-                        <span className="font-medium text-[#0B0B0A]">{label}</span>
-                        <span className="font-mono text-[#555550] tabular-nums">
+                        <span className="font-medium text-[#0F172A]">{label}</span>
+                        <span className="font-mono text-[#475569] tabular-nums">
                           {count} chars · {pct}%
                         </span>
                       </div>
-                      <div className="h-2 w-full bg-[#EFEFED]">
+                      <div className="h-2 w-full bg-[#F1F5F9]">
                         <div
-                          className="h-full bg-[#0B0B0A] transition-all"
+                          className="h-full bg-[#0F172A] transition-all"
                           style={{
                             width: `${pct}%`,
-                            backgroundColor: label === 'HSK 1' ? '#D93025' : '#0B0B0A',
+                            backgroundColor: label === 'HSK 1' ? '#0F766E' : '#0F172A',
                           }}
                         />
                       </div>
@@ -816,10 +816,10 @@ export function WorksheetsView({
          ============================================================ */}
       {subTab === 'pinyin' && (
         <section className="bg-white">
-          <div className="grid grid-cols-1 lg:grid-cols-12 lg:divide-x lg:divide-[#E5E5E0]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 lg:divide-x lg:divide-[#E2E8F0]">
             <div className="p-6 sm:p-10 lg:col-span-5">
               <h2 className="font-editorial text-2xl font-medium">Chinese to Pinyin Converter</h2>
-              <p className="mt-1 text-xs text-[#555550]">
+              <p className="mt-1 text-xs text-[#475569]">
                 Convert any Simplified or Traditional Chinese text into tone-marked ruby annotations
                 or numeric pinyin with Mandarin audio playback.
               </p>
@@ -832,18 +832,18 @@ export function WorksheetsView({
                 rows={5}
                 value={pinyinInput}
                 onChange={(e) => setPinyinInput(e.target.value)}
-                className="mt-4 w-full border border-[#0B0B0A] bg-[#F7F7F5] p-4 font-hanzi text-lg leading-relaxed text-[#0B0B0A] focus:outline-none"
+                className="mt-4 w-full border border-[#0F172A] bg-[#F8FAFC] p-4 font-hanzi text-lg leading-relaxed text-[#0F172A] focus:outline-none"
               />
 
               <div className="mt-4 flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={() => speakMandarin(pinyinInput, 0.85)}
-                  className="inline-flex items-center gap-1.5 bg-[#0B0B0A] px-4 py-2 text-xs font-medium text-white hover:bg-[#D93025] cursor-pointer"
+                  className="rounded-lg inline-flex items-center gap-1.5 bg-[#0F172A] px-4 py-2 text-xs font-medium text-white hover:bg-[#0F766E] cursor-pointer"
                 >
                   <Volume2 className="h-3.5 w-3.5" /> Read Aloud
                 </button>
-                <div className="flex border border-[#E5E5E0]">
+                <div className="flex border border-[#E2E8F0]">
                   {(
                     [
                       { id: 'ruby', label: 'Ruby Annotated' },
@@ -855,10 +855,10 @@ export function WorksheetsView({
                       key={m.id}
                       type="button"
                       onClick={() => setPinyinMode(m.id)}
-                      className={`px-3 py-2 text-xs font-medium cursor-pointer ${
+                      className={`rounded-lg px-3 py-2 text-xs font-medium cursor-pointer ${
                         pinyinMode === m.id
-                          ? 'bg-[#0B0B0A] text-white'
-                          : 'bg-[#F7F7F5] text-[#555550]'
+                          ? 'bg-[#0F172A] text-white'
+                          : 'bg-[#F8FAFC] text-[#475569]'
                       }`}
                     >
                       {m.label}
@@ -868,10 +868,10 @@ export function WorksheetsView({
               </div>
             </div>
 
-            <div className="border-t border-[#E5E5E0] p-6 sm:p-8 lg:col-span-7 lg:border-t-0">
-              <div className="flex items-baseline justify-between border-b border-[#E5E5E0] pb-3">
-                <span className="text-xs font-semibold text-[#0B0B0A]">Converted Output</span>
-                <span className="font-mono text-xs text-[#8A8A84]">
+            <div className="border-t border-[#E2E8F0] p-6 sm:p-8 lg:col-span-7 lg:border-t-0">
+              <div className="flex items-baseline justify-between border-b border-[#E2E8F0] pb-3">
+                <span className="text-xs font-semibold text-[#0F172A]">Converted Output</span>
+                <span className="font-mono text-xs text-[#64748B]">
                   Click any character to view stroke order
                 </span>
               </div>
@@ -881,7 +881,7 @@ export function WorksheetsView({
                   <div className="flex flex-wrap items-end gap-x-2 gap-y-4 leading-none">
                     {pinyinTokens.map((t, i) =>
                       !t.isChinese ? (
-                        <span key={i} className="pb-1 text-xl text-[#8A8A84]">
+                        <span key={i} className="pb-1 text-xl text-[#64748B]">
                           {t.char}
                         </span>
                       ) : (
@@ -889,10 +889,10 @@ export function WorksheetsView({
                           key={`${t.char}-${i}`}
                           type="button"
                           onClick={() => onOpenChar(t.char)}
-                          className="group flex flex-col items-center hover:text-[#D93025] cursor-pointer"
+                          className="group flex flex-col items-center hover:text-[#0F766E] cursor-pointer"
                         >
-                          <span className="font-mono text-xs text-[#D93025]">{t.pinyin}</span>
-                          <span className="mt-1 font-hanzi text-3xl text-[#0B0B0A] group-hover:text-[#D93025]">
+                          <span className="font-mono text-xs text-[#0F766E]">{t.pinyin}</span>
+                          <span className="mt-1 font-hanzi text-3xl text-[#0F172A] group-hover:text-[#0F766E]">
                             {t.char}
                           </span>
                         </button>
@@ -900,7 +900,7 @@ export function WorksheetsView({
                     )}
                   </div>
                 ) : (
-                  <p className="font-mono text-base leading-loose text-[#0B0B0A]">
+                  <p className="font-mono text-base leading-loose text-[#0F172A]">
                     {pinyinTokens
                       .map((t) =>
                         !t.isChinese
@@ -923,16 +923,16 @@ export function WorksheetsView({
          ============================================================ */}
       {subTab === 'culture' && (
         <section className="bg-white">
-          <div className="grid grid-cols-1 divide-y divide-[#E5E5E0] lg:grid-cols-2 lg:divide-x lg:divide-y-0">
+          <div className="grid grid-cols-1 divide-y divide-[#E2E8F0] lg:grid-cols-2 lg:divide-x lg:divide-y-0">
             {/* Zodiac Calculator */}
             <div className="bg-white p-6 sm:p-10">
-              <p className="font-mono text-xs text-[#555550]">Sexagenary Cycle (干支)</p>
+              <p className="font-mono text-xs text-[#475569]">Sexagenary Cycle (干支)</p>
               <h2 className="mt-1 font-editorial text-2xl font-medium">
                 Chinese Zodiac Calculator
               </h2>
 
               <div className="mt-5 flex items-center gap-4">
-                <label htmlFor="zodiac-year" className="text-xs font-semibold text-[#0B0B0A]">
+                <label htmlFor="zodiac-year" className="text-xs font-semibold text-[#0F172A]">
                   Birth Year
                 </label>
                 <input
@@ -942,11 +942,11 @@ export function WorksheetsView({
                   max={2099}
                   value={birthYear}
                   onChange={(e) => setBirthYear(Number(e.target.value) || 2000)}
-                  className="w-32 border border-[#0B0B0A] bg-[#F7F7F5] px-3 py-2 font-mono text-sm tabular-nums focus:outline-none"
+                  className="w-32 border border-[#0F172A] bg-[#F8FAFC] px-3 py-2 font-mono text-sm tabular-nums focus:outline-none"
                 />
               </div>
 
-              <div className="mt-6 flex flex-col items-start gap-6 border-t border-[#E5E5E0] pt-6 sm:flex-row">
+              <div className="mt-6 flex flex-col items-start gap-6 border-t border-[#E2E8F0] pt-6 sm:flex-row">
                 <HanziCanvas
                   char={zodiacResult.animal.char}
                   size={148}
@@ -955,28 +955,28 @@ export function WorksheetsView({
                   autoAnimate
                 />
                 <div className="space-y-2">
-                  <div className="font-mono text-xs text-[#D93025]">
+                  <div className="font-mono text-xs text-[#0F766E]">
                     {zodiacResult.year} · {zodiacResult.element} ({zodiacResult.elementChinese}) ·{' '}
                     {zodiacResult.polarity}
                   </div>
                   <h3 className="font-editorial text-2xl font-medium">
                     Year of the {zodiacResult.animal.animal} ({zodiacResult.animal.char})
                   </h3>
-                  <div className="font-mono text-xs text-[#555550]">
+                  <div className="font-mono text-xs text-[#475569]">
                     Pinyin: {zodiacResult.animal.pinyin} · Stem {zodiacResult.stem} · Branch{' '}
                     {zodiacResult.animal.branch}
                   </div>
-                  <p className="text-xs leading-relaxed text-[#555550]">
+                  <p className="text-xs leading-relaxed text-[#475569]">
                     {zodiacResult.animal.lore}
                   </p>
-                  <p className="text-xs text-[#0B0B0A]">
-                    <span className="text-[#555550]">Traits: </span>
+                  <p className="text-xs text-[#0F172A]">
+                    <span className="text-[#475569]">Traits: </span>
                     {zodiacResult.animal.traits}
                   </p>
                   <button
                     type="button"
                     onClick={() => onOpenChar(zodiacResult.animal.char)}
-                    className="mt-2 inline-block text-xs font-medium text-[#D93025] hover:underline cursor-pointer"
+                    className="mt-2 inline-block text-xs font-medium text-[#0F766E] hover:underline cursor-pointer"
                   >
                     Inspect stroke order for {zodiacResult.animal.char} →
                   </button>
@@ -986,14 +986,14 @@ export function WorksheetsView({
 
             {/* Chinese Name Generator */}
             <div className="bg-white p-6 sm:p-10">
-              <p className="font-mono text-xs text-[#555550]">Calligraphic Naming Studio</p>
+              <p className="font-mono text-xs text-[#475569]">Calligraphic Naming Studio</p>
               <h2 className="mt-1 font-editorial text-2xl font-medium">
                 Chinese Name Generator
               </h2>
 
               <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="eng-name-input" className="text-xs font-semibold text-[#0B0B0A]">
+                  <label htmlFor="eng-name-input" className="text-xs font-semibold text-[#0F172A]">
                     Your Name
                   </label>
                   <input
@@ -1002,12 +1002,12 @@ export function WorksheetsView({
                     value={englishName}
                     onChange={(e) => setEnglishName(e.target.value)}
                     placeholder="e.g. Clara, David, Mei..."
-                    className="mt-1.5 w-full border border-[#0B0B0A] bg-[#F7F7F5] px-3 py-2 text-sm focus:outline-none"
+                    className="mt-1.5 w-full border border-[#0F172A] bg-[#F8FAFC] px-3 py-2 text-sm focus:outline-none"
                   />
                 </div>
                 <div>
-                  <span className="text-xs font-semibold text-[#0B0B0A]">Aesthetic Direction</span>
-                  <div className="mt-1.5 grid grid-cols-2 border border-[#E5E5E0]">
+                  <span className="text-xs font-semibold text-[#0F172A]">Aesthetic Direction</span>
+                  <div className="mt-1.5 grid grid-cols-2 border border-[#E2E8F0]">
                     {(['scholarly', 'nature', 'virtue', 'modern'] as const).map((st) => (
                       <button
                         key={st}
@@ -1015,8 +1015,8 @@ export function WorksheetsView({
                         onClick={() => setNameStyle(st)}
                         className={`py-1.5 text-xs capitalize cursor-pointer ${
                           nameStyle === st
-                            ? 'bg-[#0B0B0A] text-white'
-                            : 'bg-[#F7F7F5] text-[#555550]'
+                            ? 'bg-[#0F172A] text-white'
+                            : 'bg-[#F8FAFC] text-[#475569]'
                         }`}
                       >
                         {st}
@@ -1026,29 +1026,29 @@ export function WorksheetsView({
                 </div>
               </div>
 
-              <div className="mt-6 divide-y divide-[#E5E5E0] border-t border-b border-[#E5E5E0]">
+              <div className="mt-6 divide-y divide-[#E2E8F0] border-t border-b border-[#E2E8F0]">
                 {generatedNames.map((item) => (
                   <div key={item.fullName} className="flex items-start justify-between gap-4 py-4">
                     <div>
                       <div className="flex items-baseline gap-3">
-                        <span className="font-hanzi text-2xl text-[#0B0B0A]">{item.fullName}</span>
-                        <span className="font-mono text-xs text-[#D93025]">{item.pinyin}</span>
+                        <span className="font-hanzi text-2xl text-[#0F172A]">{item.fullName}</span>
+                        <span className="font-mono text-xs text-[#0F766E]">{item.pinyin}</span>
                       </div>
-                      <p className="mt-1 text-xs text-[#555550]">{item.rationale}</p>
+                      <p className="mt-1 text-xs text-[#475569]">{item.rationale}</p>
                     </div>
                     <div className="flex shrink-0 items-center gap-1.5">
                       <button
                         type="button"
                         onClick={() => speakMandarin(item.fullName)}
                         aria-label={`Pronounce ${item.fullName}`}
-                        className="border border-[#E5E5E0] p-2 hover:border-[#0B0B0A] cursor-pointer"
+                        className="border border-[#E2E8F0] p-2 hover:border-[#0F172A] cursor-pointer"
                       >
                         <Volume2 className="h-3.5 w-3.5" />
                       </button>
                       <button
                         type="button"
                         onClick={() => onPracticeChars(item.fullName)}
-                        className="border border-[#0B0B0A] px-2.5 py-1.5 text-[11px] font-medium hover:bg-[#0B0B0A] hover:text-white cursor-pointer"
+                        className="border border-[#0F172A] px-2.5 py-1.5 text-[11px] font-medium hover:bg-[#0F172A] hover:text-white cursor-pointer"
                       >
                         Practice
                       </button>

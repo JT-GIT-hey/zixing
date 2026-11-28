@@ -9,11 +9,11 @@ interface HeaderProps {
 }
 
 const NAV_ITEMS: { id: AppView; label: string }[] = [
-  { id: 'overview', label: 'Overview' },
-  { id: 'dictionary', label: 'Dictionary' },
-  { id: 'practice', label: 'Practice' },
-  { id: 'worksheets', label: 'Worksheets' },
+  { id: 'overview', label: 'Dashboard' },
   { id: 'curriculum', label: 'HSK & Courses' },
+  { id: 'practice', label: 'Practice' },
+  { id: 'dictionary', label: 'Dictionary' },
+  { id: 'worksheets', label: 'Worksheets' },
 ];
 
 export function Header({ activeView, onNavigate }: HeaderProps) {
@@ -26,21 +26,21 @@ export function Header({ activeView, onNavigate }: HeaderProps) {
   };
 
   return (
-    <header className="no-print sticky top-0 z-40 border-b border-[#E5E5E0] bg-white/95 backdrop-blur-xs">
-      <div className="flex h-14 items-stretch justify-between gap-8">
-        {/* Zone 1: Flush Brand Wordmark Cell */}
+    <header className="no-print sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-[1320px] items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
+        {/* Zone 1: Single-Element Brand Wordmark */}
         <button
           type="button"
           onClick={() => handleSelect('overview')}
-          className="flex items-center border-r border-[#E5E5E0] px-6 font-editorial text-lg font-semibold tracking-[-0.03em] text-[#0B0B0A] whitespace-nowrap shrink-0 cursor-pointer transition-colors hover:text-[#D93025] lg:px-8"
+          className="font-editorial text-[20px] font-bold tracking-[-0.03em] text-[#0F172A] whitespace-nowrap shrink-0 cursor-pointer transition-colors hover:text-[#0F766E]"
         >
           Zixing
         </button>
 
-        {/* Zone 2: 5 clean single-line navigation links */}
+        {/* Zone 2: 5 Single-Line Navigation Links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-8 text-[13px] font-medium"
+          className="hidden md:flex h-full items-center gap-7 text-sm font-medium"
         >
           {NAV_ITEMS.map((item) => {
             const active = activeView === item.id;
@@ -52,8 +52,8 @@ export function Header({ activeView, onNavigate }: HeaderProps) {
                 aria-current={active ? 'page' : undefined}
                 className={`relative flex h-full items-center whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
                   active
-                    ? 'text-[#0B0B0A] after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[2px] after:bg-[#D93025]'
-                    : 'text-[#555550] hover:text-[#0B0B0A]'
+                    ? 'font-semibold text-[#0F766E] after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[2px] after:rounded-full after:bg-[#0F766E]'
+                    : 'text-slate-600 hover:text-[#0F172A]'
                 }`}
               >
                 {item.label}
@@ -62,14 +62,14 @@ export function Header({ activeView, onNavigate }: HeaderProps) {
           })}
         </nav>
 
-        {/* Zone 3: Flush Primary Action Cell */}
-        <div className="flex items-stretch shrink-0">
+        {/* Zone 3: Single Primary Action */}
+        <div className="flex items-center gap-3 shrink-0">
           <button
             type="button"
             onClick={() => handleSelect('practice')}
-            className="hidden sm:inline-flex items-center justify-center border-l border-[#E5E5E0] bg-[#0B0B0A] px-6 text-xs font-semibold tracking-wide text-white whitespace-nowrap shrink-0 cursor-pointer transition-colors hover:bg-[#D93025]"
+            className="hidden sm:inline-flex items-center justify-center rounded-lg bg-[#0F766E] px-4 py-2 text-xs font-semibold text-white whitespace-nowrap shrink-0 cursor-pointer transition-colors hover:bg-[#115E59]"
           >
-            Start Practice
+            Start HSK Study
           </button>
 
           <button
@@ -77,20 +77,20 @@ export function Header({ activeView, onNavigate }: HeaderProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
-            className="inline-flex w-14 items-center justify-center border-l border-[#E5E5E0] text-[#0B0B0A] md:hidden cursor-pointer"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-[#0F172A] md:hidden cursor-pointer hover:bg-slate-50"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile navigation drawer */}
+      {/* Mobile Navigation Drawer */}
       {mobileOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="border-t border-[#E5E5E0] bg-white md:hidden"
+          className="border-t border-slate-200 bg-white px-4 py-3 md:hidden"
         >
-          <div className="flex flex-col divide-y divide-[#E5E5E0]">
+          <div className="flex flex-col gap-1">
             {NAV_ITEMS.map((item) => {
               const active = activeView === item.id;
               return (
@@ -98,15 +98,24 @@ export function Header({ activeView, onNavigate }: HeaderProps) {
                   key={item.id}
                   type="button"
                   onClick={() => handleSelect(item.id)}
-                  className={`flex min-h-[48px] items-center justify-between px-6 text-left text-sm font-medium ${
-                    active ? 'bg-[#F7F7F5] text-[#D93025]' : 'text-[#0B0B0A]'
+                  className={`flex min-h-[44px] items-center justify-between rounded-lg px-3 text-left text-sm font-medium ${
+                    active
+                      ? 'bg-[#F0FDFA] font-semibold text-[#0F766E]'
+                      : 'text-slate-700 hover:bg-slate-50'
                   }`}
                 >
                   <span>{item.label}</span>
-                  {active && <span className="font-mono text-[11px]">Current</span>}
+                  {active && <span className="font-mono text-[11px] text-[#0F766E]">Active</span>}
                 </button>
               );
             })}
+            <button
+              type="button"
+              onClick={() => handleSelect('practice')}
+              className="mt-2 flex min-h-[44px] items-center justify-center rounded-lg bg-[#0F766E] px-4 text-sm font-semibold text-white hover:bg-[#115E59]"
+            >
+              Start HSK Study
+            </button>
           </div>
         </nav>
       )}
