@@ -1,11 +1,17 @@
 /**
- * Authentic Mandarin Chinese (Putonghua) audio playback service.
- * Primary: Server-side Gemini TTS (/api/tts) returning 24kHz WAV audio,
- * cached across page reloads via Cache Storage + in-memory LRU Blob cache.
- * Automatic Fallback: Instant native browser zh-CN SpeechSynthesis whenever
- * /api/tts hits rate limits (429), cooldown, offline mode, or missing key,
- * so audio playback never interrupts study.
+ * 100% Free, Zero-API Authentic Mandarin Chinese (Putonghua) Audio Engine.
+ *
+ * Audio sources (no API key, no rate limits, $0 forever):
+ * 1. Pre-recorded native Mandarin studio MP3s hosted on jsDelivr CDN:
+ *    - HSK multi-character word recordings (`hugolpz/audio-cmn` CC-BY-SA)
+ *    - Full 4-tone + neutral-tone syllable banks (`hugolpz/audio-cmn` & `davinfifield/mp3-chinese-pinyin-sound`)
+ *    Cached persistently across sessions via browser Cache Storage + in-memory LRU Blob cache.
+ * 2. Built-in browser `zh-CN` SpeechSynthesis for full sentences, Tang poems,
+ *    and compounds outside the HSK word audio bank — with automatic sequential
+ *    human-syllable MP3 fallback on devices without a Mandarin OS voice.
  */
+
+import { pinyin } from 'pinyin-pro';
 
 export type MandarinVoice = 'Kore' | 'Puck';
 
@@ -16,18 +22,63 @@ export interface SpeechState {
   voice: MandarinVoice;
 }
 
-const MAX_CLIENT_CACHE = 240;
+const MAX_CLIENT_CACHE = 320;
 const VOICE_STORAGE_KEY = 'hanzistroke_tts_voice_v1';
-const PERSISTENT_CACHE_NAME = 'zixing-tts-audio-v1';
-const RATE_LIMIT_COOLDOWN_MS = 60_000;
+const PERSISTENT_CACHE_NAME = 'zixing-free-audio-v1';
+
+const HUGOLPZ_BASE = 'https://cdn.jsdelivr.net/gh/hugolpz/audio-cmn@master/64k';
+const DAVIN_BASE = 'https://cdn.jsdelivr.net/gh/davinfifield/mp3-chinese-pinyin-sound@master/mp3';
 
 const blobUrlCache = new Map<string, string>();
-const inflightRequests = new Map<string, Promise<string>>();
+const inflightRequests = new Map<string, Promise<string | null>>();
+const missingUrlCache = new Set<string>();
 const listeners = new Set<(state: SpeechState) => void>();
 
 let currentAudio: HTMLAudioElement | null = null;
 let activePlaybackId = 0;
-let cloudCooldownUntil = 0;
+
+const TONE_VOWEL_MAP: Record<string, [string, number]> = {
+  ā: ['a', 1],
+  á: ['a', 2],
+  ǎ: ['a', 3],
+  à: ['a', 4],
+  ē: ['e', 1],
+  é: ['e', 2],
+  ě: ['e', 3],
+  è: ['e', 4],
+  ī: ['i', 1],
+  í: ['i', 2],
+  ǐ: ['i', 3],
+  ì: ['i', 4],
+  ō: ['o', 1],
+  ó: ['o', 2],
+  ǒ: ['o', 3],
+  ò: ['o', 4],
+  ū: ['u', 1],
+  ú: ['u', 2],
+  ǔ: ['u', 3],
+  ù: ['u', 4],
+  ǖ: ['v', 1],
+  ǘ: ['v', 2],
+  ǚ: ['v', 3],
+  ǜ: ['v', 4],
+  ń: ['n', 2],
+  ň: ['n', 3],
+  ǹ: ['n', 4],
+  ḿ: ['m', 2],
+};
+
+// Warm up browser SpeechSynthesis voice list when available
+if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+  try {
+    window.speechSynthesis.getVoices();
+    window.speechSynthesis.addEventListener?.('voiceschanged', () => {
+      window.speechSynthesis.getVoices();
+    });
+  } catch {
+    // Ignore environments where speechSynthesis is restricted
+  }
+}
 
 function loadStoredVoice(): MandarinVoice {
   if (typeof window === 'undefined') return 'Kore';
@@ -114,6 +165,105 @@ export function stopMandarinAudio(): void {
   }
 }
 
+/**
+ * Normalize a single Pinyin syllable (tone-marked like "nǚ", "lüè", "mā" or numeric
+ * like "nv3", "ma0", "lu:4") into canonical numeric format with `v` for `ü` and
+ * tone `1`-`5` (where `5` is neutral tone).
+ */
+export function normalizePinyinTokenToNumeric(token: string): string | null {
+  const cleaned = token
+    .trim()
+    .toLowerCase()
+    .replace(/u:/g, 'v')
+    .replace(/['’]/g, '');
+
+  if (!cleaned) return null;
+
+  let tone = 0;
+  let base = '';
+
+  for (const ch of cleaned) {
+    const mapped = TONE_VOWEL_MAP[ch];
+    if (mapped) {
+      base += mapped[0];
+      tone = mapped[1];
+    } else if (ch === 'ü') {
+      base += 'v';
+    } else if (ch >= 'a' && ch <= 'z') {
+      base += ch;
+    } else if (ch >= '0' && ch <= '5') {
+      tone = Number(ch);
+    }
+  }
+
+  if (!base) return null;
+
+  // After j/q/x/y, standard pinyin writes `u` rather than `v`/`ü`
+  if (/^[jqxy]v/.test(base)) {
+    base = base[0] + 'u' + base.slice(2);
+  }
+
+  const normalizedTone = tone >= 1 && tone <= 4 ? tone : 5;
+  return `${base}${normalizedTone}`;
+}
+
+/**
+ * Convert any Chinese text or tone-marked Pinyin string into canonical numeric
+ * Pinyin syllables (e.g., "女" -> ["nv3"], "学习" -> ["xue2", "xi2"], "lǜ" -> ["lv4"]).
+ */
+export function textToNumericSyllables(text: string): string[] {
+  const trimmed = text.trim();
+  if (!trimmed) return [];
+
+  const cjkChars = trimmed.match(/[\u3400-\u9fff]/g);
+  if (cjkChars && cjkChars.length > 0) {
+    const onlyCjk = cjkChars.join('');
+    const rawSyllables = pinyin(onlyCjk, {
+      toneType: 'num',
+      type: 'array',
+      v: true,
+    });
+    return rawSyllables
+      .map((s) => normalizePinyinTokenToNumeric(s))
+      .filter((s): s is string => Boolean(s));
+  }
+
+  // Tone-marked or numeric Pinyin string (e.g., Pinyin Chart "mā", "nǚ", "lǜ")
+  const tokens = trimmed.split(/[\s,/·\-]+/).filter(Boolean);
+  return tokens
+    .map((t) => normalizePinyinTokenToNumeric(t))
+    .filter((s): s is string => Boolean(s));
+}
+
+/**
+ * Build ordered CDN URLs for a canonical numeric syllable (e.g. "nv3", "ma5", "qing1").
+ * Both sources are CORS-enabled native Putonghua studio MP3 banks hosted on jsDelivr.
+ */
+export function buildSyllableAudioUrls(numericSyllable: string, voice: MandarinVoice): string[] {
+  const match = /^([a-z]+)([1-5])$/.exec(numericSyllable);
+  if (!match) return [];
+
+  const [, base, tone] = match;
+  const davinBase = base.replace(/v/g, 'uu');
+  const davinUrl = `${DAVIN_BASE}/${davinBase}${tone}.mp3`;
+  const hugoUrl = `${HUGOLPZ_BASE}/syllabs/cmn-${base}${tone}.mp3`;
+
+  // Neutral tone (5): hugolpz only carries tones 1-4, while davinfifield carries tone 5
+  if (tone === '5') {
+    const davinFallback1 = `${DAVIN_BASE}/${davinBase}1.mp3`;
+    const hugoFallback1 = `${HUGOLPZ_BASE}/syllabs/cmn-${base}1.mp3`;
+    return voice === 'Puck'
+      ? [davinUrl, davinFallback1, hugoFallback1]
+      : [davinUrl, hugoFallback1, davinFallback1];
+  }
+
+  return voice === 'Puck' ? [davinUrl, hugoUrl] : [hugoUrl, davinUrl];
+}
+
+export function buildHskWordAudioUrl(word: string): string {
+  return `${HUGOLPZ_BASE}/hsk/cmn-${encodeURIComponent(word)}.mp3`;
+}
+
 function getCachedBlobUrl(key: string): string | undefined {
   const url = blobUrlCache.get(key);
   if (!url) return undefined;
@@ -137,7 +287,7 @@ function cacheBlobUrl(key: string, url: string): void {
 }
 
 function buildCacheRequestUrl(cacheKey: string): string {
-  return `/__zixing_tts_cache__/${encodeURIComponent(cacheKey)}`;
+  return `/__zixing_free_audio__/${encodeURIComponent(cacheKey)}`;
 }
 
 async function readPersistentAudioBlob(cacheKey: string): Promise<Blob | null> {
@@ -159,33 +309,20 @@ async function writePersistentAudioBlob(cacheKey: string, blob: Blob): Promise<v
     const cache = await window.caches.open(PERSISTENT_CACHE_NAME);
     await cache.put(
       buildCacheRequestUrl(cacheKey),
-      new Response(blob, { headers: { 'Content-Type': blob.type || 'audio/wav' } })
+      new Response(blob, { headers: { 'Content-Type': blob.type || 'audio/mpeg' } })
     );
   } catch {
     // Ignore storage quota or private-mode cache errors
   }
 }
 
-class CloudTtsError extends Error {
-  status: number;
-  constructor(status: number, message: string) {
-    super(message);
-    this.status = status;
-  }
-}
-
-async function fetchAuthenticMandarinUrl(
-  text: string,
-  rate: number,
-  voice: MandarinVoice
-): Promise<string> {
-  const speed = rate <= 0.78 ? 'slow' : 'normal';
-  const cacheKey = `${voice}|${speed}|${text}`;
-
+async function fetchFirstAvailableAudioBlobUrl(
+  candidateUrls: string[],
+  cacheKey: string
+): Promise<string | null> {
   const cached = getCachedBlobUrl(cacheKey);
   if (cached) return cached;
 
-  // Check persistent browser Cache Storage first (survives reloads, zero API quota!)
   const persistedBlob = await readPersistentAudioBlob(cacheKey);
   if (persistedBlob) {
     const persistedUrl = URL.createObjectURL(persistedBlob);
@@ -193,52 +330,131 @@ async function fetchAuthenticMandarinUrl(
     return persistedUrl;
   }
 
-  // Respect active rate-limit cooldown so clicks fall back instantly without hitting 429
-  if (Date.now() < cloudCooldownUntil) {
-    throw new CloudTtsError(429, 'Audio service rate limit cooldown active.');
-  }
-
   const inflight = inflightRequests.get(cacheKey);
   if (inflight) return inflight;
 
-  const requestPromise = (async () => {
-    const response = await fetch('/api/tts', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ text, rate, speed, voice }),
-    });
-
-    if (!response.ok) {
-      let message = 'Unable to load Mandarin audio.';
+  const promise = (async (): Promise<string | null> => {
+    for (const url of candidateUrls) {
+      if (missingUrlCache.has(url)) continue;
       try {
-        const errJson = (await response.json()) as { error?: string };
-        if (errJson.error) message = errJson.error;
+        const res = await fetch(url, { mode: 'cors' });
+        if (!res.ok) {
+          if (res.status === 404 || res.status === 403) {
+            missingUrlCache.add(url);
+          }
+          continue;
+        }
+        const blob = await res.blob();
+        if (!blob.size) continue;
+
+        void writePersistentAudioBlob(cacheKey, blob);
+        const objectUrl = URL.createObjectURL(blob);
+        cacheBlobUrl(cacheKey, objectUrl);
+        return objectUrl;
       } catch {
-        // Non-JSON error body
+        // Network error — try next mirror
       }
-      if (response.status === 429) {
-        cloudCooldownUntil = Date.now() + RATE_LIMIT_COOLDOWN_MS;
-      }
-      throw new CloudTtsError(response.status, message);
     }
-
-    const blob = await response.blob();
-    if (!blob.size) {
-      throw new CloudTtsError(502, 'Received empty audio clip.');
-    }
-
-    void writePersistentAudioBlob(cacheKey, blob);
-    const objectUrl = URL.createObjectURL(blob);
-    cacheBlobUrl(cacheKey, objectUrl);
-    return objectUrl;
+    return null;
   })();
 
-  inflightRequests.set(cacheKey, requestPromise);
+  inflightRequests.set(cacheKey, promise);
   try {
-    return await requestPromise;
+    return await promise;
   } finally {
     inflightRequests.delete(cacheKey);
   }
+}
+
+function computeAudioPlaybackRate(rate: number): number {
+  // Callers use 0.9 as standard natural speed and ~0.62-0.75 for slow study mode
+  if (rate <= 0.78) {
+    return Math.max(0.72, Math.min(0.88, rate + 0.14));
+  }
+  return Math.max(0.85, Math.min(1.18, rate / 0.9));
+}
+
+function playSingleBlobUrl(
+  blobUrl: string,
+  playbackRate: number,
+  playbackId: number
+): Promise<boolean> {
+  return new Promise((resolve) => {
+    if (playbackId !== activePlaybackId) {
+      resolve(false);
+      return;
+    }
+
+    const audio = new Audio(blobUrl);
+    audio.playbackRate = playbackRate;
+    if ('preservesPitch' in audio) {
+      audio.preservesPitch = true;
+    }
+    currentAudio = audio;
+
+    const cleanup = () => {
+      if (currentAudio === audio) {
+        currentAudio = null;
+      }
+    };
+
+    audio.onended = () => {
+      cleanup();
+      resolve(playbackId === activePlaybackId);
+    };
+
+    audio.onerror = () => {
+      cleanup();
+      resolve(false);
+    };
+
+    audio.play().catch(() => {
+      cleanup();
+      resolve(false);
+    });
+  });
+}
+
+async function playSyllableSequence(
+  syllables: string[],
+  rate: number,
+  voice: MandarinVoice,
+  activeText: string,
+  playbackId: number
+): Promise<boolean> {
+  const limited = syllables.slice(0, 32);
+  if (limited.length === 0) return false;
+
+  // Fetch all syllable clips in parallel (browser deduplicates & caches repeats)
+  const blobUrls = await Promise.all(
+    limited.map((syl) =>
+      fetchFirstAvailableAudioBlobUrl(buildSyllableAudioUrls(syl, voice), `syl:${voice}:${syl}`)
+    )
+  );
+
+  if (playbackId !== activePlaybackId) return false;
+
+  const playable = blobUrls.filter((u): u is string => Boolean(u));
+  if (playable.length === 0) return false;
+
+  const playbackRate = computeAudioPlaybackRate(rate);
+  notify({ status: 'playing', activeText, errorMessage: null });
+
+  for (const url of playable) {
+    if (playbackId !== activePlaybackId) return false;
+    const ok = await playSingleBlobUrl(url, playbackRate, playbackId);
+    if (!ok) {
+      if (playbackId === activePlaybackId) {
+        notify({ status: 'idle', activeText: '' });
+      }
+      return false;
+    }
+  }
+
+  if (playbackId === activePlaybackId) {
+    notify({ status: 'idle', activeText: '' });
+  }
+  return true;
 }
 
 function pickBestMandarinVoice(preferred: MandarinVoice): SpeechSynthesisVoice | null {
@@ -246,7 +462,10 @@ function pickBestMandarinVoice(preferred: MandarinVoice): SpeechSynthesisVoice |
   const voices = window.speechSynthesis.getVoices();
   if (!voices.length) return null;
 
-  const zhVoices = voices.filter((v) => /^zh([-_](CN|Hans|SG|TW))?$/i.test(v.lang) || v.lang.toLowerCase().startsWith('zh-cn'));
+  const zhVoices = voices.filter(
+    (v) =>
+      /^zh([-_](CN|Hans|SG|TW))?$/i.test(v.lang) || v.lang.toLowerCase().startsWith('zh-cn')
+  );
   if (!zhVoices.length) {
     return voices.find((v) => v.lang.toLowerCase().startsWith('zh')) || null;
   }
@@ -314,9 +533,8 @@ function speakWithBrowserMandarin(
 }
 
 /**
- * Play authentic native Beijing Mandarin (Putonghua) audio for any Chinese character,
- * word, or passage. Uses persisted Gemini HD TTS clips when available and falls back
- * seamlessly to native browser zh-CN speech if cloud rate limits are reached.
+ * Play authentic native Mandarin (Putonghua) audio for any Chinese character,
+ * Pinyin syllable, HSK word, sentence, or Tang poem — 100% free with zero API keys.
  */
 export async function speakMandarin(
   text: string,
@@ -343,53 +561,96 @@ export async function speakMandarin(
 
   notify({ status: 'loading', activeText: clean, errorMessage: null });
 
-  try {
-    const audioUrl = await fetchAuthenticMandarinUrl(clean, rate, voice);
+  const cjkChars = clean.match(/[\u3400-\u9fff]/g) || [];
+  const hasSentencePunctuation = /[，。！？；：、,.!?;:\n]/.test(clean);
 
-    if (playbackId !== activePlaybackId) {
-      return false;
-    }
-
-    const audio = new Audio(audioUrl);
-    currentAudio = audio;
-
-    audio.onended = () => {
-      if (playbackId === activePlaybackId) {
-        currentAudio = null;
-        notify({ status: 'idle', activeText: '' });
+  // 1. Single Hanzi or Pinyin syllable(s) (e.g., Character Studio, Pinyin Chart, Dictation)
+  if (cjkChars.length <= 1) {
+    const syllables = textToNumericSyllables(clean);
+    if (syllables.length > 0 && syllables.length <= 4) {
+      const played = await playSyllableSequence(syllables, rate, voice, clean, playbackId);
+      if (played || playbackId !== activePlaybackId) {
+        return played;
       }
-    };
-
-    audio.onerror = () => {
-      if (playbackId === activePlaybackId) {
-        currentAudio = null;
-        void speakWithBrowserMandarin(clean, rate, voice, playbackId);
-      }
-    };
-
-    notify({ status: 'playing', activeText: clean, errorMessage: null });
-    await audio.play();
-    return true;
-  } catch (err) {
-    if (playbackId !== activePlaybackId) {
-      return false;
     }
-
-    // Seamlessly fall back to built-in browser Mandarin voice on rate limits (429),
-    // missing API key (503), or transient cloud errors so study is never interrupted.
+    // Fallback to browser zh-CN voice if CDN is unreachable offline
     const fallbackPlayed = await speakWithBrowserMandarin(clean, rate, voice, playbackId);
-    if (fallbackPlayed) {
-      return true;
-    }
-
-    if (playbackId === activePlaybackId) {
-      const msg = err instanceof Error ? err.message : 'Unable to play Mandarin audio.';
-      notify({
-        status: 'error',
-        activeText: '',
-        errorMessage: msg,
-      });
-    }
+    if (fallbackPlayed || playbackId !== activePlaybackId) return fallbackPlayed;
+    notify({
+      status: 'error',
+      activeText: '',
+      errorMessage: 'Unable to play Mandarin audio. Please check your internet connection.',
+    });
     return false;
   }
+
+  // 2. Short multi-character Chinese word (2–4 chars, no sentence punctuation)
+  if (cjkChars.length <= 4 && !hasSentencePunctuation) {
+    const word = cjkChars.join('');
+    const hskUrl = buildHskWordAudioUrl(word);
+    const wordBlobUrl = await fetchFirstAvailableAudioBlobUrl([hskUrl], `hsk-word:${word}`);
+
+    if (playbackId !== activePlaybackId) return false;
+
+    if (wordBlobUrl) {
+      notify({ status: 'playing', activeText: clean, errorMessage: null });
+      const ok = await playSingleBlobUrl(
+        wordBlobUrl,
+        computeAudioPlaybackRate(rate),
+        playbackId
+      );
+      if (playbackId === activePlaybackId) {
+        notify({ status: 'idle', activeText: '' });
+      }
+      if (ok) return true;
+    }
+
+    // Word not in HSK single-file MP3 bank: prefer native browser zh-CN if available
+    if (pickBestMandarinVoice(voice)) {
+      const spoken = await speakWithBrowserMandarin(clean, rate, voice, playbackId);
+      if (spoken || playbackId !== activePlaybackId) return spoken;
+    }
+
+    // Otherwise play real human studio syllables sequentially so every device has authentic voice
+    const syllables = textToNumericSyllables(word);
+    if (syllables.length > 0) {
+      const seqPlayed = await playSyllableSequence(syllables, rate, voice, clean, playbackId);
+      if (seqPlayed || playbackId !== activePlaybackId) return seqPlayed;
+    }
+
+    const lastResort = await speakWithBrowserMandarin(clean, rate, voice, playbackId);
+    if (lastResort || playbackId !== activePlaybackId) return lastResort;
+    notify({
+      status: 'error',
+      activeText: '',
+      errorMessage: 'Unable to play Mandarin audio on this browser.',
+    });
+    return false;
+  }
+
+  // 3. Full sentences, dialogues, and Tang poems: free built-in browser zh-CN speech
+  if (pickBestMandarinVoice(voice)) {
+    const spoken = await speakWithBrowserMandarin(clean, rate, voice, playbackId);
+    if (spoken || playbackId !== activePlaybackId) return spoken;
+  }
+
+  // Fallback for devices without a Mandarin OS voice: sequential human studio syllables
+  const syllables = textToNumericSyllables(clean);
+  if (syllables.length > 0) {
+    const seqPlayed = await playSyllableSequence(syllables, rate, voice, clean, playbackId);
+    if (seqPlayed || playbackId !== activePlaybackId) return seqPlayed;
+  }
+
+  // Final attempt via default SpeechSynthesis even if getVoices() hasn't populated yet
+  const synthAttempt = await speakWithBrowserMandarin(clean, rate, voice, playbackId);
+  if (synthAttempt || playbackId !== activePlaybackId) return synthAttempt;
+
+  if (playbackId === activePlaybackId) {
+    notify({
+      status: 'error',
+      activeText: '',
+      errorMessage: 'Unable to play Mandarin audio on this browser.',
+    });
+  }
+  return false;
 }

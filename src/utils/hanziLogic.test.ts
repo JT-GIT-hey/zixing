@@ -22,6 +22,12 @@ import {
   searchCatalog,
 } from './hanziLogic';
 import type { FullHanziDict, HskVocabEntry } from './datasetLoader';
+import {
+  buildHskWordAudioUrl,
+  buildSyllableAudioUrls,
+  normalizePinyinTokenToNumeric,
+  textToNumericSyllables,
+} from './speech';
 
 test('extractChineseChars extracts only CJK ideographs and respects uniqueOnly', () => {
   assert.deepEqual(extractChineseChars('Hello 汉字, 汉! 123'), ['汉', '字', '汉']);
@@ -323,6 +329,60 @@ test('getCompoundExamplesForChar and getScriptPairs surface rich real dictionary
     'No script pair should have a placeholder meaning'
   );
 });
+
+test('zero-API Mandarin audio normalizes Hanzi and tone-marked Pinyin syllables accurately', () => {
+  assert.equal(normalizePinyinTokenToNumeric('mā'), 'ma1');
+  assert.equal(normalizePinyinTokenToNumeric('nǚ'), 'nv3');
+  assert.equal(normalizePinyinTokenToNumeric('lǜ'), 'lv4');
+  assert.equal(normalizePinyinTokenToNumeric('lüè'), 'lve4');
+  assert.equal(normalizePinyinTokenToNumeric('ma0'), 'ma5');
+  assert.equal(normalizePinyinTokenToNumeric('jū'), 'ju1');
+  assert.equal(normalizePinyinTokenToNumeric('jv1'), 'ju1');
+
+  assert.deepEqual(textToNumericSyllables('永'), ['yong3']);
+  assert.deepEqual(textToNumericSyllables('清'), ['qing1']);
+  assert.deepEqual(textToNumericSyllables('女'), ['nv3']);
+  assert.deepEqual(textToNumericSyllables('绿'), ['lv4']);
+  assert.deepEqual(textToNumericSyllables('学习'), ['xue2', 'xi2']);
+  assert.deepEqual(textToNumericSyllables('中国'), ['zhong1', 'guo2']);
+  assert.deepEqual(textToNumericSyllables('nǐ hǎo'), ['ni3', 'hao3']);
+});
+
+test('zero-API Mandarin audio maps CDN URLs cleanly across tones, ü/uu, neutral tone 5, and voices', () => {
+  const koreNv3 = buildSyllableAudioUrls('nv3', 'Kore');
+  assert.equal(
+    koreNv3[0],
+    'https://cdn.jsdelivr.net/gh/hugolpz/audio-cmn@master/64k/syllabs/cmn-nv3.mp3'
+  );
+  assert.equal(
+    koreNv3[1],
+    'https://cdn.jsdelivr.net/gh/davinfifield/mp3-chinese-pinyin-sound@master/mp3/nuu3.mp3'
+  );
+
+  const puckLv4 = buildSyllableAudioUrls('lv4', 'Puck');
+  assert.equal(
+    puckLv4[0],
+    'https://cdn.jsdelivr.net/gh/davinfifield/mp3-chinese-pinyin-sound@master/mp3/luu4.mp3'
+  );
+  assert.equal(
+    puckLv4[1],
+    'https://cdn.jsdelivr.net/gh/hugolpz/audio-cmn@master/64k/syllabs/cmn-lv4.mp3'
+  );
+
+  // Neutral tone 5 must route to davinfifield first and include tone-1 fallback
+  const neutralMa = buildSyllableAudioUrls('ma5', 'Kore');
+  assert.equal(
+    neutralMa[0],
+    'https://cdn.jsdelivr.net/gh/davinfifield/mp3-chinese-pinyin-sound@master/mp3/ma5.mp3'
+  );
+  assert.ok(neutralMa.some((u) => u.endsWith('/cmn-ma1.mp3')));
+
+  assert.equal(
+    buildHskWordAudioUrl('学习'),
+    `https://cdn.jsdelivr.net/gh/hugolpz/audio-cmn@master/64k/hsk/cmn-${encodeURIComponent('学习')}.mp3`
+  );
+});
+
 
 
 
