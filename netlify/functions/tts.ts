@@ -148,7 +148,7 @@ export default async function handler(req: Request): Promise<Response> {
       } catch (err) {
         lastError = err;
         const status = (err as { status?: number })?.status;
-        if (status && status >= 400 && status < 500 && status !== 429) {
+        if (status && status >= 400 && status < 500) {
           throw err;
         }
         if (attempt < 2) {

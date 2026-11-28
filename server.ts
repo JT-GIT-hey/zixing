@@ -112,8 +112,8 @@ async function synthesizeWithRetry(
     } catch (err) {
       lastError = err;
       const status = (err as { status?: number })?.status;
-      // Do not retry client/auth/quota errors
-      if (status && status >= 400 && status < 500 && status !== 429) {
+      // Do not retry client/auth/rate-limit errors (retrying 429 burns quota faster)
+      if (status && status >= 400 && status < 500) {
         throw err;
       }
       if (attempt < maxAttempts) {
