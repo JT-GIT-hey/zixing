@@ -34,6 +34,20 @@ import {
   isTokenUnfamiliar,
   scrambleExerciseTokens,
 } from './grammarAndReadingLogic';
+import { getExampleSentencesForChar } from '../data/dictionarySentences';
+import {
+  CHINESE_IDIOMS,
+  COLLOCATION_ITEMS,
+  SYNONYM_COMPARISONS,
+} from '../data/idiomsAndSynonymsData';
+import {
+  ACADEMIC_DOMAINS,
+  CLASSICAL_PARTICLES,
+  CLASSICAL_TEXTS,
+  REGISTER_PAIRS,
+  REGISTER_TRANSFORMATIONS,
+} from '../data/classicalAcademicRegisterData';
+import { analyzeChineseEssay, SAMPLE_ESSAYS } from './writingAssistantEngine';
 import { HSK_GRAMMAR_PATTERNS } from '../data/grammarData';
 import { GRADED_READINGS } from '../data/readingLibrary';
 import {
@@ -637,8 +651,89 @@ test('readingCorpusEngine serves 100 progressively tougher graded readings per H
   assert.equal(totalReadings, 700);
 });
 
+test('getExampleSentencesForChar returns 5 diverse sentence types for curated, traditional, and arbitrary characters', () => {
+  const fullDict = JSON.parse(readFileSync('public/data/hanzi-dict.json', 'utf8')) as FullHanziDict;
 
+  // 1. Curated character 清
+  const qingEntry = resolveHanziEntry('清', undefined, fullDict);
+  assert.ok(qingEntry);
+  const qingSentences = getExampleSentencesForChar(qingEntry, qingEntry.examples, fullDict);
+  assert.equal(qingSentences.length, 5);
+  assert.equal(new Set(qingSentences.map((s) => s.type)).size, 5);
+  assert.ok(qingSentences.some((s) => s.type === 'Negative'));
+  assert.ok(qingSentences.some((s) => s.type === 'Question'));
+  assert.ok(qingSentences.every((s) => s.chinese.includes('清') && s.pinyin.length > 0 && s.english.length > 0));
 
+  // 2. Traditional variant 龍 maps to curated 龙 set and converts cleanly to Traditional
+  const tradLong = resolveHanziEntry('龍', undefined, fullDict);
+  assert.ok(tradLong);
+  const tradSentences = getExampleSentencesForChar(tradLong, [], fullDict);
+  assert.equal(tradSentences.length, 5);
+  assert.ok(tradSentences.every((s) => s.chinese.includes('龍')));
 
+  // 3. Arbitrary non-curated character (e.g. 桥) synthesizes 5 natural sentences with tone-marked Pinyin
+  const qiaoEntry = resolveHanziEntry('桥', undefined, fullDict);
+  assert.ok(qiaoEntry);
+  const qiaoSentences = getExampleSentencesForChar(
+    qiaoEntry,
+    [{ word: '桥梁', pinyin: 'qiáo liáng', meaning: 'bridge' }],
+    fullDict
+  );
+  assert.equal(qiaoSentences.length, 5);
+  assert.equal(new Set(qiaoSentences.map((s) => s.type)).size, 5);
+  assert.ok(qiaoSentences.every((s) => s.pinyin.length > 0 && s.english.length > 0));
+});
 
+test('Language Studio datasets cover idioms, synonyms (觉得/认为/以为), collocations, classical, 4 academic tracks, and formal/informal', () => {
+  assert.ok(CHINESE_IDIOMS.length >= 15);
+  assert.ok(CHINESE_IDIOMS.every((i) => i.origin.length > 20 && i.examples.length === 2));
 
+  const juedeSet = SYNONYM_COMPARISONS.find((s) => s.id === 'juede-renwei-yiwei');
+  assert.ok(juedeSet, 'Must include 觉得 vs 认为 vs 以为 synonym set');
+  assert.equal(juedeSet.words.length, 3);
+  assert.ok(
+    SYNONYM_COMPARISONS.every((set) =>
+      set.quiz.every((q) => q.answerIndex >= 0 && q.answerIndex < q.options.length)
+    )
+  );
+
+  assert.ok(COLLOCATION_ITEMS.length >= 18);
+  assert.ok(COLLOCATION_ITEMS.every((c) => c.drillPrompt.includes('____') && c.distractors.length === 3));
+
+  assert.equal(CLASSICAL_PARTICLES.length, 8);
+  assert.ok(CLASSICAL_TEXTS.length >= 4);
+  assert.ok(CLASSICAL_TEXTS.every((t) => t.lines.length >= 3 && t.keyGlosses.length >= 3));
+
+  const domainIds = ACADEMIC_DOMAINS.map((d) => d.id);
+  assert.deepEqual(domainIds, ['politics', 'economics', 'ir', 'research']);
+  assert.ok(ACADEMIC_DOMAINS.every((d) => d.terms.length >= 6 && d.frames.length >= 2));
+
+  assert.ok(REGISTER_PAIRS.length >= 16);
+  assert.ok(REGISTER_TRANSFORMATIONS.length >= 6);
+});
+
+test('analyzeChineseEssay detects grammar mistakes, formal register upgrades, and generates clean improvedText', () => {
+  const hsk2 = analyzeChineseEssay(SAMPLE_ESSAYS[0].text, 'standard');
+  assert.ok(hsk2.grammarIssues.length >= 4, `Expected >=4 grammar issues in HSK 2 sample, got ${hsk2.grammarIssues.length}`);
+  assert.ok(hsk2.improvedText.includes('我很累'), 'Should fix 我是很累 -> 我很累');
+  assert.ok(hsk2.improvedText.includes('没去图书馆'), 'Should fix 没去了图书馆 -> 没去图书馆');
+  assert.ok(hsk2.improvedText.includes('两个苹果'), 'Should fix 二个苹果 -> 两个苹果');
+  assert.ok(!hsk2.improvedText.includes('比那部很长'), 'Should fix 比...很...');
+
+  const formalEssay = analyzeChineseEssay(SAMPLE_ESSAYS[2].text, 'formal');
+  assert.ok(formalEssay.registerIssues.length >= 4, 'Formal mode should flag casual expressions');
+  assert.ok(formalEssay.improvedText.includes('诸多') || formalEssay.improvedText.includes('然而'));
+  assert.ok(formalEssay.improvedText.includes('，'), 'Should replace ASCII comma with full-width ，');
+  assert.ok(formalEssay.score < 90 && formalEssay.stats.chineseCharCount > 50);
+
+  // Studio URL routing round-trips cleanly
+  assert.deepEqual(parseAppRoute('/idioms'), { view: 'studio', subTab: 'idioms' });
+  assert.deepEqual(parseAppRoute('/synonyms'), { view: 'studio', subTab: 'synonyms' });
+  assert.deepEqual(parseAppRoute('/collocations'), { view: 'studio', subTab: 'collocations' });
+  assert.deepEqual(parseAppRoute('/classical'), { view: 'studio', subTab: 'classical' });
+  assert.deepEqual(parseAppRoute('/academic'), { view: 'studio', subTab: 'academic' });
+  assert.deepEqual(parseAppRoute('/register'), { view: 'studio', subTab: 'register' });
+  assert.deepEqual(parseAppRoute('/writing-assistant'), { view: 'studio', subTab: 'writing' });
+  assert.equal(buildAppPath('studio', 'writing'), '/writing-assistant');
+  assert.equal(buildAppPath('studio', 'synonyms'), '/synonyms');
+});

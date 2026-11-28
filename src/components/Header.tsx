@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 
-export type AppView = 'overview' | 'dictionary' | 'practice' | 'worksheets' | 'curriculum';
+export type AppView = 'overview' | 'dictionary' | 'practice' | 'worksheets' | 'curriculum' | 'studio';
 
 interface HeaderProps {
   activeView: AppView;
@@ -11,6 +11,7 @@ interface HeaderProps {
 const NAV_ITEMS: { id: AppView; label: string }[] = [
   { id: 'overview', label: 'Dashboard' },
   { id: 'curriculum', label: 'HSK & Courses' },
+  { id: 'studio', label: 'Studio' },
   { id: 'practice', label: 'Practice' },
   { id: 'dictionary', label: 'Dictionary' },
   { id: 'worksheets', label: 'Worksheets' },

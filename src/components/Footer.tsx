@@ -56,18 +56,20 @@ export function Footer({ onNavigate }: FooterProps) {
             </ul>
           </div>
 
-          {/* Col 3: Active Study */}
+          {/* Col 3: Language Studio & Practice */}
           <div className="lg:col-span-2">
             <h3 className="text-xs font-semibold tracking-wide text-white">
-              Practice
+              Language Studio
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               {[
-                { label: 'Writing Practice', view: 'practice' as const, tab: 'drill' },
-                { label: 'SRS Flashcards', view: 'practice' as const, tab: 'flashcards' },
-                { label: 'Audio Dictation', view: 'practice' as const, tab: 'dictation' },
-                { label: 'Passage Writing', view: 'practice' as const, tab: 'sentence' },
-                { label: 'Hanzi Sticker Match', view: 'practice' as const, tab: 'match' },
+                { label: 'Idiom Explorer (成语)', view: 'studio' as const, tab: 'idioms' },
+                { label: 'Synonym Comparison', view: 'studio' as const, tab: 'synonyms' },
+                { label: 'Collocation Trainer', view: 'studio' as const, tab: 'collocations' },
+                { label: 'Classical Chinese', view: 'studio' as const, tab: 'classical' },
+                { label: 'Academic Chinese', view: 'studio' as const, tab: 'academic' },
+                { label: 'Formal vs Informal', view: 'studio' as const, tab: 'register' },
+                { label: 'Writing Assistant', view: 'studio' as const, tab: 'writing' },
               ].map((link) => (
                 <li key={link.label}>
                   <button

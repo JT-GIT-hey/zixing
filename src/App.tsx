@@ -5,6 +5,7 @@ import { DictionaryView, type DictionarySubTab } from './components/DictionaryVi
 import { Footer } from './components/Footer';
 import { Header, type AppView } from './components/Header';
 import { HomeView } from './components/HomeView';
+import { LanguageStudioView, type StudioSubTab } from './components/LanguageStudioView';
 import { PracticeView, type PracticeSubTab } from './components/PracticeView';
 import { WorksheetsView, type WorksheetsSubTab } from './components/WorksheetsView';
 import {
@@ -80,6 +81,11 @@ export default function App() {
       ? (initialRoute.subTab as CurriculumSubTab)
       : 'hsk'
   );
+  const [studioSubTab, setStudioSubTab] = useState<StudioSubTab>(
+    initialRoute.view === 'studio' && initialRoute.subTab
+      ? (initialRoute.subTab as StudioSubTab)
+      : 'idioms'
+  );
 
   const [practiceQueue, setPracticeQueue] = useState<string>('永汉清国爱学写字');
   const [passageText, setPassageText] = useState<string>('');
@@ -108,12 +114,22 @@ export default function App() {
             ? worksheetsSubTab
             : activeView === 'curriculum'
               ? curriculumSubTab
-              : undefined;
+              : activeView === 'studio'
+                ? studioSubTab
+                : undefined;
     const nextPath = buildAppPath(activeView, activeSubTab, worksheetSheetMode);
     if (typeof window !== 'undefined' && window.location.pathname !== nextPath) {
       window.history.pushState({}, '', nextPath);
     }
-  }, [activeView, dictSubTab, practiceSubTab, worksheetsSubTab, worksheetSheetMode, curriculumSubTab]);
+  }, [
+    activeView,
+    dictSubTab,
+    practiceSubTab,
+    worksheetsSubTab,
+    worksheetSheetMode,
+    curriculumSubTab,
+    studioSubTab,
+  ]);
 
   // Support browser Back/Forward across dedicated tool URLs
   useEffect(() => {
@@ -129,6 +145,8 @@ export default function App() {
         setWorksheetSheetMode(parsed.worksheetMode ?? 'characters');
       } else if (parsed.view === 'curriculum' && parsed.subTab) {
         setCurriculumSubTab(parsed.subTab as CurriculumSubTab);
+      } else if (parsed.view === 'studio' && parsed.subTab) {
+        setStudioSubTab(parsed.subTab as StudioSubTab);
       }
     };
     window.addEventListener('popstate', onPopState);
@@ -167,6 +185,9 @@ export default function App() {
     if (view === 'curriculum' && subTab) {
       const normalized = subTab === 'vocab' ? 'vault' : subTab;
       setCurriculumSubTab(normalized as CurriculumSubTab);
+    }
+    if (view === 'studio' && subTab) {
+      setStudioSubTab(subTab as StudioSubTab);
     }
   };
 
@@ -257,7 +278,18 @@ export default function App() {
                   savedChars={savedChars}
                   onToggleSave={handleToggleSave}
                   onPracticeChars={handleStartPracticeWithChars}
+                  onPracticePassage={handlePracticePassage}
                   onWorksheetChars={handleGenerateWorksheetWithChars}
+                />
+              )}
+
+              {activeView === 'studio' && (
+                <LanguageStudioView
+                  subTab={studioSubTab}
+                  onSubTabChange={setStudioSubTab}
+                  onOpenChar={handleOpenChar}
+                  onOpenRadicals={() => handleNavigate('dictionary', 'radicals')}
+                  onPracticePassage={handlePracticePassage}
                 />
               )}
 

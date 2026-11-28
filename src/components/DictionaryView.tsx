@@ -16,6 +16,10 @@ import {
   HANZI_CATALOG,
 } from '../data/hanziCatalog';
 import {
+  getExampleSentencesForChar,
+  type SentenceUsageType,
+} from '../data/dictionarySentences';
+import {
   PINYIN_FINALS,
   PINYIN_INITIALS,
   VALID_PINYIN_CELLS,
@@ -67,6 +71,7 @@ interface DictionaryViewProps {
   savedChars: string[];
   onToggleSave: (char: string) => void;
   onPracticeChars: (chars: string) => void;
+  onPracticePassage?: (text: string) => void;
   onWorksheetChars: (chars: string) => void;
 }
 
@@ -78,6 +83,7 @@ export function DictionaryView({
   savedChars,
   onToggleSave,
   onPracticeChars,
+  onPracticePassage,
   onWorksheetChars,
 }: DictionaryViewProps) {
   const [searchInput, setSearchInput] = useState('');
@@ -133,9 +139,33 @@ export function DictionaryView({
     [selectedChar, fullDict]
   );
 
+  const [sentenceFilter, setSentenceFilter] = useState<'All' | SentenceUsageType>('All');
+
+  useEffect(() => {
+    setSentenceFilter('All');
+  }, [entry.char]);
+
   const compoundExamples = useMemo(
     () => getCompoundExamplesForChar(entry.char, fullVocab, entry.examples, 6),
     [entry.char, entry.examples, fullVocab]
+  );
+
+  const exampleSentences = useMemo(
+    () => getExampleSentencesForChar(entry, compoundExamples, fullDict),
+    [entry, compoundExamples, fullDict]
+  );
+
+  const sentenceTypes = useMemo(
+    () => Array.from(new Set(exampleSentences.map((s) => s.type))),
+    [exampleSentences]
+  );
+
+  const visibleSentences = useMemo(
+    () =>
+      sentenceFilter === 'All'
+        ? exampleSentences
+        : exampleSentences.filter((s) => s.type === sentenceFilter),
+    [exampleSentences, sentenceFilter]
   );
 
   const filteredList = useMemo(
@@ -691,6 +721,138 @@ export function DictionaryView({
                   </div>
                 </div>
               )}
+
+              {/* Contextual Example Sentences (5 distinct sentence types & usages) */}
+              <div className="mt-8 border-t border-[#E2E8F0] pt-6">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <div>
+                    <h3 className="text-xs font-semibold text-[#0F172A]">
+                      Example Sentences in Context
+                    </h3>
+                    <p className="mt-0.5 text-xs text-[#64748B]">
+                      Five distinct usages — affirmative, negative, question, past/completed, and comparative or idiomatic
+                    </p>
+                  </div>
+                  <span className="font-mono text-[11px] text-[#64748B] tabular-nums">
+                    {visibleSentences.length} of {exampleSentences.length} sentences
+                  </span>
+                </div>
+
+                {/* Sentence-type filter row */}
+                <div
+                  role="group"
+                  aria-label="Filter example sentences by usage type"
+                  className="mt-3 flex flex-wrap gap-1.5"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setSentenceFilter('All')}
+                    className={`rounded-md border px-2.5 py-1 text-[11px] font-medium cursor-pointer transition-colors ${
+                      sentenceFilter === 'All'
+                        ? 'border-[#0F766E] bg-[#0F766E] text-white'
+                        : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:border-[#0F172A] hover:text-[#0F172A]'
+                    }`}
+                  >
+                    All ({exampleSentences.length})
+                  </button>
+                  {sentenceTypes.map((type) => (
+                    <button
+                      key={type}
+                      type="button"
+                      onClick={() => setSentenceFilter(type)}
+                      className={`rounded-md border px-2.5 py-1 text-[11px] font-medium cursor-pointer transition-colors ${
+                        sentenceFilter === type
+                          ? 'border-[#0F766E] bg-[#0F766E] text-white'
+                          : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:border-[#0F172A] hover:text-[#0F172A]'
+                      }`}
+                    >
+                      {type}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Sentence Cards */}
+                <div className="mt-4 divide-y divide-[#E2E8F0] rounded-xl border border-[#E2E8F0] bg-[#F8FAFC]">
+                  {visibleSentences.map((sent, idx) => {
+                    const highlightParts = sent.highlight.split('...').filter(Boolean);
+                    const renderHighlighted = () => {
+                      const tokens = Array.from(sent.chinese);
+                      const highlightedMask = new Array<boolean>(tokens.length).fill(false);
+                      for (const part of highlightParts) {
+                        const pos = sent.chinese.indexOf(part);
+                        if (pos >= 0) {
+                          for (let i = pos; i < pos + part.length; i += 1) {
+                            highlightedMask[i] = true;
+                          }
+                        }
+                      }
+                      if (!highlightedMask.some(Boolean)) {
+                        for (let i = 0; i < tokens.length; i += 1) {
+                          if (tokens[i] === entry.char) highlightedMask[i] = true;
+                        }
+                      }
+                      return tokens.map((ch, cIdx) =>
+                        highlightedMask[cIdx] ? (
+                          <span key={cIdx} className="font-semibold text-[#0F766E]">
+                            {ch}
+                          </span>
+                        ) : (
+                          <span key={cIdx}>{ch}</span>
+                        )
+                      );
+                    };
+
+                    return (
+                      <div
+                        key={sent.id}
+                        className="flex flex-col gap-3 p-4 sm:flex-row sm:items-start sm:justify-between"
+                      >
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="font-mono text-[11px] font-semibold text-[#64748B] tabular-nums">
+                              {String(idx + 1).padStart(2, '0')}
+                            </span>
+                            <span className="font-mono text-[11px] font-semibold uppercase tracking-wide text-[#0F766E]">
+                              {sent.type}
+                            </span>
+                            <span className="text-[11px] text-[#64748B]">· {sent.usageNote}</span>
+                          </div>
+                          <p className="mt-1.5 font-hanzi text-lg leading-relaxed text-[#0F172A]">
+                            {renderHighlighted()}
+                          </p>
+                          <p className="mt-0.5 font-mono text-xs text-[#475569]">{sent.pinyin}</p>
+                          <p className="mt-1 text-xs leading-relaxed text-[#334155]">
+                            {sent.english}
+                          </p>
+                        </div>
+
+                        <div className="flex shrink-0 items-center gap-1.5 sm:pt-1">
+                          <button
+                            type="button"
+                            onClick={() => void speakMandarin(sent.chinese)}
+                            aria-label={`Listen to sentence ${idx + 1}`}
+                            className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#E2E8F0] bg-white px-2.5 text-xs font-medium text-[#0F172A] hover:border-[#0F172A] cursor-pointer"
+                          >
+                            <Volume2 className="h-3.5 w-3.5 text-[#0F766E]" /> Listen
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              onPracticePassage
+                                ? onPracticePassage(sent.chinese)
+                                : onPracticeChars(sent.chinese)
+                            }
+                            aria-label={`Write sentence ${idx + 1}`}
+                            className="inline-flex h-8 items-center gap-1 rounded-md border border-[#E2E8F0] bg-white px-2.5 text-xs font-medium text-[#475569] hover:border-[#0F172A] hover:text-[#0F172A] cursor-pointer"
+                          >
+                            <PenLine className="h-3.5 w-3.5" /> Write
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
           </div>
         </section>

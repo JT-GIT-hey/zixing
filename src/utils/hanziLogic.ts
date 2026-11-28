@@ -1481,7 +1481,7 @@ export function getCompoundExamplesForChar(
 // CLEAN URL ROUTING FOR ALL DEDICATED TOOL PATHS
 // ============================================================
 export interface ParsedAppRoute {
-  view: 'overview' | 'dictionary' | 'practice' | 'worksheets' | 'curriculum';
+  view: 'overview' | 'dictionary' | 'practice' | 'worksheets' | 'curriculum' | 'studio';
   subTab?: string;
   worksheetMode?: 'characters' | 'blank-paper';
 }
@@ -1536,6 +1536,27 @@ export function parseAppRoute(pathname: string): ParsedAppRoute {
   if (clean === '/vault' || clean === '/vocab') {
     return { view: 'curriculum', subTab: 'vault' };
   }
+  if (clean === '/idioms' || clean === '/chengyu' || clean === '/studio') {
+    return { view: 'studio', subTab: 'idioms' };
+  }
+  if (clean === '/synonyms') {
+    return { view: 'studio', subTab: 'synonyms' };
+  }
+  if (clean === '/collocations') {
+    return { view: 'studio', subTab: 'collocations' };
+  }
+  if (clean === '/classical' || clean === '/wenyan') {
+    return { view: 'studio', subTab: 'classical' };
+  }
+  if (clean === '/academic') {
+    return { view: 'studio', subTab: 'academic' };
+  }
+  if (clean === '/register' || clean === '/formal-informal') {
+    return { view: 'studio', subTab: 'register' };
+  }
+  if (clean === '/writing-assistant' || clean === '/writing') {
+    return { view: 'studio', subTab: 'writing' };
+  }
   if (clean === '/worksheets/chinese-writing-paper' || clean === '/blank-paper') {
     return { view: 'worksheets', subTab: 'generator', worksheetMode: 'blank-paper' };
   }
@@ -1578,6 +1599,15 @@ export function buildAppPath(
     if (subTab === 'courses') return '/courses';
     if (subTab === 'vault' || subTab === 'vocab') return '/vault';
     return '/hsk';
+  }
+  if (view === 'studio') {
+    if (subTab === 'synonyms') return '/synonyms';
+    if (subTab === 'collocations') return '/collocations';
+    if (subTab === 'classical') return '/classical';
+    if (subTab === 'academic') return '/academic';
+    if (subTab === 'register') return '/register';
+    if (subTab === 'writing') return '/writing-assistant';
+    return '/idioms';
   }
   if (view === 'worksheets') {
     if (subTab === 'hsk-checker') return '/hsk-checker';
