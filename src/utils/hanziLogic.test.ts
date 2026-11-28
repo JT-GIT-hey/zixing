@@ -28,6 +28,14 @@ import {
   normalizePinyinTokenToNumeric,
   textToNumericSyllables,
 } from './speech';
+import {
+  computeReadingCoverage,
+  evaluateSentenceConstruction,
+  isTokenUnfamiliar,
+  scrambleExerciseTokens,
+} from './grammarAndReadingLogic';
+import { HSK_GRAMMAR_PATTERNS } from '../data/grammarData';
+import { GRADED_READINGS } from '../data/readingLibrary';
 
 test('extractChineseChars extracts only CJK ideographs and respects uniqueOnly', () => {
   assert.deepEqual(extractChineseChars('Hello 汉字, 汉! 123'), ['汉', '字', '汉']);
@@ -382,6 +390,112 @@ test('zero-API Mandarin audio maps CDN URLs cleanly across tones, ü/uu, neutral
     `https://cdn.jsdelivr.net/gh/hugolpz/audio-cmn@master/64k/hsk/cmn-${encodeURIComponent('学习')}.mp3`
   );
 });
+
+test('HSK grammar sentence construction evaluates primary, alternate, incomplete, and wrong orders accurately', () => {
+  const correct = evaluateSentenceConstruction(
+    ['我', '昨天', '写了', '二十个', '汉字', '。'],
+    ['昨天', '我', '写了', '二十个', '汉字', '。'],
+    [['我', '昨天', '写了', '二十个', '汉字', '。']]
+  );
+  assert.equal(correct.isComplete, true);
+  assert.equal(correct.isCorrect, true);
+
+  const wrong = evaluateSentenceConstruction(
+    ['我', '把', '放在', '这杯茶', '桌子上', '。'],
+    ['请', '把', '这杯茶', '放在', '桌子上', '。']
+  );
+  assert.equal(wrong.isComplete, true);
+  assert.equal(wrong.isCorrect, false);
+
+  const incomplete = evaluateSentenceConstruction(
+    ['请', '把'],
+    ['请', '把', '这杯茶', '放在', '桌子上', '。']
+  );
+  assert.equal(incomplete.isComplete, false);
+  assert.equal(incomplete.isCorrect, false);
+
+  const scrambled = scrambleExerciseTokens(['她', '是', '我的', '汉语老师', '。'], 'seed-1');
+  assert.equal(scrambled.length, 5);
+  assert.notDeepEqual(scrambled, ['她', '是', '我的', '汉语老师', '。']);
+});
+
+test('Graded reading unfamiliar vocabulary highlighting adapts to learner HSK mastery, known words, and SRS', () => {
+  const story = GRADED_READINGS.find((r) => r.id === 'hsk1-morning-cafe');
+  assert.ok(story);
+
+  const hsk1MasterCtx = {
+    masteredHskLevel: 1,
+    knownWords: new Set<string>(),
+    flaggedUnknownWords: new Set<string>(),
+    srsMap: {},
+  };
+
+  // Words tagged HSK 2 inside an HSK 1 story (e.g., 旁边, 咖啡店, 安静) are automatically highlighted
+  const covBefore = computeReadingCoverage(story, hsk1MasterCtx);
+  assert.ok(covBefore.unfamiliarUniqueWords >= 3);
+  assert.ok(covBefore.unfamiliarTokens.some((tok) => tok.text === '安静'));
+  assert.ok(covBefore.knownPercentage > 50 && covBefore.knownPercentage < 100);
+
+  // Marking 安静 as known immediately removes it from unfamiliar vocabulary
+  const afterKnowCtx = {
+    ...hsk1MasterCtx,
+    knownWords: new Set(['安静']),
+  };
+  const covAfter = computeReadingCoverage(story, afterKnowCtx);
+  assert.equal(covAfter.unfamiliarUniqueWords, covBefore.unfamiliarUniqueWords - 1);
+  assert.equal(
+    isTokenUnfamiliar(
+      { text: '安静', pinyin: 'ānjìng', meaning: 'quiet', hsk: 2 },
+      afterKnowCtx
+    ),
+    false
+  );
+
+  // Mature SRS characters (>= 2 repetitions) are treated as familiar
+  const srsCtx = {
+    ...hsk1MasterCtx,
+    srsMap: {
+      安: { char: '安', intervalDays: 6, ease: 2.5, repetitions: 2, nextReviewAt: 0 },
+      静: { char: '静', intervalDays: 6, ease: 2.5, repetitions: 3, nextReviewAt: 0 },
+    },
+  };
+  assert.equal(
+    isTokenUnfamiliar({ text: '安静', pinyin: 'ānjìng', meaning: 'quiet', hsk: 2 }, srsCtx),
+    false
+  );
+});
+
+test('HSK grammar and graded reading datasets cover all 7 HSK bands with valid routing and quizzes', () => {
+  assert.deepEqual(parseAppRoute('/grammar'), { view: 'curriculum', subTab: 'grammar' });
+  assert.deepEqual(parseAppRoute('/reading'), { view: 'curriculum', subTab: 'reading' });
+  assert.equal(buildAppPath('curriculum', 'grammar'), '/grammar');
+  assert.equal(buildAppPath('curriculum', 'reading'), '/reading');
+
+  for (let lv = 1; lv <= 7; lv += 1) {
+    const grammarForBand = HSK_GRAMMAR_PATTERNS.filter((p) => p.hskLevel === lv);
+    assert.ok(grammarForBand.length >= 3, `Expected >= 3 grammar patterns for HSK band ${lv}`);
+    for (const p of grammarForBand) {
+      assert.ok(p.formulaParts.length >= 2);
+      assert.ok(p.examples.length >= 2);
+      assert.ok(p.commonMistakes.length >= 1);
+      assert.ok(p.exercises.length >= 1);
+      for (const ex of p.exercises) {
+        assert.ok(ex.correctOrder.length >= 3);
+      }
+    }
+
+    const readingsForBand = GRADED_READINGS.filter((r) => r.hskLevel === lv);
+    assert.ok(readingsForBand.length >= 2, `Expected >= 2 graded readings for HSK band ${lv}`);
+    for (const r of readingsForBand) {
+      assert.ok(r.sentences.length >= 3);
+      assert.ok(r.questions.length >= 3);
+      for (const q of r.questions) {
+        assert.ok(q.correctIndex >= 0 && q.correctIndex < q.options.length);
+      }
+    }
+  }
+});
+
 
 
 

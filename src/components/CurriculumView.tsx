@@ -33,10 +33,13 @@ import {
   convertToPinyinTokens,
   extractChineseChars,
   resolveHanziEntry,
+  type SrsRecord,
 } from '../utils/hanziLogic';
 import { speakMandarin } from '../utils/speech';
+import { GrammarView } from './GrammarView';
+import { ReadingLibraryView } from './ReadingLibraryView';
 
-export type CurriculumSubTab = 'hsk' | 'courses' | 'poetry' | 'vault';
+export type CurriculumSubTab = 'hsk' | 'grammar' | 'reading' | 'courses' | 'poetry' | 'vault';
 
 interface CurriculumViewProps {
   subTab: CurriculumSubTab;
@@ -46,6 +49,7 @@ interface CurriculumViewProps {
   selectedCourseId: string;
   onSelectCourseId: (courseId: string) => void;
   savedChars: string[];
+  srsMap: Record<string, SrsRecord>;
   onToggleSave: (char: string) => void;
   onAddSavedChars: (chars: string[]) => void;
   onOpenChar: (char: string) => void;
@@ -64,6 +68,7 @@ export function CurriculumView({
   selectedCourseId,
   onSelectCourseId,
   savedChars,
+  srsMap,
   onToggleSave,
   onAddSavedChars,
   onOpenChar,
@@ -227,10 +232,11 @@ export function CurriculumView({
       {/* Modern Platform Workspace Header */}
       <div className="border-b border-slate-200 bg-white px-6 py-7 sm:px-8">
         <p className="text-xs font-medium text-[#0F766E]">
-          Official Implemented HSK 3.0 (11,000 Words) · HSK 2.0 · 8 Textbooks · 16 Tang Poems
+          Official HSK 3.0 (11,000 Words) · HSK Grammar · Graded Reading Library · 8 Textbooks · 16
+          Tang Poems
         </p>
         <h1 className="mt-1.5 font-editorial text-2xl font-bold text-[#0F172A] sm:text-3xl">
-          HSK Curriculum, Courses &amp; Study Vault
+          HSK Curriculum, Grammar, Reading &amp; Courses
         </h1>
       </div>
 
@@ -243,6 +249,8 @@ export function CurriculumView({
         {(
           [
             { id: 'hsk', label: 'HSK 3.0 & 2.0' },
+            { id: 'grammar', label: 'HSK Grammar' },
+            { id: 'reading', label: 'Graded Reading' },
             { id: 'courses', label: '8 Textbook Courses' },
             { id: 'poetry', label: `Tang Poetry (${CLASSIC_POEMS.length})` },
             { id: 'vault', label: `My Vocabulary (${savedChars.length})` },
@@ -264,6 +272,27 @@ export function CurriculumView({
           </button>
         ))}
       </div>
+
+      {subTab === 'grammar' && (
+        <GrammarView
+          selectedHskLevel={selectedHskLevel}
+          onSelectHskLevel={onSelectHskLevel}
+          onPracticePassage={onPracticePassage}
+        />
+      )}
+
+      {subTab === 'reading' && (
+        <ReadingLibraryView
+          selectedHskLevel={selectedHskLevel}
+          onSelectHskLevel={onSelectHskLevel}
+          savedChars={savedChars}
+          srsMap={srsMap}
+          onToggleSave={onToggleSave}
+          onAddSavedChars={onAddSavedChars}
+          onOpenChar={onOpenChar}
+          onPracticePassage={onPracticePassage}
+        />
+      )}
 
       {/* ============================================================
           SUB-TAB 1: OFFICIAL IMPLEMENTED HSK 3.0 (11,000) & HSK 2.0

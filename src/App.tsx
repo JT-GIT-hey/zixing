@@ -298,6 +298,7 @@ export default function App() {
               selectedCourseId={selectedCourseId}
               onSelectCourseId={setSelectedCourseId}
               savedChars={savedChars}
+              srsMap={srsMap}
               onToggleSave={handleToggleSave}
               onAddSavedChars={handleAddSavedChars}
               onOpenChar={handleOpenChar}

@@ -1518,6 +1518,12 @@ export function parseAppRoute(pathname: string): ParsedAppRoute {
   if (clean === '/practice') {
     return { view: 'practice', subTab: 'drill' };
   }
+  if (clean === '/grammar' || clean === '/hsk-grammar') {
+    return { view: 'curriculum', subTab: 'grammar' };
+  }
+  if (clean === '/reading' || clean === '/graded-reading' || clean === '/stories') {
+    return { view: 'curriculum', subTab: 'reading' };
+  }
   if (clean === '/poetry' || clean === '/tang-poetry') {
     return { view: 'curriculum', subTab: 'poetry' };
   }
@@ -1566,6 +1572,8 @@ export function buildAppPath(
     return '/practice';
   }
   if (view === 'curriculum') {
+    if (subTab === 'grammar') return '/grammar';
+    if (subTab === 'reading') return '/reading';
     if (subTab === 'poetry') return '/poetry';
     if (subTab === 'courses') return '/courses';
     if (subTab === 'vault' || subTab === 'vocab') return '/vault';

@@ -4,7 +4,6 @@ import {
   ArrowUpRight,
   BookOpen,
   ChevronDown,
-  FileText,
   Headphones,
   Languages,
   PenLine,
@@ -166,6 +165,19 @@ const HSK_HERO_SAMPLES: Record<
 
 const WORKSPACE_MODULES = [
   {
+    icon: BookOpen,
+    category: 'Grammar & Context',
+    title: 'HSK Grammar & Graded Reading',
+    description:
+      'Master HSK 1–9 sentence formulas with mistake guides and sentence-building drills, then read level-graded stories with clickable vocabulary and narration.',
+    primaryLabel: 'HSK Grammar',
+    primaryView: 'curriculum' as const,
+    primarySubTab: 'grammar',
+    secondaryLabel: 'Graded Reading',
+    secondaryView: 'curriculum' as const,
+    secondarySubTab: 'reading',
+  },
+  {
     icon: Headphones,
     category: 'Active Recall',
     title: 'SRS Flashcards & Audio Dictation',
@@ -193,29 +205,16 @@ const WORKSPACE_MODULES = [
   },
   {
     icon: Languages,
-    category: 'Phonetics & Script',
-    title: '4-Tone Pinyin Lab & Script Switch',
+    category: 'Phonetics & Print',
+    title: 'Pinyin Lab, Script Switch & Sheets',
     description:
-      'Practice all 405 Mandarin syllables across all four tones and compare 1,172 Simplified–Traditional stroke pairs side by side.',
+      'Practice 405 4-tone Pinyin syllables, compare Simplified–Traditional pairs, or generate printable A4/Letter writing worksheets.',
     primaryLabel: 'Pinyin Chart',
     primaryView: 'dictionary' as const,
     primarySubTab: 'pinyin-chart',
-    secondaryLabel: 'Simplified ↔ Traditional',
-    secondaryView: 'dictionary' as const,
-    secondarySubTab: 'traditional',
-  },
-  {
-    icon: FileText,
-    category: 'Offline & Review',
-    title: 'Printable Sheets & Sticker Match',
-    description:
-      'Generate custom A4/Letter practice worksheets, print blank writing paper, or drill high-frequency recognition in Sticker Match.',
-    primaryLabel: 'Worksheet Studio',
-    primaryView: 'worksheets' as const,
-    primarySubTab: 'generator',
-    secondaryLabel: 'Sticker Match',
-    secondaryView: 'practice' as const,
-    secondarySubTab: 'match',
+    secondaryLabel: 'Worksheets',
+    secondaryView: 'worksheets' as const,
+    secondarySubTab: 'generator',
   },
 ] as const;
 

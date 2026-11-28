@@ -248,13 +248,11 @@ export function buildSyllableAudioUrls(numericSyllable: string, voice: MandarinV
   const davinUrl = `${DAVIN_BASE}/${davinBase}${tone}.mp3`;
   const hugoUrl = `${HUGOLPZ_BASE}/syllabs/cmn-${base}${tone}.mp3`;
 
-  // Neutral tone (5): hugolpz only carries tones 1-4, while davinfifield carries tone 5
+  // Neutral tone (5): hugolpz only carries tones 1-4, while davinfifield carries tone 5 & full tone-1 bank
   if (tone === '5') {
     const davinFallback1 = `${DAVIN_BASE}/${davinBase}1.mp3`;
     const hugoFallback1 = `${HUGOLPZ_BASE}/syllabs/cmn-${base}1.mp3`;
-    return voice === 'Puck'
-      ? [davinUrl, davinFallback1, hugoFallback1]
-      : [davinUrl, hugoFallback1, davinFallback1];
+    return [davinUrl, davinFallback1, hugoFallback1];
   }
 
   return voice === 'Puck' ? [davinUrl, hugoUrl] : [hugoUrl, davinUrl];

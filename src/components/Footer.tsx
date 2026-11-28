@@ -36,6 +36,8 @@ export function Footer({ onNavigate }: FooterProps) {
             <ul className="mt-4 space-y-2.5 text-sm">
               {[
                 { label: 'HSK 3.0 & 2.0 Lexicon', view: 'curriculum' as const, tab: 'hsk' },
+                { label: 'HSK Grammar Library', view: 'curriculum' as const, tab: 'grammar' },
+                { label: 'Graded Reading Library', view: 'curriculum' as const, tab: 'reading' },
                 { label: '8 Textbook Courses', view: 'curriculum' as const, tab: 'courses' },
                 { label: 'Classic Tang Poetry', view: 'curriculum' as const, tab: 'poetry' },
                 { label: 'My Vocabulary Vault', view: 'curriculum' as const, tab: 'vault' },
