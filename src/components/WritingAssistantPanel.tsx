@@ -1,5 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
+  ArrowLeft,
   ArrowRight,
   CheckCircle2,
   PenLine,
@@ -8,7 +9,12 @@ import {
   Volume2,
   Wand2,
 } from 'lucide-react';
-import { getLoadedHanziDict } from '../utils/datasetLoader';
+import {
+  getLoadedHanziDict,
+  loadFullHanziDict,
+  subscribeDictReady,
+  type FullHanziDict,
+} from '../utils/datasetLoader';
 import { speakMandarin } from '../utils/speech';
 import {
   analyzeChineseEssay,
@@ -27,11 +33,42 @@ export function WritingAssistantPanel({ onPracticePassage }: WritingAssistantPan
     SAMPLE_ESSAYS[1].registerMode
   );
   const [activeSampleId, setActiveSampleId] = useState<string>(SAMPLE_ESSAYS[1].id);
+  const [sampleLevelFilter, setSampleLevelFilter] = useState<string>('All');
   const [appliedCount, setAppliedCount] = useState<number>(0);
+  const [fullDict, setFullDict] = useState<FullHanziDict | null>(() => getLoadedHanziDict());
+
+  useEffect(() => {
+    void loadFullHanziDict().then((d) => {
+      if (d) setFullDict(d);
+    });
+    return subscribeDictReady(() => {
+      setFullDict(getLoadedHanziDict());
+    });
+  }, []);
+
+  const sampleLevels = useMemo(() => {
+    const levels = Array.from(new Set(SAMPLE_ESSAYS.map((s) => s.level))).sort((a, b) =>
+      a.localeCompare(b, undefined, { numeric: true })
+    );
+    return ['All', ...levels];
+  }, []);
+
+  const visibleSamples = useMemo(() => {
+    const list =
+      sampleLevelFilter === 'All'
+        ? [...SAMPLE_ESSAYS]
+        : SAMPLE_ESSAYS.filter((s) => s.level === sampleLevelFilter);
+    return list.sort((a, b) => a.level.localeCompare(b.level, undefined, { numeric: true }));
+  }, [sampleLevelFilter]);
+
+  const activeSample = useMemo(
+    () => SAMPLE_ESSAYS.find((s) => s.id === activeSampleId) || null,
+    [activeSampleId]
+  );
 
   const analysis = useMemo(
-    () => analyzeChineseEssay(essayText, registerMode, getLoadedHanziDict()),
-    [essayText, registerMode]
+    () => analyzeChineseEssay(essayText, registerMode, fullDict),
+    [essayText, registerMode, fullDict]
   );
 
   const handleLoadSample = (sampleId: string) => {
@@ -55,7 +92,6 @@ export function WritingAssistantPanel({ onPracticePassage }: WritingAssistantPan
       setAppliedCount((c) => c + 1);
       return;
     }
-    // Fallback string replace if leading whitespace shifted offsets
     if (essayText.includes(issue.matchedText)) {
       setEssayText(essayText.replace(issue.matchedText, issue.replacement));
       setAppliedCount((c) => c + 1);
@@ -86,8 +122,8 @@ export function WritingAssistantPanel({ onPracticePassage }: WritingAssistantPan
               Chinese Writing Assistant <span className="font-hanzi text-[#0F766E]">写作助手</span>
             </h2>
             <p className="mt-1 text-xs leading-relaxed text-[#475569]">
-              Paste or compose a Mandarin paragraph to catch common learner grammar errors,
-              collocation slips, punctuation mismatches, and formal register upgrades instantly.
+              Paste or compose a Mandarin paragraph to catch learner grammar errors, collocation
+              slips, punctuation mismatches, and formal register upgrades instantly.
             </p>
           </div>
 
@@ -121,24 +157,89 @@ export function WritingAssistantPanel({ onPracticePassage }: WritingAssistantPan
           </div>
         </div>
 
-        {/* Sample essays strip */}
-        <div className="mt-4 flex flex-wrap items-center gap-2">
-          <span className="font-mono text-[11px] font-medium text-[#64748B]">Load sample:</span>
-          {SAMPLE_ESSAYS.map((sample) => (
-            <button
-              key={sample.id}
-              type="button"
-              onClick={() => handleLoadSample(sample.id)}
-              className={`rounded-md border px-2.5 py-1 text-xs font-medium cursor-pointer transition-colors ${
-                activeSampleId === sample.id
-                  ? 'border-[#0F766E] bg-[#F0FDFA] text-[#0F766E]'
-                  : 'border-[#E2E8F0] bg-white text-[#475569] hover:border-[#0F172A] hover:text-[#0F172A]'
-              }`}
+        {/* Sample Essays Bar with HSK Level Filter & Compact Dropdown */}
+        <div className="mt-4 flex flex-col justify-between gap-2.5 lg:flex-row lg:items-center">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="font-mono text-[11px] font-medium text-[#64748B]">
+              Sample Drafts ({SAMPLE_ESSAYS.length}):
+            </span>
+            {sampleLevels.map((lvl) => (
+              <button
+                key={lvl}
+                type="button"
+                onClick={() => {
+                  setSampleLevelFilter(lvl);
+                  const nextPool =
+                    lvl === 'All'
+                      ? SAMPLE_ESSAYS
+                      : SAMPLE_ESSAYS.filter((s) => s.level === lvl);
+                  if (nextPool.length > 0 && !nextPool.some((s) => s.id === activeSampleId)) {
+                    handleLoadSample(nextPool[0].id);
+                  }
+                }}
+                className={`rounded border px-2 py-0.5 font-mono text-[11px] font-medium cursor-pointer ${
+                  sampleLevelFilter === lvl
+                    ? 'border-[#0F172A] bg-[#0F172A] text-white'
+                    : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:border-[#0F172A]'
+                }`}
+              >
+                {lvl}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <label htmlFor="writing-sample-select" className="sr-only">
+              Select sample Mandarin essay
+            </label>
+            <select
+              id="writing-sample-select"
+              value={activeSampleId}
+              onChange={(e) => handleLoadSample(e.target.value)}
+              className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 text-xs font-medium text-[#0F172A] focus:border-[#0F766E] focus:bg-white focus:outline-none"
             >
-              {sample.title}
+              {!activeSample && <option value="">Custom Draft</option>}
+              {visibleSamples.map((sample) => (
+                <option key={sample.id} value={sample.id}>
+                  [{sample.level} · {sample.genre}] {sample.title}
+                </option>
+              ))}
+            </select>
+
+            <button
+              type="button"
+              aria-label="Previous sample draft"
+              onClick={() => {
+                const idx = visibleSamples.findIndex((s) => s.id === activeSampleId);
+                const prev =
+                  visibleSamples[(idx <= 0 ? visibleSamples.length : idx) - 1] || visibleSamples[0];
+                if (prev) handleLoadSample(prev.id);
+              }}
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#0F172A] hover:border-[#0F766E] cursor-pointer"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
             </button>
-          ))}
+            <button
+              type="button"
+              aria-label="Next sample draft"
+              onClick={() => {
+                const idx = visibleSamples.findIndex((s) => s.id === activeSampleId);
+                const next = visibleSamples[(idx + 1) % visibleSamples.length] || visibleSamples[0];
+                if (next) handleLoadSample(next.id);
+              }}
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#0F172A] hover:border-[#0F766E] cursor-pointer"
+            >
+              <ArrowRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
         </div>
+
+        {activeSample && (
+          <p className="mt-2 text-[11px] text-[#64748B]">
+            <span className="font-semibold text-[#0F766E]">{activeSample.genre}:</span>{' '}
+            {activeSample.description}
+          </p>
+        )}
       </div>
 
       {/* Main 2-column Workspace */}
