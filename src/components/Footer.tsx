@@ -35,6 +35,7 @@ export function Footer({ onNavigate }: FooterProps) {
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               {[
+                { label: 'HSK 3.0 Mock Tests (40)', view: 'mock-tests' as const, tab: 'hsk-1' },
                 { label: 'HSK 3.0 & 2.0 Lexicon', view: 'curriculum' as const, tab: 'hsk' },
                 { label: 'HSK Grammar Library', view: 'curriculum' as const, tab: 'grammar' },
                 { label: 'Graded Reading Library', view: 'curriculum' as const, tab: 'reading' },

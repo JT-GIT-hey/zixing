@@ -1,7 +1,14 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 
-export type AppView = 'overview' | 'dictionary' | 'practice' | 'worksheets' | 'curriculum' | 'studio';
+export type AppView =
+  | 'overview'
+  | 'dictionary'
+  | 'practice'
+  | 'worksheets'
+  | 'curriculum'
+  | 'mock-tests'
+  | 'studio';
 
 interface HeaderProps {
   activeView: AppView;
@@ -11,6 +18,7 @@ interface HeaderProps {
 const NAV_ITEMS: { id: AppView; label: string }[] = [
   { id: 'overview', label: 'Dashboard' },
   { id: 'curriculum', label: 'HSK & Courses' },
+  { id: 'mock-tests', label: 'Mock Tests' },
   { id: 'studio', label: 'Studio' },
   { id: 'practice', label: 'Practice' },
   { id: 'dictionary', label: 'Dictionary' },
@@ -28,7 +36,7 @@ export function Header({ activeView, onNavigate }: HeaderProps) {
 
   return (
     <header className="no-print sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-[1320px] items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-[1320px] items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
         {/* Zone 1: Single-Element Brand Wordmark */}
         <button
           type="button"
@@ -38,10 +46,10 @@ export function Header({ activeView, onNavigate }: HeaderProps) {
           Zixing
         </button>
 
-        {/* Zone 2: 5 Single-Line Navigation Links */}
+        {/* Zone 2: Single-Line Navigation Links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex h-full items-center gap-7 text-sm font-medium"
+          className="hidden md:flex h-full items-center gap-4 lg:gap-7 text-sm font-medium"
         >
           {NAV_ITEMS.map((item) => {
             const active = activeView === item.id;

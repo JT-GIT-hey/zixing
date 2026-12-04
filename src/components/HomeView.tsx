@@ -362,17 +362,24 @@ export function HomeView({
                 <div className="mt-6 flex flex-wrap items-center gap-3">
                   <button
                     type="button"
-                    onClick={() => onOpenHskLevel(previewBand)}
+                    onClick={() => onNavigate('mock-tests', 'hsk-1')}
                     className="inline-flex items-center gap-2 rounded-xl bg-[#0F766E] px-5 py-3 text-sm font-semibold text-white whitespace-nowrap cursor-pointer transition-colors hover:bg-[#115E59]"
                   >
-                    Explore HSK 3.0 Curriculum <ArrowRight className="h-4 w-4" />
+                    Take HSK 3.0 Mock Tests <ArrowRight className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onOpenHskLevel(previewBand)}
+                    className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-[#0F172A] whitespace-nowrap cursor-pointer transition-colors hover:border-slate-400 hover:bg-slate-50"
+                  >
+                    Explore HSK Curriculum
                   </button>
                   <button
                     type="button"
                     onClick={() => onNavigate('practice', 'flashcards')}
-                    className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-[#0F172A] whitespace-nowrap cursor-pointer transition-colors hover:border-slate-400 hover:bg-slate-50"
+                    className="px-2 py-2 text-sm font-semibold text-[#0F766E] whitespace-nowrap cursor-pointer transition-colors hover:text-[#115E59]"
                   >
-                    Launch SRS Review
+                    SRS Review →
                   </button>
                 </div>
               </div>
@@ -604,13 +611,22 @@ export function HomeView({
               HSK 3.0 Proficiency Roadmap
             </h2>
           </div>
-          <button
-            type="button"
-            onClick={() => onNavigate('curriculum', 'hsk')}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F766E] hover:text-[#115E59] whitespace-nowrap cursor-pointer"
-          >
-            Browse complete HSK 3.0 &amp; 2.0 lexicon <ArrowRight className="h-4 w-4" />
-          </button>
+          <div className="flex flex-wrap items-center gap-5">
+            <button
+              type="button"
+              onClick={() => onNavigate('mock-tests', 'hsk-1')}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F766E] hover:text-[#115E59] whitespace-nowrap cursor-pointer"
+            >
+              40 HSK 3.0 Mock Tests <ArrowRight className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('curriculum', 'hsk')}
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-[#0F172A] whitespace-nowrap cursor-pointer"
+            >
+              Browse complete lexicon <ArrowRight className="h-4 w-4" />
+            </button>
+          </div>
         </div>
 
         <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">

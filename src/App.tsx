@@ -5,9 +5,11 @@ import { DictionaryView, type DictionarySubTab } from './components/DictionaryVi
 import { Footer } from './components/Footer';
 import { Header, type AppView } from './components/Header';
 import { HomeView } from './components/HomeView';
+import { Hsk30MockExamView } from './components/Hsk30MockExamView';
 import { LanguageStudioView, type StudioSubTab } from './components/LanguageStudioView';
 import { PracticeView, type PracticeSubTab } from './components/PracticeView';
 import { WorksheetsView, type WorksheetsSubTab } from './components/WorksheetsView';
+import type { Hsk30Level } from './data/hsk30MockTypes';
 import {
   buildAppPath,
   parseAppRoute,
@@ -52,6 +54,12 @@ function getInitialRoute() {
   return parseAppRoute(window.location.pathname);
 }
 
+function parseMockLevel(subTab?: string): Hsk30Level {
+  if (subTab === 'hsk-2' || subTab === '2') return 2;
+  if (subTab === 'hsk-3' || subTab === '3') return 3;
+  return 1;
+}
+
 export default function App() {
   const initialRoute = getInitialRoute();
 
@@ -86,6 +94,9 @@ export default function App() {
       ? (initialRoute.subTab as StudioSubTab)
       : 'idioms'
   );
+  const [mockLevel, setMockLevel] = useState<Hsk30Level>(
+    initialRoute.view === 'mock-tests' ? parseMockLevel(initialRoute.subTab) : 1
+  );
 
   const [practiceQueue, setPracticeQueue] = useState<string>('永汉清国爱学写字');
   const [passageText, setPassageText] = useState<string>('');
@@ -116,7 +127,9 @@ export default function App() {
               ? curriculumSubTab
               : activeView === 'studio'
                 ? studioSubTab
-                : undefined;
+                : activeView === 'mock-tests'
+                  ? `hsk-${mockLevel}`
+                  : undefined;
     const nextPath = buildAppPath(activeView, activeSubTab, worksheetSheetMode);
     if (typeof window !== 'undefined' && window.location.pathname !== nextPath) {
       window.history.pushState({}, '', nextPath);
@@ -129,6 +142,7 @@ export default function App() {
     worksheetSheetMode,
     curriculumSubTab,
     studioSubTab,
+    mockLevel,
   ]);
 
   // Support browser Back/Forward across dedicated tool URLs
@@ -147,6 +161,8 @@ export default function App() {
         setCurriculumSubTab(parsed.subTab as CurriculumSubTab);
       } else if (parsed.view === 'studio' && parsed.subTab) {
         setStudioSubTab(parsed.subTab as StudioSubTab);
+      } else if (parsed.view === 'mock-tests') {
+        setMockLevel(parseMockLevel(parsed.subTab));
       }
     };
     window.addEventListener('popstate', onPopState);
@@ -188,6 +204,9 @@ export default function App() {
     }
     if (view === 'studio' && subTab) {
       setStudioSubTab(subTab as StudioSubTab);
+    }
+    if (view === 'mock-tests' && subTab) {
+      setMockLevel(parseMockLevel(subTab));
     }
   };
 
@@ -337,6 +356,14 @@ export default function App() {
               onPracticeChars={handleStartPracticeWithChars}
               onPracticePassage={handlePracticePassage}
               onWorksheetChars={handleGenerateWorksheetWithChars}
+            />
+          )}
+
+          {activeView === 'mock-tests' && (
+            <Hsk30MockExamView
+              selectedLevel={mockLevel}
+              onSelectLevel={setMockLevel}
+              onOpenChar={handleOpenChar}
             />
           )}
             </div>

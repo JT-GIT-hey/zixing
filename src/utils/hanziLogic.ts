@@ -1481,13 +1481,32 @@ export function getCompoundExamplesForChar(
 // CLEAN URL ROUTING FOR ALL DEDICATED TOOL PATHS
 // ============================================================
 export interface ParsedAppRoute {
-  view: 'overview' | 'dictionary' | 'practice' | 'worksheets' | 'curriculum' | 'studio';
+  view:
+    | 'overview'
+    | 'dictionary'
+    | 'practice'
+    | 'worksheets'
+    | 'curriculum'
+    | 'mock-tests'
+    | 'studio';
   subTab?: string;
   worksheetMode?: 'characters' | 'blank-paper';
 }
 
 export function parseAppRoute(pathname: string): ParsedAppRoute {
   const clean = pathname.replace(/\/+$/, '').toLowerCase() || '/';
+  if (clean === '/mock-tests/hsk-1' || clean === '/hsk-mock-tests/hsk-1') {
+    return { view: 'mock-tests', subTab: 'hsk-1' };
+  }
+  if (clean === '/mock-tests/hsk-2' || clean === '/hsk-mock-tests/hsk-2') {
+    return { view: 'mock-tests', subTab: 'hsk-2' };
+  }
+  if (clean === '/mock-tests/hsk-3' || clean === '/hsk-mock-tests/hsk-3') {
+    return { view: 'mock-tests', subTab: 'hsk-3' };
+  }
+  if (clean === '/mock-tests' || clean === '/hsk-mock-tests') {
+    return { view: 'mock-tests', subTab: 'hsk-1' };
+  }
   if (clean === '/pinyin' || clean === '/pinyin-chart') {
     return { view: 'dictionary', subTab: 'pinyin-chart' };
   }
@@ -1578,6 +1597,11 @@ export function buildAppPath(
   worksheetMode?: 'characters' | 'blank-paper'
 ): string {
   if (view === 'overview') return '/';
+  if (view === 'mock-tests') {
+    if (subTab === 'hsk-2') return '/mock-tests/hsk-2';
+    if (subTab === 'hsk-3') return '/mock-tests/hsk-3';
+    return '/mock-tests/hsk-1';
+  }
   if (view === 'dictionary') {
     if (subTab === 'pinyin-chart') return '/pinyin';
     if (subTab === 'traditional') return '/traditional';
