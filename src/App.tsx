@@ -15,7 +15,7 @@ import {
   parseAppRoute,
   type SrsRecord,
 } from './utils/hanziLogic';
-import { loadFullHanziDict } from './utils/datasetLoader';
+import { loadFullHanziDict, loadFullHskVocab } from './utils/datasetLoader';
 import {
   clearSpeechError,
   getSpeechState,
@@ -65,6 +65,7 @@ export default function App() {
 
   const [activeView, setActiveView] = useState<AppView>(initialRoute.view);
   const [selectedChar, setSelectedChar] = useState<string>('清');
+  const [selectedWord, setSelectedWord] = useState<string | null>(null);
 
   const [dictSubTab, setDictSubTab] = useState<DictionarySubTab>(
     initialRoute.view === 'dictionary' && initialRoute.subTab
@@ -112,6 +113,7 @@ export default function App() {
 
   useEffect(() => {
     void loadFullHanziDict().catch(() => {});
+    void loadFullHskVocab().catch(() => {});
   }, []);
 
   // Keep browser URL in sync with active view / sub-tab / worksheet mode
@@ -212,6 +214,16 @@ export default function App() {
 
   const handleOpenChar = (char: string) => {
     setSelectedChar(char);
+    setSelectedWord(null);
+    setDictSubTab('lookup');
+    setActiveView('dictionary');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleOpenWord = (word: string) => {
+    const firstChar = Array.from(word).find((ch) => /[\u4e00-\u9fff]/.test(ch));
+    if (firstChar) setSelectedChar(firstChar);
+    setSelectedWord(word);
     setDictSubTab('lookup');
     setActiveView('dictionary');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -275,6 +287,7 @@ export default function App() {
         {activeView === 'overview' && (
           <HomeView
             onOpenChar={handleOpenChar}
+            onOpenWord={handleOpenWord}
             onNavigate={handleNavigate}
             onStartPracticeWithChars={handleStartPracticeWithChars}
             onGenerateWorksheetWithChars={handleGenerateWorksheetWithChars}
@@ -292,6 +305,8 @@ export default function App() {
                 <DictionaryView
                   selectedChar={selectedChar}
                   onSelectChar={setSelectedChar}
+                  selectedWord={selectedWord}
+                  onSelectWord={setSelectedWord}
                   subTab={dictSubTab}
                   onSubTabChange={setDictSubTab}
                   savedChars={savedChars}

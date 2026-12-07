@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -18,7 +18,13 @@ import {
   STROKE_RULES,
   TEXTBOOK_SERIES,
 } from '../data/hanziCatalog';
-import { searchCatalog } from '../utils/hanziLogic';
+import {
+  getLoadedHskVocab,
+  loadFullHskVocab,
+  subscribeVocabReady,
+  type HskVocabEntry,
+} from '../utils/datasetLoader';
+import { searchCatalog, searchVocabularyWords } from '../utils/hanziLogic';
 import { speakMandarin } from '../utils/speech';
 import { HanziCanvas, type HanziCanvasHandle } from './HanziCanvas';
 import type { AppView } from './Header';
@@ -220,6 +226,7 @@ const WORKSPACE_MODULES = [
 
 interface HomeViewProps {
   onOpenChar: (char: string) => void;
+  onOpenWord?: (word: string) => void;
   onNavigate: (view: AppView, subTab?: string) => void;
   onStartPracticeWithChars: (chars: string) => void;
   onGenerateWorksheetWithChars: (chars: string) => void;
@@ -231,6 +238,7 @@ interface HomeViewProps {
 
 export function HomeView({
   onOpenChar,
+  onOpenWord,
   onNavigate,
   onStartPracticeWithChars,
   onGenerateWorksheetWithChars,
@@ -246,13 +254,30 @@ export function HomeView({
   const [showStrokeGuide, setShowStrokeGuide] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [imgErrors, setImgErrors] = useState<Record<string, boolean>>({});
+  const [fullVocab, setFullVocab] = useState<HskVocabEntry[] | null>(getLoadedHskVocab);
   const previewCanvasRef = useRef<HanziCanvasHandle>(null);
 
+  useEffect(() => {
+    const unsub = subscribeVocabReady(() => setFullVocab(getLoadedHskVocab()));
+    if (!getLoadedHskVocab()) {
+      void loadFullHskVocab().then(setFullVocab).catch(() => {});
+    }
+    return unsub;
+  }, []);
+
   const activeSample = HSK_HERO_SAMPLES[previewBand] || HSK_HERO_SAMPLES[1];
-  const suggestions = query.trim() ? searchCatalog(query).slice(0, 6) : [];
+  const wordSuggestions = query.trim() ? searchVocabularyWords(query, fullVocab, 4) : [];
+  const charSuggestions = query.trim() ? searchCatalog(query).slice(0, 4) : [];
+  const hasSuggestions = wordSuggestions.length > 0 || charSuggestions.length > 0;
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (wordSuggestions.length > 0 && onOpenWord) {
+      onOpenWord(wordSuggestions[0].simplified);
+      setQuery('');
+      setSearchFocused(false);
+      return;
+    }
     const matches = searchCatalog(query);
     if (matches.length > 0) {
       onOpenChar(matches[0].char);
@@ -311,7 +336,7 @@ export function HomeView({
                         onFocus={() => setSearchFocused(true)}
                         onBlur={() => setTimeout(() => setSearchFocused(false), 180)}
                         onChange={(e) => setQuery(e.target.value)}
-                        placeholder="Search Hanzi, pinyin, or English..."
+                        placeholder="Search words (xihuan, 喜欢), Hanzi, or English..."
                         className="h-10 w-full bg-transparent text-sm text-[#0F172A] placeholder:text-slate-400 focus:outline-none"
                       />
                     </div>
@@ -324,15 +349,42 @@ export function HomeView({
                     </button>
                   </form>
 
-                  {searchFocused && suggestions.length > 0 && (
+                  {searchFocused && hasSuggestions && (
                     <div
                       role="listbox"
-                      aria-label="Character search suggestions"
+                      aria-label="Word and character search suggestions"
                       className="absolute right-0 left-0 z-30 mt-1.5 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-lg"
                     >
-                      {suggestions.map((item) => (
+                      {wordSuggestions.map((w) => (
                         <button
-                          key={item.char}
+                          key={`w-${w.simplified}`}
+                          type="button"
+                          onMouseDown={(e) => {
+                            e.preventDefault();
+                            if (onOpenWord) onOpenWord(w.simplified);
+                            else onOpenChar(w.chars[0] || w.simplified);
+                            setQuery('');
+                            setSearchFocused(false);
+                          }}
+                          className="flex w-full items-center justify-between border-b border-slate-100 px-4 py-2.5 text-left last:border-b-0 hover:bg-slate-50 cursor-pointer"
+                        >
+                          <div className="flex items-baseline gap-3 min-w-0">
+                            <span className="font-hanzi text-lg font-medium text-[#0F172A] shrink-0">
+                              {w.simplified}
+                            </span>
+                            <span className="font-mono text-xs text-[#0F766E] shrink-0">
+                              {w.pinyin}
+                            </span>
+                            <span className="truncate text-xs text-slate-500">{w.meaning}</span>
+                          </div>
+                          <span className="ml-2 shrink-0 font-mono text-[11px] text-[#0F766E] tabular-nums">
+                            {w.hsk3 ? `HSK ${w.hsk3 === 7 ? '7–9' : w.hsk3}` : 'Word'}
+                          </span>
+                        </button>
+                      ))}
+                      {charSuggestions.map((item) => (
+                        <button
+                          key={`c-${item.char}`}
                           type="button"
                           onMouseDown={(e) => {
                             e.preventDefault();
@@ -350,7 +402,7 @@ export function HomeView({
                             <span className="truncate text-xs text-slate-500">{item.meaning}</span>
                           </div>
                           <span className="ml-2 shrink-0 font-mono text-[11px] text-slate-400 tabular-nums">
-                            {item.hsk3 ? `HSK ${item.hsk3 === 7 ? '7–9' : item.hsk3}` : 'Dictionary'}
+                            {item.hsk3 ? `HSK ${item.hsk3 === 7 ? '7–9' : item.hsk3}` : 'Char'}
                           </span>
                         </button>
                       ))}

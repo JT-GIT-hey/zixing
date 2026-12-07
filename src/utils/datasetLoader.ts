@@ -56,11 +56,19 @@ let cachedRadicals: FullRadicalGroup[] | null = null;
 let radicalsPromise: Promise<FullRadicalGroup[]> | null = null;
 
 const dictListeners = new Set<() => void>();
+const vocabListeners = new Set<() => void>();
 
 export function subscribeDictReady(listener: () => void): () => void {
   dictListeners.add(listener);
   return () => {
     dictListeners.delete(listener);
+  };
+}
+
+export function subscribeVocabReady(listener: () => void): () => void {
+  vocabListeners.add(listener);
+  return () => {
+    vocabListeners.delete(listener);
   };
 }
 
@@ -118,6 +126,7 @@ export function loadFullHskVocab(): Promise<HskVocabEntry[]> {
         radical: t[6],
       }));
       cachedHsk = mapped;
+      for (const fn of vocabListeners) fn();
       return mapped;
     })
     .catch((err) => {

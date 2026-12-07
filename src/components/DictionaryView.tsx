@@ -9,6 +9,7 @@ import {
   Play,
   Search,
   Volume2,
+  X,
 } from 'lucide-react';
 import {
   COMPARE_PRESETS,
@@ -32,6 +33,7 @@ import {
   loadFullHskVocab,
   loadFullRadicals,
   subscribeDictReady,
+  subscribeVocabReady,
   type FullHanziDict,
   type FullRadicalGroup,
   type HskVocabEntry,
@@ -44,7 +46,10 @@ import {
   getCompoundExamplesForChar,
   getScriptPairs,
   resolveHanziEntry,
+  resolveVocabularyWord,
   searchCatalog,
+  searchVocabularyWords,
+  type VocabSearchMatch,
 } from '../utils/hanziLogic';
 import {
   getSpeechState,
@@ -66,6 +71,8 @@ export type DictionarySubTab = 'lookup' | 'radicals' | 'compare' | 'pinyin-chart
 interface DictionaryViewProps {
   selectedChar: string;
   onSelectChar: (char: string) => void;
+  selectedWord?: string | null;
+  onSelectWord?: (word: string | null) => void;
   subTab: DictionarySubTab;
   onSubTabChange: (tab: DictionarySubTab) => void;
   savedChars: string[];
@@ -78,6 +85,8 @@ interface DictionaryViewProps {
 export function DictionaryView({
   selectedChar,
   onSelectChar,
+  selectedWord = null,
+  onSelectWord,
   subTab,
   onSubTabChange,
   savedChars,
@@ -118,14 +127,18 @@ export function DictionaryView({
   useEffect(() => subscribeSpeechState(setSpeechState), []);
 
   useEffect(() => {
-    const unsub = subscribeDictReady(() => setFullDict(getLoadedHanziDict()));
+    const unsubDict = subscribeDictReady(() => setFullDict(getLoadedHanziDict()));
+    const unsubVocab = subscribeVocabReady(() => setFullVocab(getLoadedHskVocab()));
     if (!getLoadedHanziDict()) {
       void loadFullHanziDict().then(setFullDict).catch(() => {});
     }
     if (!getLoadedHskVocab()) {
       void loadFullHskVocab().then(setFullVocab).catch(() => {});
     }
-    return unsub;
+    return () => {
+      unsubDict();
+      unsubVocab();
+    };
   }, []);
 
   useEffect(() => {
@@ -168,10 +181,58 @@ export function DictionaryView({
     [exampleSentences, sentenceFilter]
   );
 
+  const wordMatches = useMemo(
+    () => searchVocabularyWords(searchInput, fullVocab, 40),
+    [searchInput, fullVocab]
+  );
+
   const filteredList = useMemo(
     () => searchCatalog(searchInput, HANZI_CATALOG, fullDict, 80),
     [searchInput, fullDict]
   );
+
+  const activeWord = useMemo(
+    () => (selectedWord ? resolveVocabularyWord(selectedWord, fullVocab, fullDict) : null),
+    [selectedWord, fullVocab, fullDict]
+  );
+
+  const activeWordCharEntries = useMemo(() => {
+    if (!activeWord) return [];
+    return activeWord.chars.map((ch) => ({
+      char: ch,
+      info: resolveHanziEntry(ch, HANZI_CATALOG, fullDict),
+    }));
+  }, [activeWord, fullDict]);
+
+  const handleChooseWord = (word: VocabSearchMatch) => {
+    onSelectWord?.(word.simplified);
+    if (word.chars.length > 0) {
+      onSelectChar(word.chars[0]);
+      setLiveStrokeCount(null);
+    }
+  };
+
+  const handleSearchKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    if (wordMatches.length > 0) {
+      handleChooseWord(wordMatches[0]);
+      return;
+    }
+    const typedChars = extractChineseChars(searchInput);
+    if (typedChars.length >= 2) {
+      const resolved = resolveVocabularyWord(searchInput, fullVocab, fullDict);
+      if (resolved) {
+        handleChooseWord(resolved);
+        return;
+      }
+    }
+    if (filteredList.length > 0) {
+      onSelectWord?.(null);
+      onSelectChar(filteredList[0].char);
+      setLiveStrokeCount(null);
+    }
+  };
 
   const compareChars = useMemo(() => {
     const extracted = extractChineseChars(compareInput, true).slice(0, 4);
@@ -266,10 +327,11 @@ export function DictionaryView({
       <div className="border-b border-slate-200 bg-white px-6 py-7 sm:px-8">
         <p className="text-xs font-medium text-[#0F766E]">
           Mandarin Dictionary ·{' '}
+          {fullVocab ? `${fullVocab.length.toLocaleString()} Words` : '11,189 Words'} ·{' '}
           {fullDict ? `${Object.keys(fullDict).length.toLocaleString()} Characters` : '9,574 Characters'} · Simplified &amp; Traditional
         </p>
         <h1 className="mt-1.5 font-editorial text-2xl font-bold text-[#0F172A] sm:text-3xl">
-          Character Dictionary, Radicals &amp; Pinyin Lab
+          Word &amp; Character Dictionary, Radicals &amp; Pinyin Lab
         </h1>
       </div>
 
@@ -281,7 +343,7 @@ export function DictionaryView({
       >
         {(
           [
-            { id: 'lookup', label: 'Character Lookup' },
+            { id: 'lookup', label: 'Word & Character Lookup' },
             { id: 'radicals', label: 'Radicals (293)' },
             { id: 'compare', label: 'Character Compare' },
             { id: 'pinyin-chart', label: 'Pinyin Chart' },
@@ -315,7 +377,7 @@ export function DictionaryView({
             <div className="border-b border-[#E2E8F0] lg:col-span-4 lg:border-r lg:border-b-0">
               <div className="border-b border-[#E2E8F0] p-4">
                 <label htmlFor="dict-search" className="sr-only">
-                  Search any of 9,574 Simplified or Traditional Chinese characters, pinyin, or English
+                  Search any Mandarin word (e.g. xihuan, 喜欢), Chinese character, pinyin, or English
                 </label>
                 <div className="relative">
                   <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]" />
@@ -324,77 +386,302 @@ export function DictionaryView({
                     type="text"
                     value={searchInput}
                     onChange={(e) => setSearchInput(e.target.value)}
-                    placeholder="Search 9,574 Hanzi (简/繁), pinyin, or English..."
-                    className="w-full border border-[#E2E8F0] bg-[#F8FAFC] py-2.5 pr-3 pl-9 text-sm text-[#0F172A] placeholder:text-[#64748B] focus:border-[#0F172A] focus:bg-white focus:outline-none"
+                    onKeyDown={handleSearchKeyDown}
+                    placeholder="Search words or Hanzi (xihuan, 喜欢, water)..."
+                    className="w-full rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] py-2.5 pr-8 pl-9 text-sm text-[#0F172A] placeholder:text-[#64748B] focus:border-[#0F766E] focus:bg-white focus:outline-none"
                   />
+                  {searchInput && (
+                    <button
+                      type="button"
+                      onClick={() => setSearchInput('')}
+                      aria-label="Clear search"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-0.5 text-slate-400 hover:bg-slate-100 hover:text-[#0F172A] cursor-pointer"
+                    >
+                      <X className="h-3.5 w-3.5" />
+                    </button>
+                  )}
                 </div>
                 <div className="mt-2 flex items-center justify-between font-mono text-[11px] text-[#64748B] tabular-nums">
                   <span>
                     {searchInput.trim()
-                      ? `${filteredList.length} match${filteredList.length === 1 ? '' : 'es'}`
+                      ? `${wordMatches.length} word${wordMatches.length === 1 ? '' : 's'} · ${filteredList.length} char${filteredList.length === 1 ? '' : 's'}`
                       : 'Showing top specimens'}
                   </span>
-                  <span>Simplified &amp; Traditional</span>
+                  <span>Words &amp; Hanzi (简/繁)</span>
                 </div>
               </div>
 
-              <div className="max-h-[640px] divide-y divide-[#E2E8F0] overflow-y-auto">
-                {filteredList.length === 0 ? (
+              <div className="max-h-[680px] divide-y divide-[#E2E8F0] overflow-y-auto">
+                {searchInput.trim() && wordMatches.length === 0 && filteredList.length === 0 ? (
                   <div className="p-6 text-sm text-[#475569]">
-                    No match found. Try a Chinese character (e.g. 龙 or 龍), pinyin (qing), or
-                    English word (dragon, water).
+                    No match found. Try a full word in Pinyin (xihuan, nihao, lvyou), Chinese (喜欢,
+                    龙), or English (like, dragon, water).
                   </div>
                 ) : (
-                  filteredList.map((item) => {
-                    const active = item.char === entry.char;
-                    return (
-                      <button
-                        key={item.char}
-                        type="button"
-                        onClick={() => {
-                          onSelectChar(item.char);
-                          setLiveStrokeCount(null);
-                        }}
-                        className={`flex w-full items-center justify-between px-4 py-3 text-left transition-colors cursor-pointer ${
-                          active ? 'bg-[#0F172A] text-white' : 'hover:bg-[#F8FAFC]'
-                        }`}
-                      >
-                        <div className="flex items-center gap-3.5 min-w-0">
-                          <span className="font-hanzi text-2xl shrink-0">{item.char}</span>
-                          <div className="min-w-0">
-                            <div
-                              className={`font-mono text-xs ${
-                                active ? 'text-[#E2E8F0]' : 'text-[#0F766E]'
-                              }`}
-                            >
-                              {item.pinyin}
-                              {item.counterpart ? ` · ${item.counterpart}` : ''}
-                            </div>
-                            <div
-                              className={`truncate text-xs ${
-                                active ? 'text-[#F8FAFC]/80' : 'text-[#475569]'
-                              }`}
-                            >
-                              {item.meaning}
-                            </div>
-                          </div>
+                  <>
+                    {/* Multi-character Word Matches (shown first whenever present) */}
+                    {wordMatches.length > 0 && (
+                      <div data-testid="dict-word-results">
+                        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2 font-mono text-[11px] font-semibold text-[#0F766E]">
+                          <span>Words &amp; Compounds</span>
+                          <span className="tabular-nums">{wordMatches.length}</span>
                         </div>
-                        <span
-                          className={`ml-2 shrink-0 font-mono text-[11px] tabular-nums ${
-                            active ? 'text-[#F8FAFC]/70' : 'text-[#64748B]'
-                          }`}
-                        >
-                          {item.hsk3 ? `HSK ${item.hsk3 === 7 ? '7–9' : item.hsk3}` : 'Live'}
-                        </span>
-                      </button>
-                    );
-                  })
+                        <div className="divide-y divide-[#E2E8F0]">
+                          {wordMatches.map((w) => {
+                            const isWordActive = activeWord?.simplified === w.simplified;
+                            return (
+                              <button
+                                key={w.simplified}
+                                type="button"
+                                data-testid={`dict-word-item-${w.simplified}`}
+                                onClick={() => handleChooseWord(w)}
+                                className={`flex w-full items-center justify-between px-4 py-3 text-left transition-colors cursor-pointer ${
+                                  isWordActive ? 'bg-[#0F172A] text-white' : 'hover:bg-[#F8FAFC]'
+                                }`}
+                              >
+                                <div className="flex items-center gap-3 min-w-0">
+                                  <span className="font-hanzi text-xl font-medium shrink-0">
+                                    {w.simplified}
+                                  </span>
+                                  <div className="min-w-0">
+                                    <div
+                                      className={`font-mono text-xs ${
+                                        isWordActive ? 'text-[#2DD4BF]' : 'text-[#0F766E]'
+                                      }`}
+                                    >
+                                      {w.pinyin}
+                                      {w.traditional && w.traditional !== w.simplified
+                                        ? ` · ${w.traditional}`
+                                        : ''}
+                                    </div>
+                                    <div
+                                      className={`truncate text-xs ${
+                                        isWordActive ? 'text-slate-200' : 'text-[#475569]'
+                                      }`}
+                                    >
+                                      {w.meaning}
+                                    </div>
+                                  </div>
+                                </div>
+                                <span
+                                  className={`ml-2 shrink-0 font-mono text-[11px] tabular-nums ${
+                                    isWordActive ? 'text-slate-300' : 'text-[#64748B]'
+                                  }`}
+                                >
+                                  {w.hsk3
+                                    ? `HSK ${w.hsk3 === 7 ? '7–9' : w.hsk3}`
+                                    : w.hsk2
+                                      ? `HSK ${w.hsk2}`
+                                      : 'Word'}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Single Character Matches */}
+                    {filteredList.length > 0 && (
+                      <div data-testid="dict-char-results">
+                        {searchInput.trim() && (
+                          <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2 font-mono text-[11px] font-semibold text-slate-600">
+                            <span>Single Characters</span>
+                            <span className="tabular-nums">{filteredList.length}</span>
+                          </div>
+                        )}
+                        <div className="divide-y divide-[#E2E8F0]">
+                          {filteredList.map((item) => {
+                            const active = !activeWord && item.char === entry.char;
+                            return (
+                              <button
+                                key={item.char}
+                                type="button"
+                                onClick={() => {
+                                  onSelectWord?.(null);
+                                  onSelectChar(item.char);
+                                  setLiveStrokeCount(null);
+                                }}
+                                className={`flex w-full items-center justify-between px-4 py-3 text-left transition-colors cursor-pointer ${
+                                  active ? 'bg-[#0F172A] text-white' : 'hover:bg-[#F8FAFC]'
+                                }`}
+                              >
+                                <div className="flex items-center gap-3.5 min-w-0">
+                                  <span className="font-hanzi text-2xl shrink-0">{item.char}</span>
+                                  <div className="min-w-0">
+                                    <div
+                                      className={`font-mono text-xs ${
+                                        active ? 'text-[#E2E8F0]' : 'text-[#0F766E]'
+                                      }`}
+                                    >
+                                      {item.pinyin}
+                                      {item.counterpart ? ` · ${item.counterpart}` : ''}
+                                    </div>
+                                    <div
+                                      className={`truncate text-xs ${
+                                        active ? 'text-[#F8FAFC]/80' : 'text-[#475569]'
+                                      }`}
+                                    >
+                                      {item.meaning}
+                                    </div>
+                                  </div>
+                                </div>
+                                <span
+                                  className={`ml-2 shrink-0 font-mono text-[11px] tabular-nums ${
+                                    active ? 'text-[#F8FAFC]/70' : 'text-[#64748B]'
+                                  }`}
+                                >
+                                  {item.hsk3 ? `HSK ${item.hsk3 === 7 ? '7–9' : item.hsk3}` : 'Live'}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+                  </>
                 )}
               </div>
             </div>
 
             {/* Right Main Specimen Stage (8 cols) */}
             <div className="p-6 sm:p-8 lg:col-span-8">
+              {/* Active Multi-Character Word Card (when a full word like 喜欢 is selected) */}
+              {activeWord && (
+                <div
+                  data-testid="active-word-card"
+                  className="mb-6 rounded-xl border border-slate-200 bg-[#F8FAFC] p-5"
+                >
+                  <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-[#0F766E]">
+                        <span>WORD DEFINITION</span>
+                        {activeWord.hsk3 && (
+                          <>
+                            <span aria-hidden="true">·</span>
+                            <span>
+                              HSK 3.0 Level {activeWord.hsk3 === 7 ? '7–9' : activeWord.hsk3}
+                            </span>
+                          </>
+                        )}
+                        {activeWord.hsk2 && (
+                          <>
+                            <span aria-hidden="true">·</span>
+                            <span>HSK 2.0 Level {activeWord.hsk2}</span>
+                          </>
+                        )}
+                      </div>
+
+                      <div className="mt-2 flex flex-wrap items-baseline gap-3">
+                        <h2 className="font-hanzi text-4xl font-semibold text-[#0F172A]">
+                          {activeWord.simplified}
+                        </h2>
+                        {activeWord.traditional &&
+                          activeWord.traditional !== activeWord.simplified && (
+                            <span className="font-hanzi text-xl text-slate-500">
+                              ({activeWord.traditional})
+                            </span>
+                          )}
+                        <span className="font-mono text-base font-medium text-[#0F766E]">
+                          {activeWord.pinyin}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => void speakMandarin(activeWord.simplified)}
+                          aria-label={`Pronounce ${activeWord.simplified}`}
+                          className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border cursor-pointer transition-colors ${
+                            speechState.activeText === activeWord.simplified &&
+                            (speechState.status === 'loading' || speechState.status === 'playing')
+                              ? 'border-[#0F766E] bg-[#0F766E] text-white'
+                              : 'border-slate-300 bg-white text-[#0F172A] hover:border-[#0F766E]'
+                          }`}
+                        >
+                          <Volume2 className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+
+                      <p
+                        data-testid="active-word-meaning"
+                        className="mt-2 text-sm leading-relaxed font-medium text-[#0F172A]"
+                      >
+                        {activeWord.meaning}
+                      </p>
+                    </div>
+
+                    <div className="flex shrink-0 flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => onPracticeChars(activeWord.simplified)}
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F766E] px-3 py-2 text-xs font-semibold text-white whitespace-nowrap hover:bg-[#115E59] cursor-pointer"
+                      >
+                        <PenLine className="h-3.5 w-3.5" /> Practice Word
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => onWorksheetChars(activeWord.simplified)}
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-[#0F172A] whitespace-nowrap hover:border-[#0F172A] cursor-pointer"
+                      >
+                        <FileText className="h-3.5 w-3.5" /> Worksheet
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => onSelectWord?.(null)}
+                        aria-label="Close word view"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 hover:border-slate-400 hover:text-[#0F172A] cursor-pointer"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Character-by-Character Breakdown Strip */}
+                  <div className="mt-4 border-t border-slate-200 pt-3.5">
+                    <div className="text-[11px] font-medium text-slate-500">
+                      Click any character in <span className="font-hanzi text-[#0F172A]">{activeWord.simplified}</span> to inspect its stroke order &amp; etymology below:
+                    </div>
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      {activeWordCharEntries.map(({ char, info }, idx) => {
+                        const isInspecting = char === entry.char;
+                        return (
+                          <button
+                            key={`${char}-${idx}`}
+                            type="button"
+                            data-testid={`word-char-tab-${char}`}
+                            onClick={() => {
+                              onSelectChar(char);
+                              setLiveStrokeCount(null);
+                            }}
+                            className={`flex items-center gap-2.5 rounded-lg border px-3 py-2 text-left transition-colors cursor-pointer ${
+                              isInspecting
+                                ? 'border-[#0F172A] bg-[#0F172A] text-white'
+                                : 'border-slate-200 bg-white text-[#0F172A] hover:border-[#0F766E]'
+                            }`}
+                          >
+                            <span className="font-hanzi text-xl font-medium">{char}</span>
+                            <div className="min-w-0">
+                              <div
+                                className={`font-mono text-[11px] ${
+                                  isInspecting ? 'text-[#2DD4BF]' : 'text-[#0F766E]'
+                                }`}
+                              >
+                                {info?.pinyin ?? ''}
+                              </div>
+                              <div
+                                className={`max-w-[140px] truncate text-[11px] ${
+                                  isInspecting ? 'text-slate-300' : 'text-slate-500'
+                                }`}
+                              >
+                                {info?.meaning.split(/[;,]/)[0] ?? ''}
+                              </div>
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+              )}
+
               {/* Header Bar: Character + Pronunciation + S/T Switch + Actions */}
               <div className="flex flex-col justify-between gap-4 border-b border-[#E2E8F0] pb-6 sm:flex-row sm:items-start">
                 <div>
@@ -701,13 +988,27 @@ export function DictionaryView({
                     {compoundExamples.map((ex) => (
                       <div
                         key={ex.word}
-                        className="flex items-center justify-between gap-2 border-r border-b border-[#E2E8F0] bg-[#F8FAFC] p-4"
+                        className="flex items-center justify-between gap-2 border-r border-b border-[#E2E8F0] bg-[#F8FAFC] p-4 transition-colors hover:bg-white"
                       >
-                        <div className="min-w-0">
-                          <div className="font-hanzi text-xl text-[#0F172A]">{ex.word}</div>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            onSelectWord?.(ex.word);
+                            const firstChar = extractChineseChars(ex.word)[0];
+                            if (firstChar) {
+                              onSelectChar(firstChar);
+                              setLiveStrokeCount(null);
+                            }
+                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                          }}
+                          className="min-w-0 flex-1 text-left cursor-pointer"
+                        >
+                          <div className="font-hanzi text-xl text-[#0F172A] hover:text-[#0F766E]">
+                            {ex.word}
+                          </div>
                           <div className="font-mono text-xs text-[#0F766E]">{ex.pinyin}</div>
                           <div className="mt-0.5 truncate text-xs text-[#475569]">{ex.meaning}</div>
-                        </div>
+                        </button>
                         <button
                           type="button"
                           onClick={() => void speakMandarin(ex.word)}

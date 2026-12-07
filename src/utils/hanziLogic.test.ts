@@ -17,9 +17,12 @@ import {
   generateChineseNames,
   getCompoundExamplesForChar,
   getScriptPairs,
+  normalizePinyinCompact,
   parseAppRoute,
   resolveHanziEntry,
+  resolveVocabularyWord,
   searchCatalog,
+  searchVocabularyWords,
 } from './hanziLogic';
 import type { FullHanziDict, HskVocabEntry } from './datasetLoader';
 import {
@@ -737,3 +740,61 @@ test('analyzeChineseEssay detects grammar mistakes, formal register upgrades, an
   assert.equal(buildAppPath('studio', 'writing'), '/writing-assistant');
   assert.equal(buildAppPath('studio', 'synonyms'), '/synonyms');
 });
+
+test('searchVocabularyWords and resolveVocabularyWord find multi-character words like xihuan across pinyin, Hanzi, and English', () => {
+  const rawVocab = JSON.parse(readFileSync('public/data/hsk-vocab.json', 'utf8')) as [
+    string,
+    string,
+    string,
+    string,
+    number,
+    number,
+    string,
+  ][];
+  const vocab: HskVocabEntry[] = rawVocab.map((t) => ({
+    simplified: t[0],
+    traditional: t[1] || t[0],
+    pinyin: t[2],
+    meaning: t[3],
+    hsk3: t[4],
+    hsk2: t[5],
+    radical: t[6],
+  }));
+
+  // 1. Joined, spaced, numbered-tone, tone-marked, Simplified, and Traditional queries for "喜欢"
+  for (const query of ['xihuan', 'xi huan', 'xi3huan', 'xi3 huan', 'xǐhuan', '喜欢', '喜歡']) {
+    const matches = searchVocabularyWords(query, vocab);
+    assert.ok(matches.length > 0, `Expected matches for "${query}"`);
+    assert.equal(matches[0].simplified, '喜欢', `Expected 喜欢 as #1 match for "${query}", got ${matches[0].simplified}`);
+    assert.ok(matches[0].meaning.toLowerCase().includes('to like'), `Expected meaning for "${query}"`);
+    assert.deepEqual(matches[0].chars, ['喜', '欢']);
+  }
+
+  // 2. Spaced pinyin with spaces in dataset ("nǐ hǎo" -> nihao / ni hao)
+  assert.equal(searchVocabularyWords('nihao', vocab)[0]?.simplified, '你好');
+  assert.equal(searchVocabularyWords('ni hao', vocab)[0]?.simplified, '你好');
+  assert.equal(searchVocabularyWords('buhaoyisi', vocab)[0]?.simplified, '不好意思');
+
+  // 3. ü / v / u normalization ("lvyou" and "luyou" both find "旅游")
+  assert.equal(normalizePinyinCompact('lǚyóu').vKey, 'lvyou');
+  assert.equal(normalizePinyinCompact('lǚyóu').uKey, 'luyou');
+  assert.equal(searchVocabularyWords('lvyou', vocab)[0]?.simplified, '旅游');
+  assert.equal(searchVocabularyWords('luyou', vocab)[0]?.simplified, '旅游');
+
+  // 4. English meaning lookup returns multi-character words cleanly
+  const likeMatches = searchVocabularyWords('like', vocab);
+  assert.ok(likeMatches.some((m) => m.simplified === '喜欢'), 'English "like" should match 喜欢');
+
+  // 5. resolveVocabularyWord returns exact lexicon entry and live fallback for non-HSK compounds
+  const exact = resolveVocabularyWord('喜欢', vocab);
+  assert.ok(exact);
+  assert.equal(exact.traditional, '喜歡');
+  assert.ok(exact.meaning.includes('to like'));
+
+  const fallback = resolveVocabularyWord('奶茶', vocab, null);
+  assert.ok(fallback);
+  assert.equal(fallback.simplified, '奶茶');
+  assert.deepEqual(fallback.chars, ['奶', '茶']);
+  assert.ok(fallback.pinyin.length > 0);
+});
+

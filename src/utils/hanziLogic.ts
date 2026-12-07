@@ -9,7 +9,12 @@ import {
   type HanziExample,
   type ZodiacAnimal,
 } from '../data/hanziCatalog';
-import { getLoadedHanziDict, type FullHanziDict, type HskVocabEntry } from './datasetLoader';
+import {
+  getLoadedHanziDict,
+  getLoadedHskVocab,
+  type FullHanziDict,
+  type HskVocabEntry,
+} from './datasetLoader';
 
 const CJK_REGEX = /[\u4e00-\u9fff]/;
 const CJK_GLOBAL_REGEX = /[\u4e00-\u9fff]/g;
@@ -238,6 +243,243 @@ export function searchCatalog(
   }
 
   return results;
+}
+
+export interface VocabSearchMatch {
+  simplified: string;
+  traditional: string;
+  pinyin: string;
+  meaning: string;
+  hsk3: number | null;
+  hsk2: number | null;
+  chars: string[];
+}
+
+/**
+ * Normalizes any Pinyin string (tone marks, tone numbers, spaces, apostrophes, ü/v/u:)
+ * into compact searchable keys so queries like "xihuan", "xi huan", "xi3huan", "xǐhuan",
+ * "lvyou", and "luyou" all match cleanly.
+ */
+export function normalizePinyinCompact(input: string): { vKey: string; uKey: string; toneKey: string } {
+  const lower = input.trim().toLowerCase();
+  const toneKey = lower.replace(/[\s'’‘\-·,.;:!?()（）0-5]/g, '');
+  const withV = lower
+    .replace(/u:/g, 'v')
+    .replace(/[üǖǘǚǜ]/g, 'v')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z]/g, '');
+  const withU = withV.replace(/v/g, 'u');
+  return { vKey: withV, uKey: withU, toneKey };
+}
+
+function escapeRegExp(str: string): string {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/**
+ * Searches multi-character Mandarin words across the 11,189-entry HSK 3.0 & 2.0 lexicon
+ * (plus curated catalog compounds) by joined/spaced/numbered/toned Pinyin, Simplified or
+ * Traditional Hanzi, or English meaning.
+ */
+export function searchVocabularyWords(
+  rawQuery: string,
+  fullVocab: HskVocabEntry[] | null = getLoadedHskVocab(),
+  maxResults = 40,
+  catalog: HanziEntry[] = HANZI_CATALOG
+): VocabSearchMatch[] {
+  const trimmed = rawQuery.trim();
+  if (!trimmed) return [];
+
+  const qLower = trimmed.toLowerCase();
+  const qNorm = normalizePinyinCompact(trimmed);
+  const hasCjk = CJK_REGEX.test(trimmed);
+  const isLatin = /^[a-züǖǘǚǜāáǎàēéěèīíǐìōóǒòūúǔù\s'’\-0-5]+$/i.test(trimmed);
+  const wordBoundaryRegex =
+    !hasCjk && qLower.length >= 2 ? new RegExp(`\\b${escapeRegExp(qLower)}\\b`, 'i') : null;
+
+  const seen = new Set<string>();
+  const scored: { match: VocabSearchMatch; score: number }[] = [];
+
+  const evaluateCandidate = (
+    simplified: string,
+    traditional: string,
+    py: string,
+    meaning: string,
+    hsk3: number | null,
+    hsk2: number | null
+  ) => {
+    const chars = extractChineseChars(simplified);
+    if (chars.length < 2) return;
+    if (seen.has(simplified)) return;
+
+    const trad = traditional || simplified;
+    let score = 0;
+
+    if (hasCjk) {
+      if (simplified === trimmed || trad === trimmed) score = 200;
+      else if (simplified.startsWith(trimmed) || trad.startsWith(trimmed)) score = 140;
+      else if (simplified.includes(trimmed) || trad.includes(trimmed)) score = 100;
+    }
+
+    if (score === 0 && isLatin && qNorm.uKey.length >= 2) {
+      const eNorm = normalizePinyinCompact(py);
+      if (qNorm.toneKey && eNorm.toneKey === qNorm.toneKey) {
+        score = 190;
+      } else if (eNorm.vKey === qNorm.vKey) {
+        score = 175;
+      } else if (eNorm.uKey === qNorm.uKey) {
+        score = 165;
+      } else if (qNorm.vKey.length >= 2 && eNorm.vKey.startsWith(qNorm.vKey)) {
+        score = 115;
+      } else if (qNorm.uKey.length >= 2 && eNorm.uKey.startsWith(qNorm.uKey)) {
+        score = 108;
+      } else if (qNorm.uKey.length >= 4 && eNorm.uKey.includes(qNorm.uKey)) {
+        score = 72;
+      }
+    }
+
+    // Also match English definitions (boost whole-word matches)
+    const defLower = meaning.toLowerCase();
+    if (!hasCjk && qLower.length >= 2) {
+      if (defLower === qLower) {
+        score = Math.max(score, 155);
+      } else if (
+        defLower.startsWith(`to ${qLower};`) ||
+        defLower.startsWith(`to ${qLower} `) ||
+        defLower === `to ${qLower}` ||
+        defLower.startsWith(`${qLower};`)
+      ) {
+        score = Math.max(score, 145);
+      } else if (wordBoundaryRegex && wordBoundaryRegex.test(defLower)) {
+        score = Math.max(score, 105);
+      } else if (qLower.length >= 3 && defLower.includes(qLower)) {
+        score = Math.max(score, 62);
+      }
+    }
+
+    if (score > 0) {
+      const levelRank = hsk3 && hsk3 > 0 ? hsk3 : hsk2 && hsk2 > 0 ? hsk2 : 10;
+      const hskBonus = Math.max(0, 12 - levelRank);
+      const lenBonus = chars.length === 2 ? 3 : chars.length === 3 ? 1 : 0;
+      seen.add(simplified);
+      scored.push({
+        match: {
+          simplified,
+          traditional: trad,
+          pinyin: py,
+          meaning,
+          hsk3: hsk3 && hsk3 > 0 ? hsk3 : null,
+          hsk2: hsk2 && hsk2 > 0 ? hsk2 : null,
+          chars,
+        },
+        score: score + hskBonus + lenBonus,
+      });
+    }
+  };
+
+  if (fullVocab) {
+    for (const item of fullVocab) {
+      evaluateCandidate(
+        item.simplified,
+        item.traditional,
+        item.pinyin,
+        item.meaning,
+        item.hsk3 > 0 ? item.hsk3 : null,
+        item.hsk2 > 0 ? item.hsk2 : null
+      );
+    }
+  }
+
+  for (const entry of catalog) {
+    for (const ex of entry.examples) {
+      evaluateCandidate(
+        ex.word,
+        ex.word,
+        ex.pinyin,
+        ex.meaning,
+        entry.hsk3,
+        entry.hsk2
+      );
+    }
+  }
+
+  scored.sort(
+    (a, b) =>
+      b.score - a.score ||
+      (a.match.hsk3 ?? 99) - (b.match.hsk3 ?? 99) ||
+      a.match.simplified.length - b.match.simplified.length
+  );
+
+  return scored.slice(0, maxResults).map((s) => s.match);
+}
+
+/**
+ * Resolves a multi-character Chinese word (e.g. "喜欢", "喜歡", "学习") from the full
+ * HSK vocabulary, catalog compounds, or a live character-by-character fallback so any
+ * multi-character word can be inspected in Dictionary Lookup.
+ */
+export function resolveVocabularyWord(
+  rawWord: string,
+  fullVocab: HskVocabEntry[] | null = getLoadedHskVocab(),
+  fullDict: FullHanziDict | null = getLoadedHanziDict(),
+  catalog: HanziEntry[] = HANZI_CATALOG
+): VocabSearchMatch | null {
+  const clean = rawWord.trim();
+  const chars = extractChineseChars(clean);
+  if (chars.length < 2) return null;
+  const wordStr = chars.join('');
+
+  if (fullVocab) {
+    const exact = fullVocab.find(
+      (item) => item.simplified === wordStr || item.traditional === wordStr
+    );
+    if (exact) {
+      return {
+        simplified: exact.simplified,
+        traditional: exact.traditional || exact.simplified,
+        pinyin: exact.pinyin,
+        meaning: exact.meaning,
+        hsk3: exact.hsk3 > 0 ? exact.hsk3 : null,
+        hsk2: exact.hsk2 > 0 ? exact.hsk2 : null,
+        chars: extractChineseChars(exact.simplified),
+      };
+    }
+  }
+
+  for (const entry of catalog) {
+    const ex = entry.examples.find((item) => item.word === wordStr);
+    if (ex) {
+      return {
+        simplified: ex.word,
+        traditional: ex.word,
+        pinyin: ex.pinyin,
+        meaning: ex.meaning,
+        hsk3: entry.hsk3,
+        hsk2: entry.hsk2,
+        chars: extractChineseChars(ex.word),
+      };
+    }
+  }
+
+  // Live fallback for multi-character phrases outside the HSK lexicon
+  const livePinyin = pinyin(wordStr, { toneType: 'symbol' });
+  const glosses = chars
+    .map((ch) => {
+      const resolved = resolveHanziEntry(ch, catalog, fullDict);
+      return resolved ? `${ch}: ${resolved.meaning.split(/[;,]/)[0].trim()}` : ch;
+    })
+    .join(' · ');
+
+  return {
+    simplified: wordStr,
+    traditional: convertChineseScript(wordStr, 'traditional', fullDict),
+    pinyin: livePinyin,
+    meaning: glosses,
+    hsk3: null,
+    hsk2: null,
+    chars,
+  };
 }
 
 export interface HskToken {
