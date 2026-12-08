@@ -1776,6 +1776,9 @@ export function parseAppRoute(pathname: string): ParsedAppRoute {
   if (clean === '/dictation') {
     return { view: 'practice', subTab: 'dictation' };
   }
+  if (clean === '/speaking' || clean === '/tones' || clean === '/speaking-trainer') {
+    return { view: 'practice', subTab: 'speaking' };
+  }
   if (clean === '/practice') {
     return { view: 'practice', subTab: 'drill' };
   }
@@ -1805,6 +1808,13 @@ export function parseAppRoute(pathname: string): ParsedAppRoute {
   }
   if (clean === '/collocations') {
     return { view: 'studio', subTab: 'collocations' };
+  }
+  if (
+    clean === '/measure-words' ||
+    clean === '/complements' ||
+    clean === '/measure-complements'
+  ) {
+    return { view: 'studio', subTab: 'measure-complements' };
   }
   if (clean === '/classical' || clean === '/wenyan') {
     return { view: 'studio', subTab: 'classical' };
@@ -1856,6 +1866,7 @@ export function buildAppPath(
     if (subTab === 'sentence') return '/practice/sentences';
     if (subTab === 'flashcards') return '/flashcards';
     if (subTab === 'dictation') return '/dictation';
+    if (subTab === 'speaking') return '/speaking';
     return '/practice';
   }
   if (view === 'curriculum') {
@@ -1869,6 +1880,7 @@ export function buildAppPath(
   if (view === 'studio') {
     if (subTab === 'synonyms') return '/synonyms';
     if (subTab === 'collocations') return '/collocations';
+    if (subTab === 'measure-complements') return '/measure-words';
     if (subTab === 'classical') return '/classical';
     if (subTab === 'academic') return '/academic';
     if (subTab === 'register') return '/register';

@@ -38,11 +38,13 @@ import {
 } from '../utils/datasetLoader';
 import { speakMandarin } from '../utils/speech';
 import { WritingAssistantPanel } from './WritingAssistantPanel';
+import { MeasureAndComplementLabPanel } from './MeasureAndComplementLabPanel';
 
 export type StudioSubTab =
   | 'idioms'
   | 'synonyms'
   | 'collocations'
+  | 'measure-complements'
   | 'classical'
   | 'academic'
   | 'register'
@@ -57,12 +59,13 @@ interface LanguageStudioViewProps {
 }
 
 const STUDIO_TABS: { id: StudioSubTab; label: string; zh: string }[] = [
-  { id: 'idioms', label: 'Idiom Explorer', zh: '成语' },
+  { id: 'idioms', label: 'Idioms', zh: '成语' },
   { id: 'synonyms', label: 'Synonyms', zh: '近义词' },
   { id: 'collocations', label: 'Collocations', zh: '搭配' },
-  { id: 'classical', label: 'Classical Chinese', zh: '文言文' },
-  { id: 'academic', label: 'Academic Chinese', zh: '学术' },
-  { id: 'register', label: 'Formal vs Informal', zh: '语体' },
+  { id: 'measure-complements', label: 'Measures & Complements', zh: '量词补语' },
+  { id: 'classical', label: 'Classical', zh: '文言文' },
+  { id: 'academic', label: 'Academic', zh: '学术' },
+  { id: 'register', label: 'Register', zh: '语体' },
   { id: 'writing', label: 'Writing Assistant', zh: '写作' },
 ];
 
@@ -456,7 +459,7 @@ export function LanguageStudioView({
                 role="tab"
                 aria-selected={active}
                 onClick={() => onSubTabChange(tab.id)}
-                className={`relative flex shrink-0 items-center gap-1.5 whitespace-nowrap px-3.5 py-2.5 text-xs font-medium cursor-pointer transition-colors ${
+                className={`relative flex shrink-0 items-center gap-1.5 whitespace-nowrap px-3 py-2.5 text-xs font-medium cursor-pointer transition-colors ${
                   active
                     ? 'border-b-2 border-[#0F766E] font-semibold text-[#0F766E]'
                     : 'text-[#475569] hover:text-[#0F172A]'
@@ -2103,6 +2106,13 @@ export function LanguageStudioView({
          ============================================================ */}
       {subTab === 'writing' && (
         <WritingAssistantPanel onPracticePassage={onPracticePassage} />
+      )}
+
+      {/* ============================================================
+          TAB 8: MEASURE WORD (量词) & VERB-COMPLEMENT (补语) LAB
+         ============================================================ */}
+      {subTab === 'measure-complements' && (
+        <MeasureAndComplementLabPanel onOpenChar={onOpenChar} />
       )}
     </div>
   );

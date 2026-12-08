@@ -37,8 +37,15 @@ import {
   type SpeechState,
 } from '../utils/speech';
 import { HanziCanvas, type GridStyle, type HanziCanvasHandle } from './HanziCanvas';
+import { SpeakingToneTrainerPanel } from './SpeakingToneTrainerPanel';
 
-export type PracticeSubTab = 'drill' | 'sentence' | 'flashcards' | 'dictation' | 'match';
+export type PracticeSubTab =
+  | 'drill'
+  | 'sentence'
+  | 'flashcards'
+  | 'dictation'
+  | 'speaking'
+  | 'match';
 
 interface PracticeViewProps {
   subTab: PracticeSubTab;
@@ -297,7 +304,7 @@ export function PracticeView({
       {/* Modern Platform Workspace Header */}
       <section className="border-b border-slate-200 bg-white px-6 py-7 sm:px-8">
         <p className="text-xs font-medium text-[#0F766E]">
-          Active Recall Studio · Writing Drills · SM-2 Flashcards · Audio Dictation
+          Active Recall Studio · Writing Drills · SM-2 Flashcards · Audio Dictation · Speaking &amp; Tones
         </p>
         <h1 className="mt-1.5 font-editorial text-2xl font-bold text-[#0F172A] sm:text-3xl">
           Interactive Practice &amp; Memory Training
@@ -316,6 +323,7 @@ export function PracticeView({
             { id: 'sentence', label: 'Sentence & Passage' },
             { id: 'flashcards', label: 'SRS Flashcards' },
             { id: 'dictation', label: 'Audio Dictation' },
+            { id: 'speaking', label: 'Speaking & Tones' },
             { id: 'match', label: 'Sticker Match' },
           ] as const
         ).map((tab) => (
@@ -1334,6 +1342,13 @@ export function PracticeView({
             </div>
           </div>
         </section>
+      )}
+
+      {/* ============================================================
+          TAB 6: REAL-TIME SPEAKING & TONE TRAINER
+         ============================================================ */}
+      {subTab === 'speaking' && (
+        <SpeakingToneTrainerPanel onOpenChar={onOpenChar} />
       )}
     </div>
   );

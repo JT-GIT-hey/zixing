@@ -67,6 +67,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 { label: 'Idiom Explorer (成语)', view: 'studio' as const, tab: 'idioms' },
                 { label: 'Synonym Comparison', view: 'studio' as const, tab: 'synonyms' },
                 { label: 'Collocation Trainer', view: 'studio' as const, tab: 'collocations' },
+                { label: 'Measure & Complements', view: 'studio' as const, tab: 'measure-complements' },
                 { label: 'Classical Chinese', view: 'studio' as const, tab: 'classical' },
                 { label: 'Academic Chinese', view: 'studio' as const, tab: 'academic' },
                 { label: 'Formal vs Informal', view: 'studio' as const, tab: 'register' },
@@ -92,6 +93,7 @@ export function Footer({ onNavigate }: FooterProps) {
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               {[
+                { label: 'Speaking & Tone Trainer', view: 'practice' as const, tab: 'speaking' },
                 { label: 'Character Dictionary', view: 'dictionary' as const, tab: 'lookup' },
                 { label: 'Kangxi Radicals (293)', view: 'dictionary' as const, tab: 'radicals' },
                 { label: '4-Tone Pinyin Chart', view: 'dictionary' as const, tab: 'pinyin-chart' },
