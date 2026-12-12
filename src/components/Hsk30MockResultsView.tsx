@@ -66,7 +66,7 @@ export function Hsk30MockResultsView({
         <button
           type="button"
           onClick={onBackToCatalog}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-[#0F172A] cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-[#101418] cursor-pointer"
         >
           <ArrowLeft className="h-4 w-4" /> Back to HSK {test.level} Tests
         </button>
@@ -75,7 +75,7 @@ export function Hsk30MockResultsView({
           <button
             type="button"
             onClick={onRetake}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-[#0F172A] hover:bg-slate-50 whitespace-nowrap cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-[#101418] hover:bg-slate-50 whitespace-nowrap cursor-pointer"
           >
             <RotateCcw className="h-3.5 w-3.5" /> Retake Test {test.testNumber}
           </button>
@@ -83,10 +83,10 @@ export function Hsk30MockResultsView({
       </div>
 
       {/* Primary Score Summary Card */}
-      <div className="mt-6 rounded-2xl bg-[#0F172A] p-6 text-white sm:p-8">
+      <div className="mt-6 rounded-2xl bg-[#101418] p-6 text-white sm:p-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-6">
-            <div className="font-mono text-xs text-[#2DD4BF]">
+            <div className="font-mono text-xs text-[#E26D62]">
               {test.spec.chineseLabel} · Mock Test {String(test.testNumber).padStart(2, '0')} Score
               Report
             </div>
@@ -126,7 +126,7 @@ export function Hsk30MockResultsView({
             </div>
             <div>
               <div className="text-xs text-slate-400">Correct</div>
-              <div className="mt-1 font-mono text-3xl font-bold text-[#2DD4BF] tabular-nums">
+              <div className="mt-1 font-mono text-3xl font-bold text-[#E26D62] tabular-nums">
                 {grade.correctCount}
                 <span className="text-base font-normal text-slate-400">
                   /{grade.totalQuestions}
@@ -173,8 +173,8 @@ export function Hsk30MockResultsView({
       </div>
 
       {/* Granular Part-by-Part Accuracy Breakdown */}
-      <div className="mt-6 rounded-xl border border-slate-200 bg-[#F8FAFC] p-5">
-        <h3 className="font-editorial text-base font-bold text-[#0F172A]">
+      <div className="mt-6 rounded-xl border border-slate-200 bg-[#F4F5F4] p-5">
+        <h3 className="font-editorial text-base font-bold text-[#101418]">
           Section &amp; Part Diagnostic Breakdown
         </h3>
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -189,14 +189,14 @@ export function Hsk30MockResultsView({
                   {part.partTitle}
                 </div>
                 <div className="mt-2 flex items-baseline justify-between font-mono text-xs tabular-nums">
-                  <span className="font-semibold text-[#0F172A]">
+                  <span className="font-semibold text-[#101418]">
                     {part.correct}/{part.total}
                   </span>
-                  <span className={pct >= 60 ? 'text-[#0F766E]' : 'text-amber-700'}>{pct}%</span>
+                  <span className={pct >= 60 ? 'text-[#B83227]' : 'text-amber-700'}>{pct}%</span>
                 </div>
                 <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-slate-100">
                   <div
-                    className={`h-full rounded-full ${pct >= 60 ? 'bg-[#0F766E]' : 'bg-amber-500'}`}
+                    className={`h-full rounded-full ${pct >= 60 ? 'bg-[#B83227]' : 'bg-amber-500'}`}
                     style={{ width: `${pct}%` }}
                   />
                 </div>
@@ -210,7 +210,7 @@ export function Hsk30MockResultsView({
       <div className="mt-8">
         <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-4 sm:flex-row sm:items-center">
           <div>
-            <h3 className="font-editorial text-xl font-bold text-[#0F172A]">
+            <h3 className="font-editorial text-xl font-bold text-[#101418]">
               Answer Key &amp; Full Explanations
             </h3>
             <p className="mt-0.5 text-xs text-slate-500">
@@ -232,7 +232,7 @@ export function Hsk30MockResultsView({
                 onClick={() => setFilter(tab.id)}
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors ${
                   filter === tab.id
-                    ? 'bg-[#0F172A] text-white'
+                    ? 'bg-[#101418] text-white'
                     : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
                 }`}
               >
@@ -255,7 +255,7 @@ export function Hsk30MockResultsView({
         </div>
 
         {filteredItems.length === 0 ? (
-          <div className="mt-6 rounded-xl border border-slate-200 bg-[#F8FAFC] p-8 text-center text-sm text-slate-600">
+          <div className="mt-6 rounded-xl border border-slate-200 bg-[#F4F5F4] p-8 text-center text-sm text-slate-600">
             No questions match this filter.
           </div>
         ) : (
@@ -287,20 +287,20 @@ export function Hsk30MockResultsView({
 
                 {/* Listening Transcript */}
                 {question.audioScript && (
-                  <div className="mt-3 rounded-lg border border-slate-200 bg-[#F8FAFC] p-3.5">
+                  <div className="mt-3 rounded-lg border border-slate-200 bg-[#F4F5F4] p-3.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-[11px] font-medium text-[#0F766E]">
+                      <span className="font-mono text-[11px] font-medium text-[#B83227]">
                         Listening Transcript
                       </span>
                       <button
                         type="button"
                         onClick={() => void speakMandarin(question.audioScript || '')}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#0F766E] hover:text-[#115E59] cursor-pointer"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#B83227] hover:text-[#96261D] cursor-pointer"
                       >
                         <Volume2 className="h-3.5 w-3.5" /> Replay Audio
                       </button>
                     </div>
-                    <p className="mt-1.5 whitespace-pre-line font-hanzi text-sm leading-relaxed text-[#0F172A]">
+                    <p className="mt-1.5 whitespace-pre-line font-hanzi text-sm leading-relaxed text-[#101418]">
                       {question.audioScript}
                     </p>
                     {question.audioPinyin && (
@@ -313,10 +313,10 @@ export function Hsk30MockResultsView({
 
                 {/* Question Prompt */}
                 <div className="mt-3">
-                  <p className="whitespace-pre-line font-hanzi text-[15px] font-medium text-[#0F172A]">
+                  <p className="whitespace-pre-line font-hanzi text-[15px] font-medium text-[#101418]">
                     {question.prompt}
                     {question.targetPinyinCue && (
-                      <span className="ml-2 font-mono text-sm font-semibold text-[#0F766E]">
+                      <span className="ml-2 font-mono text-sm font-semibold text-[#B83227]">
                         ({question.targetPinyinCue})
                       </span>
                     )}
@@ -349,11 +349,11 @@ export function Hsk30MockResultsView({
                       {formatAnswerDisplay(question, userAnswer)}
                     </div>
                   </div>
-                  <div className="rounded-lg border border-slate-200 bg-[#F8FAFC] px-3.5 py-2.5 text-xs text-[#0F172A]">
+                  <div className="rounded-lg border border-slate-200 bg-[#F4F5F4] px-3.5 py-2.5 text-xs text-[#101418]">
                     <div className="font-mono text-[10px] uppercase tracking-wide text-slate-500">
                       Official Answer
                     </div>
-                    <div className="mt-0.5 font-hanzi text-sm font-semibold text-[#0F766E]">
+                    <div className="mt-0.5 font-hanzi text-sm font-semibold text-[#B83227]">
                       {formatAnswerDisplay(question, question.correctAnswer)}
                     </div>
                   </div>
@@ -379,7 +379,7 @@ export function Hsk30MockResultsView({
                             key={w}
                             type="button"
                             onClick={() => firstChar && onOpenChar(firstChar)}
-                            className="font-hanzi text-xs font-semibold text-[#0F766E] underline decoration-[#0F766E]/40 underline-offset-2 hover:text-[#115E59] cursor-pointer"
+                            className="font-hanzi text-xs font-semibold text-[#B83227] underline decoration-[#B83227]/40 underline-offset-2 hover:text-[#96261D] cursor-pointer"
                             title={`Inspect ${w} in Character Dictionary`}
                           >
                             {w}

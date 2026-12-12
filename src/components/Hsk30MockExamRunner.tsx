@@ -239,7 +239,7 @@ export function Hsk30MockExamRunner({
   return (
     <div className="flex flex-col">
       {/* Sticky Exam Top Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-[#F8FAFC] px-5 py-3.5 sm:px-7">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-[#F4F5F4] px-5 py-3.5 sm:px-7">
         <div className="flex items-center gap-3 min-w-0">
           <button
             type="button"
@@ -252,7 +252,7 @@ export function Hsk30MockExamRunner({
             <ArrowLeft className="h-3.5 w-3.5" /> Catalog
           </button>
           <div className="min-w-0">
-            <div className="truncate font-editorial text-sm font-bold text-[#0F172A] sm:text-base">
+            <div className="truncate font-editorial text-sm font-bold text-[#101418] sm:text-base">
               {test.spec.label} Mock Test {String(test.testNumber).padStart(2, '0')} · {test.title}
             </div>
             <div className="font-mono text-[11px] text-slate-500 tabular-nums">
@@ -273,7 +273,7 @@ export function Hsk30MockExamRunner({
                 if (!test.spec.showPinyinInExam) setShowPinyin(false);
               }}
               className={`rounded-md px-2.5 py-1 font-semibold whitespace-nowrap cursor-pointer ${
-                mode === 'timed' ? 'bg-[#0F172A] text-white' : 'text-slate-600 hover:text-[#0F172A]'
+                mode === 'timed' ? 'bg-[#101418] text-white' : 'text-slate-600 hover:text-[#101418]'
               }`}
             >
               Timed Exam
@@ -285,7 +285,7 @@ export function Hsk30MockExamRunner({
                 setTimerPaused(true);
               }}
               className={`rounded-md px-2.5 py-1 font-semibold whitespace-nowrap cursor-pointer ${
-                mode === 'study' ? 'bg-[#0F766E] text-white' : 'text-slate-600 hover:text-[#0F172A]'
+                mode === 'study' ? 'bg-[#B83227] text-white' : 'text-slate-600 hover:text-[#101418]'
               }`}
             >
               Study Mode
@@ -299,7 +299,7 @@ export function Hsk30MockExamRunner({
               onClick={() => setShowPinyin((p) => !p)}
               className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap cursor-pointer ${
                 showPinyin
-                  ? 'border-[#0F766E] bg-[#F0FDFA] text-[#0F766E]'
+                  ? 'border-[#B83227] bg-[#FDF2F1] text-[#B83227]'
                   : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
               }`}
             >
@@ -313,7 +313,7 @@ export function Hsk30MockExamRunner({
               className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 font-mono text-xs font-semibold tabular-nums ${
                 secondsLeft < 300
                   ? 'border-rose-300 bg-rose-50 text-rose-700'
-                  : 'border-slate-200 bg-white text-[#0F172A]'
+                  : 'border-slate-200 bg-white text-[#101418]'
               }`}
             >
               <Clock className="h-3.5 w-3.5 text-slate-500" />
@@ -322,7 +322,7 @@ export function Hsk30MockExamRunner({
                 type="button"
                 onClick={() => setTimerPaused((p) => !p)}
                 aria-label={timerPaused ? 'Resume timer' : 'Pause timer'}
-                className="text-slate-500 hover:text-[#0F766E] cursor-pointer"
+                className="text-slate-500 hover:text-[#B83227] cursor-pointer"
               >
                 {timerPaused ? <Play className="h-3 w-3" /> : <Pause className="h-3 w-3" />}
               </button>
@@ -351,7 +351,7 @@ export function Hsk30MockExamRunner({
               onClick={() => handleSelectSectionTab(tab.id)}
               className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
                 active
-                  ? 'bg-[#0F766E] text-white'
+                  ? 'bg-[#B83227] text-white'
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200/70'
               }`}
             >
@@ -373,7 +373,7 @@ export function Hsk30MockExamRunner({
             onClick={() => handleSelectSectionTab('speaking')}
             className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
               activeTab === 'speaking'
-                ? 'bg-[#0F172A] text-white'
+                ? 'bg-[#101418] text-white'
                 : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
             }`}
           >
@@ -387,10 +387,10 @@ export function Hsk30MockExamRunner({
       {activeTab === 'speaking' && test.speakingPrompts ? (
         <div className="p-5 sm:p-8">
           <div className="max-w-3xl">
-            <p className="font-mono text-xs text-[#0F766E]">
+            <p className="font-mono text-xs text-[#B83227]">
               Enforced HSK 3.0 Companion Requirement · HSKK Elementary (初级口试)
             </p>
-            <h2 className="mt-1 font-editorial text-xl font-bold text-[#0F172A]">
+            <h2 className="mt-1 font-editorial text-xl font-bold text-[#101418]">
               Speaking Practice Companion · Mock Test {String(test.testNumber).padStart(2, '0')}
             </h2>
             <p className="mt-1.5 text-sm text-slate-600">
@@ -405,17 +405,17 @@ export function Hsk30MockExamRunner({
               return (
                 <div
                   key={prompt.part}
-                  className="rounded-xl border border-slate-200 bg-[#F8FAFC] p-5"
+                  className="rounded-xl border border-slate-200 bg-[#F4F5F4] p-5"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-semibold text-[#0F766E]">
+                    <span className="font-mono text-xs font-semibold text-[#B83227]">
                       {prompt.partLabel}
                     </span>
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
                         onClick={() => void speakMandarin(prompt.audioPrompt, 0.9)}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F766E] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#115E59] whitespace-nowrap cursor-pointer"
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#B83227] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#96261D] whitespace-nowrap cursor-pointer"
                       >
                         <Volume2 className="h-3.5 w-3.5" /> Play Prompt
                       </button>
@@ -432,7 +432,7 @@ export function Hsk30MockExamRunner({
                   <p className="mt-2 text-xs text-slate-600">{prompt.instruction}</p>
 
                   <div className="mt-3 rounded-lg border border-slate-200 bg-white p-4">
-                    <div className="font-hanzi text-base font-medium text-[#0F172A]">
+                    <div className="font-hanzi text-base font-medium text-[#101418]">
                       {prompt.audioPrompt}
                     </div>
                     <div className="mt-1 font-mono text-xs text-slate-500">{prompt.pinyin}</div>
@@ -450,7 +450,7 @@ export function Hsk30MockExamRunner({
                           return next;
                         })
                       }
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F766E] hover:underline cursor-pointer"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#B83227] hover:underline cursor-pointer"
                     >
                       {revealed ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
                       {revealed ? 'Hide Model Response' : 'Show Model Response'}
@@ -471,7 +471,7 @@ export function Hsk30MockExamRunner({
                           <Volume2 className="h-3.5 w-3.5" /> Listen to Model
                         </button>
                       </div>
-                      <p className="mt-1.5 font-hanzi text-sm font-medium text-[#0F172A]">
+                      <p className="mt-1.5 font-hanzi text-sm font-medium text-[#101418]">
                         {prompt.modelAnswer}
                       </p>
                       <p className="mt-1 font-mono text-xs text-slate-600">
@@ -488,7 +488,7 @@ export function Hsk30MockExamRunner({
             <button
               type="button"
               onClick={() => setActiveTab(currentQuestion.section)}
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-[#0F172A] hover:bg-slate-50 cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-[#101418] hover:bg-slate-50 cursor-pointer"
             >
               <ArrowLeft className="h-3.5 w-3.5" /> Return to Written Exam ({answeredCount}/
               {test.questions.length})
@@ -505,7 +505,7 @@ export function Hsk30MockExamRunner({
                 type="button"
                 onClick={handleRequestSubmit}
                 data-testid="speaking-submit-exam"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0F766E] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#115E59] cursor-pointer transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#B83227] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#96261D] cursor-pointer transition-colors"
               >
                 {confirmSubmit ? (
                   <>
@@ -528,7 +528,7 @@ export function Hsk30MockExamRunner({
               {/* Question Header */}
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4">
                 <div>
-                  <div className="font-mono text-xs font-semibold text-[#0F766E]">
+                  <div className="font-mono text-xs font-semibold text-[#B83227]">
                     Question {currentQuestion.number} of {test.questions.length} ·{' '}
                     {currentQuestion.partTitle}
                   </div>
@@ -551,14 +551,14 @@ export function Hsk30MockExamRunner({
 
               {/* Listening Audio Bar */}
               {currentQuestion.audioScript && (
-                <div className="mt-5 rounded-xl border border-slate-200 bg-[#F8FAFC] p-4">
+                <div className="mt-5 rounded-xl border border-slate-200 bg-[#F4F5F4] p-4">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-2.5">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#0F172A] text-[#2DD4BF]">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#101418] text-[#E26D62]">
                         <Headphones className="h-5 w-5" />
                       </div>
                       <div>
-                        <div className="text-sm font-semibold text-[#0F172A]">
+                        <div className="text-sm font-semibold text-[#101418]">
                           Mandarin Exam Audio
                         </div>
                         <div className="font-mono text-[11px] text-slate-500 tabular-nums">
@@ -586,7 +586,7 @@ export function Hsk30MockExamRunner({
                               currentQuestion.id
                             )
                           }
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F766E] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#115E59] whitespace-nowrap cursor-pointer"
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-[#B83227] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#96261D] whitespace-nowrap cursor-pointer"
                         >
                           <Volume2 className="h-3.5 w-3.5" /> Play Audio
                         </button>
@@ -620,7 +620,7 @@ export function Hsk30MockExamRunner({
                             return next;
                           })
                         }
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F766E] hover:underline cursor-pointer"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#B83227] hover:underline cursor-pointer"
                       >
                         {revealedScripts.has(currentQuestion.id) ? (
                           <EyeOff className="h-3.5 w-3.5" />
@@ -634,7 +634,7 @@ export function Hsk30MockExamRunner({
 
                       {revealedScripts.has(currentQuestion.id) && (
                         <div className="mt-2 rounded-lg bg-white p-3 border border-slate-200">
-                          <p className="whitespace-pre-line font-hanzi text-sm leading-relaxed text-[#0F172A]">
+                          <p className="whitespace-pre-line font-hanzi text-sm leading-relaxed text-[#101418]">
                             {currentQuestion.audioScript}
                           </p>
                           {canShowPinyin && currentQuestion.audioPinyin && (
@@ -651,7 +651,7 @@ export function Hsk30MockExamRunner({
 
               {/* Prompt Body */}
               <div className="mt-6">
-                <div className="whitespace-pre-line font-hanzi text-lg font-medium leading-relaxed text-[#0F172A] sm:text-xl">
+                <div className="whitespace-pre-line font-hanzi text-lg font-medium leading-relaxed text-[#101418] sm:text-xl">
                   {currentQuestion.prompt}
                 </div>
                 {canShowPinyin && currentQuestion.promptPinyin && (
@@ -661,8 +661,8 @@ export function Hsk30MockExamRunner({
                 )}
 
                 {currentQuestion.subQuestion && (
-                  <div className="mt-4 rounded-xl border border-slate-200 bg-[#F8FAFC] px-4 py-3">
-                    <div className="font-hanzi text-base font-semibold text-[#0F172A]">
+                  <div className="mt-4 rounded-xl border border-slate-200 bg-[#F4F5F4] px-4 py-3">
+                    <div className="font-hanzi text-base font-semibold text-[#101418]">
                       {currentQuestion.subQuestion}
                     </div>
                     {canShowPinyin && currentQuestion.subQuestionPinyin && (
@@ -699,21 +699,21 @@ export function Hsk30MockExamRunner({
                             onClick={() => setQuestionAnswer(currentQuestion.id, opt.key)}
                             className={`flex items-start gap-3.5 rounded-xl border p-4 text-left transition-all cursor-pointer ${
                               selected
-                                ? 'border-[#0F766E] bg-[#F0FDFA] ring-1 ring-[#0F766E]'
+                                ? 'border-[#B83227] bg-[#FDF2F1] ring-1 ring-[#B83227]'
                                 : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50'
                             }`}
                           >
                             <span
                               className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg font-mono text-xs font-bold ${
                                 selected
-                                  ? 'bg-[#0F766E] text-white'
+                                  ? 'bg-[#B83227] text-white'
                                   : 'bg-slate-100 text-slate-700'
                               }`}
                             >
                               {opt.key}
                             </span>
                             <div className="min-w-0 flex-1">
-                              <div className="font-hanzi text-base font-medium text-[#0F172A]">
+                              <div className="font-hanzi text-base font-medium text-[#101418]">
                                 {opt.text}
                               </div>
                               {canShowPinyin && opt.pinyin && (
@@ -731,7 +731,7 @@ export function Hsk30MockExamRunner({
                 {currentQuestion.kind === 'sentence-order' && (
                   <div className="space-y-4">
                     {/* Answer Assembly Tray */}
-                    <div className="rounded-xl border border-slate-300 bg-[#F8FAFC] p-4">
+                    <div className="rounded-xl border border-slate-300 bg-[#F4F5F4] p-4">
                       <div className="flex items-center justify-between">
                         <span className="font-mono text-[11px] font-medium text-slate-500">
                           Your Assembled Sentence (click placed tiles to remove)
@@ -754,7 +754,7 @@ export function Hsk30MockExamRunner({
                               key={`${tokIdx}-${pos}`}
                               type="button"
                               onClick={() => handleRemovePlacedToken(pos)}
-                              className="rounded-lg border border-[#0F766E] bg-[#F0FDFA] px-3 py-1.5 font-hanzi text-base font-medium text-[#0F172A] hover:bg-rose-50 hover:border-rose-300 cursor-pointer"
+                              className="rounded-lg border border-[#B83227] bg-[#FDF2F1] px-3 py-1.5 font-hanzi text-base font-medium text-[#101418] hover:bg-rose-50 hover:border-rose-300 cursor-pointer"
                             >
                               {currentOrderTokens[tokIdx]}
                             </button>
@@ -780,7 +780,7 @@ export function Hsk30MockExamRunner({
                               className={`rounded-lg border px-3.5 py-2 font-hanzi text-base font-medium transition-colors ${
                                 used
                                   ? 'border-slate-200 bg-slate-100 text-slate-400 cursor-not-allowed'
-                                  : 'border-slate-300 bg-white text-[#0F172A] hover:border-[#0F766E] hover:bg-[#F0FDFA] cursor-pointer'
+                                  : 'border-slate-300 bg-white text-[#101418] hover:border-[#B83227] hover:bg-[#FDF2F1] cursor-pointer'
                               }`}
                             >
                               {tok}
@@ -804,19 +804,19 @@ export function Hsk30MockExamRunner({
                         value={currentUserValue}
                         onChange={(e) => setQuestionAnswer(currentQuestion.id, e.target.value)}
                         placeholder="输入完整中文句子..."
-                        className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 font-hanzi text-base text-[#0F172A] focus:border-[#0F766E] focus:outline-none focus:ring-2 focus:ring-[#0F766E]/15"
+                        className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 font-hanzi text-base text-[#101418] focus:border-[#B83227] focus:outline-none focus:ring-2 focus:ring-[#B83227]/15"
                       />
                     </div>
                   </div>
                 )}
 
                 {currentQuestion.kind === 'hanzi-write' && (
-                  <div className="rounded-xl border border-slate-200 bg-[#F8FAFC] p-5">
+                  <div className="rounded-xl border border-slate-200 bg-[#F4F5F4] p-5">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <span className="text-xs font-medium text-slate-600">
                         Required Pinyin Cue (HSK 3.0 Level {test.level} Handwriting Syllabus)
                       </span>
-                      <span className="font-mono text-lg font-bold text-[#0F766E]">
+                      <span className="font-mono text-lg font-bold text-[#B83227]">
                         {currentQuestion.targetPinyinCue}
                       </span>
                     </div>
@@ -833,7 +833,7 @@ export function Hsk30MockExamRunner({
                         value={currentUserValue}
                         onChange={(e) => setQuestionAnswer(currentQuestion.id, e.target.value)}
                         placeholder="输入汉字..."
-                        className="mt-1.5 w-full max-w-xs rounded-xl border border-slate-300 bg-white px-4 py-3 font-hanzi text-2xl font-medium text-[#0F172A] focus:border-[#0F766E] focus:outline-none focus:ring-2 focus:ring-[#0F766E]/15"
+                        className="mt-1.5 w-full max-w-xs rounded-xl border border-slate-300 bg-white px-4 py-3 font-hanzi text-2xl font-medium text-[#101418] focus:border-[#B83227] focus:outline-none focus:ring-2 focus:ring-[#B83227]/15"
                       />
                     </div>
                   </div>
@@ -847,7 +847,7 @@ export function Hsk30MockExamRunner({
                 type="button"
                 disabled={currentIndex === 0}
                 onClick={() => jumpToQuestion(currentIndex - 1)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-[#0F172A] hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-45 whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-[#101418] hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-45 whitespace-nowrap cursor-pointer"
               >
                 <ChevronLeft className="h-4 w-4" /> Previous
               </button>
@@ -860,7 +860,7 @@ export function Hsk30MockExamRunner({
                 <button
                   type="button"
                   onClick={() => jumpToQuestion(currentIndex + 1)}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F172A] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0F766E] whitespace-nowrap cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#101418] px-4 py-2 text-xs font-semibold text-white hover:bg-[#B83227] whitespace-nowrap cursor-pointer"
                 >
                   Next Question <ChevronRight className="h-4 w-4" />
                 </button>
@@ -868,7 +868,7 @@ export function Hsk30MockExamRunner({
                 <button
                   type="button"
                   onClick={handleRequestSubmit}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F766E] px-4 py-2 text-xs font-semibold text-white hover:bg-[#115E59] whitespace-nowrap cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#B83227] px-4 py-2 text-xs font-semibold text-white hover:bg-[#96261D] whitespace-nowrap cursor-pointer"
                 >
                   <Send className="h-3.5 w-3.5" /> Submit Exam
                 </button>
@@ -877,20 +877,20 @@ export function Hsk30MockExamRunner({
           </div>
 
           {/* Right Zone (4 cols): Question Navigator & Submit Deck */}
-          <aside className="flex flex-col justify-between bg-[#F8FAFC] p-5 sm:p-6 lg:col-span-4">
+          <aside className="flex flex-col justify-between bg-[#F4F5F4] p-5 sm:p-6 lg:col-span-4">
             <div>
               <div className="flex items-center justify-between">
-                <h3 className="font-editorial text-sm font-bold text-[#0F172A]">
+                <h3 className="font-editorial text-sm font-bold text-[#101418]">
                   Answer Sheet Navigator
                 </h3>
-                <span className="font-mono text-xs text-[#0F766E] tabular-nums">
+                <span className="font-mono text-xs text-[#B83227] tabular-nums">
                   {answeredCount}/{test.questions.length}
                 </span>
               </div>
 
               <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
                 <div
-                  className="h-full rounded-full bg-[#0F766E] transition-all"
+                  className="h-full rounded-full bg-[#B83227] transition-all"
                   style={{
                     width: `${Math.round((answeredCount / test.questions.length) * 100)}%`,
                   }}
@@ -900,10 +900,10 @@ export function Hsk30MockExamRunner({
               {/* Compact Legend */}
               <div className="mt-3 flex flex-wrap items-center gap-3 font-mono text-[10px] text-slate-500">
                 <span className="inline-flex items-center gap-1">
-                  <span className="h-2.5 w-2.5 rounded-sm bg-[#0F172A]" /> Current
+                  <span className="h-2.5 w-2.5 rounded-sm bg-[#101418]" /> Current
                 </span>
                 <span className="inline-flex items-center gap-1">
-                  <span className="h-2.5 w-2.5 rounded-sm bg-[#0F766E]" /> Answered
+                  <span className="h-2.5 w-2.5 rounded-sm bg-[#B83227]" /> Answered
                 </span>
                 <span className="inline-flex items-center gap-1">
                   <span className="h-2.5 w-2.5 rounded-sm border border-amber-500 bg-amber-100" />{' '}
@@ -950,11 +950,11 @@ export function Hsk30MockExamRunner({
                                 aria-label={`Go to question ${q.number}`}
                                 className={`h-8 rounded-md font-mono text-xs font-semibold tabular-nums cursor-pointer transition-colors ${
                                   isCurrent
-                                    ? 'bg-[#0F172A] text-white'
+                                    ? 'bg-[#101418] text-white'
                                     : isFlagged
                                       ? 'border border-amber-400 bg-amber-100 text-amber-900'
                                       : isAnswered
-                                        ? 'bg-[#0F766E] text-white hover:bg-[#115E59]'
+                                        ? 'bg-[#B83227] text-white hover:bg-[#96261D]'
                                         : 'border border-slate-200 bg-white text-slate-600 hover:border-slate-400'
                                 }`}
                               >
@@ -985,7 +985,7 @@ export function Hsk30MockExamRunner({
               <button
                 type="button"
                 onClick={handleRequestSubmit}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0F766E] px-4 py-3 text-sm font-semibold text-white hover:bg-[#115E59] cursor-pointer transition-colors"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#B83227] px-4 py-3 text-sm font-semibold text-white hover:bg-[#96261D] cursor-pointer transition-colors"
               >
                 {confirmSubmit ? (
                   <>

@@ -228,32 +228,31 @@ export function CurriculumView({
       : [1, 2, 3, 4, 5, 6].reduce((a, lv) => a + (levelCounts[lv] || 0), 0);
 
   return (
-    <div className="w-full bg-white text-[#0F172A]">
-      {/* Modern Platform Workspace Header */}
-      <div className="border-b border-slate-200 bg-white px-6 py-7 sm:px-8">
-        <p className="text-xs font-medium text-[#0F766E]">
-          Official HSK 3.0 (11,000 Words) · 112 HSK Grammar Patterns · 700 Graded Readings
-          (100/Level) · 8 Textbooks · 16 Tang Poems
-        </p>
-        <h1 className="mt-1.5 font-editorial text-2xl font-bold text-[#0F172A] sm:text-3xl">
-          HSK Curriculum, Grammar, Reading &amp; Courses
+    <div className="w-full bg-white text-[#101418]">
+      {/* Workspace Header */}
+      <div className="border-b border-[#DCE0DD] bg-white px-6 py-7 sm:px-8">
+        <h1 className="font-editorial text-[28px] font-bold text-[#101418] sm:text-3xl">
+          HSK curriculum, grammar, and reading
         </h1>
+        <p className="mt-1.5 text-sm text-[#4B5563] tabular-nums">
+          11,000 HSK 3.0 words · 112 grammar patterns · 700 graded readings · 8 textbooks · 16 Tang poems
+        </p>
       </div>
 
-      {/* Sleek Segmented Workspace Sub-Tab Bar */}
+      {/* Architectural Sub-Tab Bar */}
       <div
         role="tablist"
         aria-label="Curriculum sections"
-        className="flex items-center gap-1.5 overflow-x-auto border-b border-slate-200 bg-slate-50 px-6 py-2.5 sm:px-8"
+        className="flex items-center gap-1 overflow-x-auto border-b border-[#DCE0DD] bg-[#F4F5F4] px-6 sm:px-8"
       >
         {(
           [
             { id: 'hsk', label: 'HSK 3.0 & 2.0' },
-            { id: 'grammar', label: 'HSK Grammar (112)' },
-            { id: 'reading', label: 'Graded Reading (700)' },
-            { id: 'courses', label: '8 Textbook Courses' },
-            { id: 'poetry', label: `Tang Poetry (${CLASSIC_POEMS.length})` },
-            { id: 'vault', label: `My Vocabulary (${savedChars.length})` },
+            { id: 'grammar', label: 'HSK grammar (112)' },
+            { id: 'reading', label: 'Graded reading (700)' },
+            { id: 'courses', label: 'Textbook courses (8)' },
+            { id: 'poetry', label: `Tang poetry (${CLASSIC_POEMS.length})` },
+            { id: 'vault', label: `My vocabulary (${savedChars.length})` },
           ] as { id: CurriculumSubTab; label: string }[]
         ).map((tab) => (
           <button
@@ -262,10 +261,10 @@ export function CurriculumView({
             type="button"
             aria-selected={subTab === tab.id}
             onClick={() => onSubTabChange(tab.id)}
-            className={`rounded-lg px-4 py-2 text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
+            className={`relative px-4 py-3 text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
               subTab === tab.id
-                ? 'bg-[#0F766E] text-white shadow-xs'
-                : 'text-slate-600 hover:bg-white hover:text-[#0F172A]'
+                ? 'font-semibold text-[#101418] after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[2px] after:bg-[#B83227]'
+                : 'text-[#4B5563] hover:text-[#101418]'
             }`}
           >
             {tab.label}
@@ -302,7 +301,7 @@ export function CurriculumView({
           {/* Controls Bar: HSK Standard + Script Toggle + Search */}
           <div className="flex flex-col justify-between gap-4 border-b border-[#E2E8F0] bg-white px-6 py-5 sm:px-10 lg:flex-row lg:items-center">
             <div className="flex flex-wrap items-center gap-3">
-              <div className="flex border border-[#E2E8F0] bg-[#F8FAFC] p-1">
+              <div className="flex border border-[#E2E8F0] bg-[#F4F5F4] p-1">
                 {(['3.0', '2.0'] as const).map((ver) => (
                   <button
                     key={ver}
@@ -313,8 +312,8 @@ export function CurriculumView({
                     }}
                     className={`rounded-lg px-3 py-1.5 text-xs font-medium cursor-pointer ${
                       hskStandard === ver
-                        ? 'bg-[#0F172A] text-white'
-                        : 'text-[#475569] hover:text-[#0F172A]'
+                        ? 'bg-[#101418] text-white'
+                        : 'text-[#475569] hover:text-[#101418]'
                     }`}
                   >
                     {ver === '3.0' ? 'HSK 3.0 (Implemented)' : 'HSK 2.0'}
@@ -322,7 +321,7 @@ export function CurriculumView({
                 ))}
               </div>
 
-              <div className="flex border border-[#E2E8F0] bg-[#F8FAFC] p-1">
+              <div className="flex border border-[#E2E8F0] bg-[#F4F5F4] p-1">
                 {(
                   [
                     { id: 'simplified', label: '简体 Simplified' },
@@ -335,8 +334,8 @@ export function CurriculumView({
                     onClick={() => setScriptMode(m.id)}
                     className={`rounded-lg px-3 py-1.5 text-xs font-medium cursor-pointer ${
                       scriptMode === m.id
-                        ? 'bg-[#0F172A] text-white'
-                        : 'text-[#475569] hover:text-[#0F172A]'
+                        ? 'bg-[#101418] text-white'
+                        : 'text-[#475569] hover:text-[#101418]'
                     }`}
                   >
                     {m.label}
@@ -358,7 +357,7 @@ export function CurriculumView({
                 value={hskSearch}
                 onChange={(e) => setHskSearch(e.target.value)}
                 placeholder="Search word, pinyin, or English..."
-                className="w-full border border-[#E2E8F0] bg-[#F8FAFC] py-2 pr-3 pl-9 text-xs text-[#0F172A] placeholder:text-[#64748B] focus:border-[#0F172A] focus:bg-white focus:outline-none"
+                className="w-full border border-[#E2E8F0] bg-[#F4F5F4] py-2 pr-3 pl-9 text-xs text-[#101418] placeholder:text-[#64748B] focus:border-[#101418] focus:bg-white focus:outline-none"
               />
             </div>
           </div>
@@ -374,7 +373,7 @@ export function CurriculumView({
                   type="button"
                   onClick={() => onSelectHskLevel(lvl.level)}
                   className={`flex flex-col justify-between border-r border-b border-[#E2E8F0] p-5 text-left transition-colors cursor-pointer lg:border-b-0 ${
-                    active ? 'bg-[#0F172A] text-white' : 'hover:bg-[#F8FAFC]'
+                    active ? 'bg-[#101418] text-white' : 'hover:bg-[#F4F5F4]'
                   }`}
                 >
                   <span
@@ -389,7 +388,7 @@ export function CurriculumView({
                   </span>
                   <span
                     className={`mt-1 font-mono text-[11px] tabular-nums ${
-                      active ? 'text-white/80' : 'text-[#0F766E]'
+                      active ? 'text-white/80' : 'text-[#B83227]'
                     }`}
                   >
                     {fullVocab ? `${realCount.toLocaleString()} words` : '—'}
@@ -401,7 +400,7 @@ export function CurriculumView({
 
           {/* Active Level Action & Pagination Header */}
           <div className="bg-white">
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E2E8F0] bg-[#F8FAFC] px-6 py-4 sm:px-10">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E2E8F0] bg-[#F4F5F4] px-6 py-4 sm:px-10">
               <div>
                 <h2 className="font-editorial text-xl font-medium">
                   HSK {hskStandard} · Level {selectedHskLevel === 7 ? '7–9' : selectedHskLevel} Complete
@@ -427,7 +426,7 @@ export function CurriculumView({
                         .join('')
                     )
                   }
-                  className="rounded-lg inline-flex items-center gap-1.5 bg-[#0F172A] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#0F766E] disabled:opacity-40 cursor-pointer"
+                  className="rounded-lg inline-flex items-center gap-1.5 bg-[#101418] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#B83227] disabled:opacity-40 cursor-pointer"
                 >
                   <PenLine className="h-3.5 w-3.5" /> Drill Page Characters
                 </button>
@@ -444,7 +443,7 @@ export function CurriculumView({
                         .join('')
                     )
                   }
-                  className="rounded-lg inline-flex items-center gap-1.5 border border-[#0F172A] bg-white px-3.5 py-2 text-xs font-medium text-[#0F172A] hover:bg-[#F1F5F9] disabled:opacity-40 cursor-pointer"
+                  className="rounded-lg inline-flex items-center gap-1.5 border border-[#101418] bg-white px-3.5 py-2 text-xs font-medium text-[#101418] hover:bg-[#F1F5F9] disabled:opacity-40 cursor-pointer"
                 >
                   <FileText className="h-3.5 w-3.5" /> Print Page Worksheet
                 </button>
@@ -453,7 +452,7 @@ export function CurriculumView({
 
             {!fullVocab ? (
               <div className="flex items-center gap-2 p-8 text-sm text-[#475569]">
-                <Loader2 className="h-4 w-4 animate-spin text-[#0F766E]" /> Loading official HSK
+                <Loader2 className="h-4 w-4 animate-spin text-[#B83227]" /> Loading official HSK
                 3.0 (11,000 words) &amp; HSK 2.0 entries...
               </div>
             ) : pageEntries.length === 0 ? (
@@ -465,7 +464,7 @@ export function CurriculumView({
               <>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-sm">
-                    <thead className="border-b border-[#E2E8F0] bg-[#F8FAFC] font-mono text-[11px] uppercase tracking-wider text-[#475569]">
+                    <thead className="border-b border-[#E2E8F0] bg-[#F4F5F4] font-mono text-[11px] uppercase tracking-wider text-[#475569]">
                       <tr>
                         <th className="px-5 py-3 font-medium">#</th>
                         <th className="px-5 py-3 font-medium">Word</th>
@@ -486,7 +485,7 @@ export function CurriculumView({
                         return (
                           <tr
                             key={`${item.simplified}-${idx}`}
-                            className="hover:bg-[#F8FAFC]/70"
+                            className="hover:bg-[#F4F5F4]/70"
                           >
                             <td className="px-5 py-3 font-mono text-xs text-[#64748B] tabular-nums">
                               {globalIndex}
@@ -495,7 +494,7 @@ export function CurriculumView({
                               <button
                                 type="button"
                                 onClick={() => onOpenChar(firstChar)}
-                                className="font-hanzi text-2xl text-[#0F172A] hover:text-[#0F766E] cursor-pointer"
+                                className="font-hanzi text-2xl text-[#101418] hover:text-[#B83227] cursor-pointer"
                               >
                                 {displayWord}
                               </button>
@@ -505,10 +504,10 @@ export function CurriculumView({
                                 </span>
                               )}
                             </td>
-                            <td className="px-5 py-3 font-mono text-xs text-[#0F766E]">
+                            <td className="px-5 py-3 font-mono text-xs text-[#B83227]">
                               {item.pinyin}
                             </td>
-                            <td className="max-w-md px-5 py-3 text-xs text-[#0F172A]">
+                            <td className="max-w-md px-5 py-3 text-xs text-[#101418]">
                               {item.meaning}
                             </td>
                             <td className="px-5 py-3 font-hanzi text-base text-[#475569]">
@@ -520,7 +519,7 @@ export function CurriculumView({
                                   type="button"
                                   onClick={() => void speakMandarin(item.simplified)}
                                   aria-label={`Pronounce ${displayWord}`}
-                                  className="flex h-8 w-8 items-center justify-center border border-[#E2E8F0] bg-white text-[#0F172A] hover:border-[#0F172A] cursor-pointer"
+                                  className="flex h-8 w-8 items-center justify-center border border-[#E2E8F0] bg-white text-[#101418] hover:border-[#101418] cursor-pointer"
                                 >
                                   <Volume2 className="h-3.5 w-3.5" />
                                 </button>
@@ -530,8 +529,8 @@ export function CurriculumView({
                                   aria-label={`Bookmark ${firstChar}`}
                                   className={`flex h-8 w-8 items-center justify-center border cursor-pointer ${
                                     isSaved
-                                      ? 'border-[#0F766E] bg-[#0F766E] text-white'
-                                      : 'border-[#E2E8F0] bg-white text-[#0F172A] hover:border-[#0F172A]'
+                                      ? 'border-[#B83227] bg-[#B83227] text-white'
+                                      : 'border-[#E2E8F0] bg-white text-[#101418] hover:border-[#101418]'
                                   }`}
                                 >
                                   {isSaved ? (
@@ -543,14 +542,14 @@ export function CurriculumView({
                                 <button
                                   type="button"
                                   onClick={() => onOpenChar(firstChar)}
-                                  className="border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs text-[#0F172A] hover:border-[#0F172A] cursor-pointer"
+                                  className="border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs text-[#101418] hover:border-[#101418] cursor-pointer"
                                 >
                                   Strokes
                                 </button>
                                 <button
                                   type="button"
                                   onClick={() => onPracticeChars(item.simplified)}
-                                  className="bg-[#0F172A] px-2.5 py-1.5 text-xs text-white hover:bg-[#0F766E] cursor-pointer"
+                                  className="bg-[#101418] px-2.5 py-1.5 text-xs text-white hover:bg-[#B83227] cursor-pointer"
                                 >
                                   Drill
                                 </button>
@@ -565,7 +564,7 @@ export function CurriculumView({
 
                 {/* Pagination Bar */}
                 {totalPages > 1 && (
-                  <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#E2E8F0] bg-[#F8FAFC] px-6 py-4">
+                  <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#E2E8F0] bg-[#F4F5F4] px-6 py-4">
                     <span className="font-mono text-xs text-[#475569] tabular-nums">
                       Showing {(safePage - 1) * PAGE_SIZE + 1}–
                       {Math.min(safePage * PAGE_SIZE, filteredHskEntries.length)} of{' '}
@@ -580,7 +579,7 @@ export function CurriculumView({
                           setHskPage((p) => Math.max(1, p - 1));
                           window.scrollTo({ top: 0, behavior: 'smooth' });
                         }}
-                        className="rounded-lg inline-flex items-center gap-1 border border-[#0F172A] bg-white px-3 py-1.5 text-xs font-medium text-[#0F172A] hover:bg-[#F1F5F9] disabled:opacity-40 cursor-pointer"
+                        className="rounded-lg inline-flex items-center gap-1 border border-[#101418] bg-white px-3 py-1.5 text-xs font-medium text-[#101418] hover:bg-[#F1F5F9] disabled:opacity-40 cursor-pointer"
                       >
                         <ChevronLeft className="h-3.5 w-3.5" /> Previous
                       </button>
@@ -594,7 +593,7 @@ export function CurriculumView({
                           setHskPage((p) => Math.min(totalPages, p + 1));
                           window.scrollTo({ top: 0, behavior: 'smooth' });
                         }}
-                        className="rounded-lg inline-flex items-center gap-1 border border-[#0F172A] bg-white px-3 py-1.5 text-xs font-medium text-[#0F172A] hover:bg-[#F1F5F9] disabled:opacity-40 cursor-pointer"
+                        className="rounded-lg inline-flex items-center gap-1 border border-[#101418] bg-white px-3 py-1.5 text-xs font-medium text-[#101418] hover:bg-[#F1F5F9] disabled:opacity-40 cursor-pointer"
                       >
                         Next <ChevronRight className="h-3.5 w-3.5" />
                       </button>
@@ -627,20 +626,20 @@ export function CurriculumView({
                       setSelectedLessonIndex(0);
                     }}
                     className={`flex w-full flex-col p-5 text-left transition-colors cursor-pointer ${
-                      active ? 'bg-[#0F172A] text-white' : 'hover:bg-[#F8FAFC]'
+                      active ? 'bg-[#101418] text-white' : 'hover:bg-[#F4F5F4]'
                     }`}
                   >
                     <div className="flex items-baseline justify-between">
                       <span
                         className={`font-mono text-[10px] uppercase tracking-wider ${
-                          active ? 'text-[#F8FAFC]/70' : 'text-[#0F766E]'
+                          active ? 'text-[#F4F5F4]/70' : 'text-[#B83227]'
                         }`}
                       >
                         {series.edition}
                       </span>
                       <span
                         className={`font-hanzi text-xs ${
-                          active ? 'text-[#F8FAFC]/70' : 'text-[#64748B]'
+                          active ? 'text-[#F4F5F4]/70' : 'text-[#64748B]'
                         }`}
                       >
                         {series.chineseTitle}
@@ -649,7 +648,7 @@ export function CurriculumView({
                     <div className="mt-1 font-editorial text-lg font-medium">{series.title}</div>
                     <div
                       className={`mt-1 font-mono text-[11px] ${
-                        active ? 'text-[#F8FAFC]/70' : 'text-[#475569]'
+                        active ? 'text-[#F4F5F4]/70' : 'text-[#475569]'
                       }`}
                     >
                       {series.volumes}
@@ -663,7 +662,7 @@ export function CurriculumView({
             <div className="p-6 sm:p-8 lg:col-span-8">
               <div className="border-b border-[#E2E8F0] pb-5">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <span className="font-mono text-xs text-[#0F766E]">
+                  <span className="font-mono text-xs text-[#B83227]">
                     {activeCourse.edition} · {activeCourse.volumes}
                   </span>
                   <span className="font-mono text-xs text-[#475569] tabular-nums">
@@ -691,8 +690,8 @@ export function CurriculumView({
                         }}
                         className={`rounded-lg border px-3 py-1.5 text-xs font-medium cursor-pointer ${
                           effectiveBookLabel === book
-                            ? 'border-[#0F172A] bg-[#0F172A] text-white'
-                            : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:border-[#0F172A] hover:text-[#0F172A]'
+                            ? 'border-[#101418] bg-[#101418] text-white'
+                            : 'border-[#E2E8F0] bg-[#F4F5F4] text-[#475569] hover:border-[#101418] hover:text-[#101418]'
                         }`}
                       >
                         {book}
@@ -704,7 +703,7 @@ export function CurriculumView({
 
               {!fullVocab ? (
                 <div className="flex items-center gap-2 py-8 text-sm text-[#475569]">
-                  <Loader2 className="h-4 w-4 animate-spin text-[#0F766E]" /> Loading full textbook
+                  <Loader2 className="h-4 w-4 animate-spin text-[#B83227]" /> Loading full textbook
                   lessons...
                 </div>
               ) : (
@@ -719,8 +718,8 @@ export function CurriculumView({
                         onClick={() => setSelectedLessonIndex(idx)}
                         className={`rounded-lg border px-2.5 py-1.5 text-xs cursor-pointer transition-colors ${
                           selectedLessonIndex === idx
-                            ? 'border-[#0F766E] bg-[#0F766E] text-white'
-                            : 'border-[#E2E8F0] bg-white text-[#0F172A] hover:border-[#0F172A]'
+                            ? 'border-[#B83227] bg-[#B83227] text-white'
+                            : 'border-[#E2E8F0] bg-white text-[#101418] hover:border-[#101418]'
                         }`}
                       >
                         <span className="font-mono tabular-nums">L{idx + 1}</span>
@@ -742,12 +741,12 @@ export function CurriculumView({
                   {/* Active Lesson Word Table */}
                   {activeLesson && (
                     <div className="mt-6 border border-[#E2E8F0]">
-                      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] bg-[#F8FAFC] px-5 py-4">
+                      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] bg-[#F4F5F4] px-5 py-4">
                         <div>
                           <div className="font-mono text-[11px] text-[#475569] tabular-nums">
                             {activeLesson.bookLabel} · {activeLesson.words.length} vocabulary items
                           </div>
-                          <h3 className="mt-0.5 font-editorial text-lg font-medium text-[#0F172A]">
+                          <h3 className="mt-0.5 font-editorial text-lg font-medium text-[#101418]">
                             {activeLesson.chineseTitle ? (
                               <>
                                 <span className="font-hanzi text-xl font-normal mr-2">
@@ -772,7 +771,7 @@ export function CurriculumView({
                               );
                               onAddSavedChars(chars);
                             }}
-                            className="border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-medium text-[#0F172A] hover:border-[#0F172A] cursor-pointer"
+                            className="border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-medium text-[#101418] hover:border-[#101418] cursor-pointer"
                           >
                             Save Lesson
                           </button>
@@ -781,7 +780,7 @@ export function CurriculumView({
                             onClick={() =>
                               onPracticeChars(activeLesson.words.map((w) => w.word).join(''))
                             }
-                            className="bg-[#0F172A] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#0F766E] cursor-pointer"
+                            className="bg-[#101418] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#B83227] cursor-pointer"
                           >
                             Drill Lesson
                           </button>
@@ -795,7 +794,7 @@ export function CurriculumView({
                                 ).join('')
                               )
                             }
-                            className="border border-[#0F172A] bg-white px-3 py-1.5 text-xs font-medium text-[#0F172A] hover:bg-[#F1F5F9] cursor-pointer"
+                            className="border border-[#101418] bg-white px-3 py-1.5 text-xs font-medium text-[#101418] hover:bg-[#F1F5F9] cursor-pointer"
                           >
                             Print Sheet
                           </button>
@@ -808,14 +807,14 @@ export function CurriculumView({
                           return (
                             <div
                               key={`${w.word}-${i}`}
-                              className="flex items-center justify-between gap-3 p-4 hover:bg-[#F8FAFC]"
+                              className="flex items-center justify-between gap-3 p-4 hover:bg-[#F4F5F4]"
                             >
                               <div className="min-w-0">
                                 <div className="flex flex-wrap items-baseline gap-2">
                                   <button
                                     type="button"
                                     onClick={() => onOpenChar(firstChar)}
-                                    className="font-hanzi text-2xl text-[#0F172A] hover:text-[#0F766E] cursor-pointer"
+                                    className="font-hanzi text-2xl text-[#101418] hover:text-[#B83227] cursor-pointer"
                                   >
                                     {w.word}
                                   </button>
@@ -824,7 +823,7 @@ export function CurriculumView({
                                       ({w.traditional})
                                     </span>
                                   )}
-                                  <span className="font-mono text-xs text-[#0F766E]">
+                                  <span className="font-mono text-xs text-[#B83227]">
                                     {w.pinyin}
                                   </span>
                                 </div>
@@ -836,7 +835,7 @@ export function CurriculumView({
                                 type="button"
                                 onClick={() => void speakMandarin(w.word)}
                                 aria-label={`Pronounce ${w.word}`}
-                                className="flex h-8 w-8 shrink-0 items-center justify-center border border-[#E2E8F0] bg-white text-[#0F172A] hover:border-[#0F172A] cursor-pointer"
+                                className="flex h-8 w-8 shrink-0 items-center justify-center border border-[#E2E8F0] bg-white text-[#101418] hover:border-[#101418] cursor-pointer"
                               >
                                 <Volume2 className="h-3.5 w-3.5" />
                               </button>
@@ -861,9 +860,9 @@ export function CurriculumView({
           <div className="grid grid-cols-1 bg-white lg:grid-cols-12">
             {/* Left Poetry Index Rail (4 cols) */}
             <div className="border-b border-[#E2E8F0] lg:col-span-4 lg:border-r lg:border-b-0">
-              <div className="border-b border-[#E2E8F0] bg-[#F8FAFC] p-4">
+              <div className="border-b border-[#E2E8F0] bg-[#F4F5F4] p-4">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs text-[#0F172A]">
+                  <span className="font-mono text-xs text-[#101418]">
                     Classic Anthology · {filteredPoems.length} Poems
                   </span>
                 </div>
@@ -882,8 +881,8 @@ export function CurriculumView({
                       onClick={() => setPoetFilter(f.id)}
                       className={`border px-2.5 py-1 text-[11px] font-medium cursor-pointer ${
                         poetFilter === f.id
-                          ? 'border-[#0F172A] bg-[#0F172A] text-white'
-                          : 'border-[#E2E8F0] bg-white text-[#475569] hover:border-[#0F172A]'
+                          ? 'border-[#101418] bg-[#101418] text-white'
+                          : 'border-[#E2E8F0] bg-white text-[#475569] hover:border-[#101418]'
                       }`}
                     >
                       {f.label}
@@ -901,7 +900,7 @@ export function CurriculumView({
                       type="button"
                       onClick={() => setSelectedPoemId(poem.id)}
                       className={`flex w-full items-center justify-between px-4 py-3.5 text-left transition-colors cursor-pointer ${
-                        active ? 'bg-[#0F172A] text-white' : 'hover:bg-[#F8FAFC]'
+                        active ? 'bg-[#101418] text-white' : 'hover:bg-[#F4F5F4]'
                       }`}
                     >
                       <div>
@@ -909,7 +908,7 @@ export function CurriculumView({
                           <span className="font-hanzi text-xl">{poem.titleCn}</span>
                           <span
                             className={`text-xs font-medium ${
-                              active ? 'text-[#F8FAFC]/85' : 'text-[#0F172A]'
+                              active ? 'text-[#F4F5F4]/85' : 'text-[#101418]'
                             }`}
                           >
                             {poem.titleEn}
@@ -917,7 +916,7 @@ export function CurriculumView({
                         </div>
                         <div
                           className={`mt-0.5 font-mono text-[11px] ${
-                            active ? 'text-[#F8FAFC]/70' : 'text-[#475569]'
+                            active ? 'text-[#F4F5F4]/70' : 'text-[#475569]'
                           }`}
                         >
                           {poem.poet} ({poem.poetCn}) · {poem.dynasty}
@@ -925,7 +924,7 @@ export function CurriculumView({
                       </div>
                       <BookOpen
                         className={`h-4 w-4 shrink-0 ${
-                          active ? 'text-[#0F766E]' : 'text-[#64748B]'
+                          active ? 'text-[#B83227]' : 'text-[#64748B]'
                         }`}
                       />
                     </button>
@@ -938,14 +937,14 @@ export function CurriculumView({
             <div className="p-6 sm:p-10 lg:col-span-8">
               <div className="flex flex-col justify-between gap-4 border-b border-[#E2E8F0] pb-6 sm:flex-row sm:items-start">
                 <div>
-                  <div className="font-mono text-xs text-[#0F766E]">
+                  <div className="font-mono text-xs text-[#B83227]">
                     {activePoem.dynasty} · {activePoem.form}
                   </div>
                   <h2 className="mt-1 flex flex-wrap items-baseline gap-3">
-                    <span className="font-hanzi text-4xl font-normal text-[#0F172A]">
+                    <span className="font-hanzi text-4xl font-normal text-[#101418]">
                       {activePoem.titleCn}
                     </span>
-                    <span className="font-editorial text-2xl font-medium text-[#0F172A]">
+                    <span className="font-editorial text-2xl font-medium text-[#101418]">
                       {activePoem.titleEn}
                     </span>
                   </h2>
@@ -958,14 +957,14 @@ export function CurriculumView({
                   <button
                     type="button"
                     onClick={() => void speakMandarin(activePoem.fullText, 0.78)}
-                    className="rounded-lg inline-flex items-center gap-1.5 bg-[#0F766E] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#0F172A] cursor-pointer"
+                    className="rounded-lg inline-flex items-center gap-1.5 bg-[#B83227] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#101418] cursor-pointer"
                   >
                     <Volume2 className="h-3.5 w-3.5" /> Recite Full Poem
                   </button>
                   <button
                     type="button"
                     onClick={() => onPracticePassage(activePoem.fullText)}
-                    className="rounded-lg inline-flex items-center gap-1.5 bg-[#0F172A] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#0F766E] cursor-pointer"
+                    className="rounded-lg inline-flex items-center gap-1.5 bg-[#101418] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#B83227] cursor-pointer"
                   >
                     <PenLine className="h-3.5 w-3.5" /> Practice Writing
                   </button>
@@ -974,7 +973,7 @@ export function CurriculumView({
                     onClick={() =>
                       onWorksheetChars(extractChineseChars(activePoem.fullText, true).join(''))
                     }
-                    className="rounded-lg inline-flex items-center gap-1.5 border border-[#0F172A] bg-white px-3.5 py-2 text-xs font-medium text-[#0F172A] hover:bg-[#F1F5F9] cursor-pointer"
+                    className="rounded-lg inline-flex items-center gap-1.5 border border-[#101418] bg-white px-3.5 py-2 text-xs font-medium text-[#101418] hover:bg-[#F1F5F9] cursor-pointer"
                   >
                     <FileText className="h-3.5 w-3.5" /> Print Worksheet
                   </button>
@@ -988,7 +987,7 @@ export function CurriculumView({
                   return (
                     <div
                       key={idx}
-                      className="flex flex-col justify-between gap-4 bg-[#F8FAFC] p-5 sm:flex-row sm:items-center"
+                      className="flex flex-col justify-between gap-4 bg-[#F4F5F4] p-5 sm:flex-row sm:items-center"
                     >
                       <div>
                         <div className="flex flex-wrap items-end gap-1.5">
@@ -999,12 +998,12 @@ export function CurriculumView({
                                 type="button"
                                 onClick={() => onOpenChar(tok.char)}
                                 title={`Inspect stroke order for ${tok.char}`}
-                                className="flex flex-col items-center border border-transparent px-1.5 py-1 hover:border-[#0F172A] hover:bg-white cursor-pointer"
+                                className="flex flex-col items-center border border-transparent px-1.5 py-1 hover:border-[#101418] hover:bg-white cursor-pointer"
                               >
-                                <span className="font-mono text-[11px] text-[#0F766E]">
+                                <span className="font-mono text-[11px] text-[#B83227]">
                                   {tok.pinyin}
                                 </span>
-                                <span className="font-hanzi text-3xl text-[#0F172A]">
+                                <span className="font-hanzi text-3xl text-[#101418]">
                                   {tok.char}
                                 </span>
                               </button>
@@ -1027,7 +1026,7 @@ export function CurriculumView({
                         type="button"
                         onClick={() => void speakMandarin(line.cn, 0.78)}
                         aria-label={`Recite line ${idx + 1}`}
-                        className="inline-flex h-9 w-9 shrink-0 items-center justify-center border border-[#E2E8F0] bg-white text-[#0F172A] hover:border-[#0F172A] cursor-pointer"
+                        className="inline-flex h-9 w-9 shrink-0 items-center justify-center border border-[#E2E8F0] bg-white text-[#101418] hover:border-[#101418] cursor-pointer"
                       >
                         <Volume2 className="h-4 w-4" />
                       </button>
@@ -1036,11 +1035,11 @@ export function CurriculumView({
                 })}
               </div>
 
-              <div className="mt-6 border border-[#E2E8F0] bg-[#F8FAFC] p-5">
+              <div className="mt-6 border border-[#E2E8F0] bg-[#F4F5F4] p-5">
                 <div className="font-mono text-[11px] uppercase tracking-wider text-[#475569]">
                   Calligraphy &amp; Study Note
                 </div>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#0F172A]">{activePoem.note}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-[#101418]">{activePoem.note}</p>
                 <p className="mt-2 text-xs text-[#475569]">
                   Click any character above to open its animated stroke order sheet, or launch
                   Practice Writing to write all{' '}
@@ -1072,7 +1071,7 @@ export function CurriculumView({
                   type="button"
                   disabled={savedChars.length === 0}
                   onClick={() => onPracticeChars(savedChars.join(''))}
-                  className="rounded-lg inline-flex items-center gap-1.5 bg-[#0F172A] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#0F766E] disabled:opacity-40 cursor-pointer"
+                  className="rounded-lg inline-flex items-center gap-1.5 bg-[#101418] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#B83227] disabled:opacity-40 cursor-pointer"
                 >
                   <PenLine className="h-3.5 w-3.5" /> Drill Vault ({savedChars.length})
                 </button>
@@ -1080,7 +1079,7 @@ export function CurriculumView({
                   type="button"
                   disabled={savedChars.length === 0}
                   onClick={() => onWorksheetChars(savedChars.join(''))}
-                  className="rounded-lg inline-flex items-center gap-1.5 border border-[#0F172A] bg-white px-3.5 py-2 text-xs font-medium text-[#0F172A] hover:bg-[#F1F5F9] disabled:opacity-40 cursor-pointer"
+                  className="rounded-lg inline-flex items-center gap-1.5 border border-[#101418] bg-white px-3.5 py-2 text-xs font-medium text-[#101418] hover:bg-[#F1F5F9] disabled:opacity-40 cursor-pointer"
                 >
                   <FileText className="h-3.5 w-3.5" /> Print Vault Sheet
                 </button>
@@ -1088,7 +1087,7 @@ export function CurriculumView({
                   type="button"
                   disabled={savedChars.length === 0}
                   onClick={handleExportCsv}
-                  className="rounded-lg inline-flex items-center gap-1.5 border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs font-medium text-[#0F172A] hover:border-[#0F172A] disabled:opacity-40 cursor-pointer"
+                  className="rounded-lg inline-flex items-center gap-1.5 border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs font-medium text-[#101418] hover:border-[#101418] disabled:opacity-40 cursor-pointer"
                 >
                   <Download className="h-3.5 w-3.5" /> Export CSV
                 </button>
@@ -1096,24 +1095,24 @@ export function CurriculumView({
             </div>
 
             {/* Quick-Add Chinese Characters */}
-            <form onSubmit={handleAddToVault} className="mt-6 flex max-w-lg border border-[#0F172A]">
+            <form onSubmit={handleAddToVault} className="mt-6 flex max-w-lg border border-[#101418]">
               <input
                 type="text"
                 value={vaultAddInput}
                 onChange={(e) => setVaultAddInput(e.target.value)}
                 placeholder="Paste any Chinese characters to save (e.g. 龙凤墨韵)..."
-                className="flex-1 bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-[#0F172A] placeholder:text-[#64748B] focus:bg-white focus:outline-none"
+                className="flex-1 bg-[#F4F5F4] px-3.5 py-2.5 text-sm text-[#101418] placeholder:text-[#64748B] focus:bg-white focus:outline-none"
               />
               <button
                 type="submit"
-                className="bg-[#0F172A] px-4 py-2.5 text-xs font-medium text-white hover:bg-[#0F766E] cursor-pointer"
+                className="bg-[#101418] px-4 py-2.5 text-xs font-medium text-white hover:bg-[#B83227] cursor-pointer"
               >
                 Add to Vault
               </button>
             </form>
 
             {savedEntries.length === 0 ? (
-              <div className="mt-6 border border-[#E2E8F0] bg-[#F8FAFC] p-8 text-center text-sm text-[#475569]">
+              <div className="mt-6 border border-[#E2E8F0] bg-[#F4F5F4] p-8 text-center text-sm text-[#475569]">
                 Your vocabulary vault is empty. Bookmark characters from the Dictionary, HSK Lists,
                 or paste characters above.
               </div>
@@ -1122,18 +1121,18 @@ export function CurriculumView({
                 {savedEntries.map((item) => (
                   <div
                     key={item.char}
-                    className="flex items-center justify-between border-r border-b border-[#E2E8F0] bg-[#F8FAFC] p-4"
+                    className="flex items-center justify-between border-r border-b border-[#E2E8F0] bg-[#F4F5F4] p-4"
                   >
                     <div className="flex items-center gap-3.5 min-w-0">
                       <button
                         type="button"
                         onClick={() => onOpenChar(item.char)}
-                        className="font-hanzi text-3xl text-[#0F172A] hover:text-[#0F766E] cursor-pointer shrink-0"
+                        className="font-hanzi text-3xl text-[#101418] hover:text-[#B83227] cursor-pointer shrink-0"
                       >
                         {item.char}
                       </button>
                       <div className="min-w-0">
-                        <div className="font-mono text-xs text-[#0F766E]">{item.pinyin}</div>
+                        <div className="font-mono text-xs text-[#B83227]">{item.pinyin}</div>
                         <div className="truncate text-xs text-[#475569]">{item.meaning}</div>
                       </div>
                     </div>
@@ -1143,7 +1142,7 @@ export function CurriculumView({
                         type="button"
                         onClick={() => void speakMandarin(item.char)}
                         aria-label={`Pronounce ${item.char}`}
-                        className="flex h-8 w-8 items-center justify-center border border-[#E2E8F0] bg-white text-[#0F172A] hover:border-[#0F172A] cursor-pointer"
+                        className="flex h-8 w-8 items-center justify-center border border-[#E2E8F0] bg-white text-[#101418] hover:border-[#101418] cursor-pointer"
                       >
                         <Volume2 className="h-3.5 w-3.5" />
                       </button>
@@ -1151,7 +1150,7 @@ export function CurriculumView({
                         type="button"
                         onClick={() => onToggleSave(item.char)}
                         aria-label={`Remove ${item.char} from vault`}
-                        className="flex h-8 w-8 items-center justify-center border border-[#E2E8F0] bg-white text-[#475569] hover:border-[#0F766E] hover:text-[#0F766E] cursor-pointer"
+                        className="flex h-8 w-8 items-center justify-center border border-[#E2E8F0] bg-white text-[#475569] hover:border-[#B83227] hover:text-[#B83227] cursor-pointer"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>

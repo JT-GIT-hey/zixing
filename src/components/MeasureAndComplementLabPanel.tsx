@@ -129,28 +129,25 @@ export function MeasureAndComplementLabPanel({
   const overallAccuracy = totalAttempts > 0 ? Math.round((totalCorrect / totalAttempts) * 100) : null;
 
   return (
-    <div className="bg-white text-[#0F172A]">
+    <div className="bg-white text-[#101418]">
       {/* Lab Header & Workspace Toggle */}
-      <div className="border-b border-slate-200 px-6 py-6 sm:px-8">
+      <div className="border-b border-[#DCE0DD] px-6 py-6 sm:px-8">
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs text-[#0F766E]">
-              HSK 1–6 PRECISION GRAMMAR LAB · {MEASURE_WORD_ENTRIES.length} CLASSIFIERS ·{' '}
-              {VERB_COMPLEMENT_ENTRIES.length} COMPLEMENTS
-            </p>
-            <h2 className="mt-1 font-editorial text-2xl font-bold text-[#0F172A]">
-              Measure Words (量词) &amp; Verb-Complement (补语) Lab
+            <h2 className="font-editorial text-[28px] font-bold text-[#101418]">
+              Measure words (量词) and verb complements (补语)
             </h2>
-            <p className="mt-1.5 text-sm text-slate-600">
-              Master Mandarin noun classifiers by visual shape &amp; category, contrast all four
-              verb-complement families, and test your instincts with contextual HSK drills.
+            <p className="mt-1.5 text-base text-[#4B5563]">
+              Study {MEASURE_WORD_ENTRIES.length} HSK classifiers by visual category, contrast all{' '}
+              {VERB_COMPLEMENT_ENTRIES.length} core verb complements, and practice with 36
+              contextual drills.
             </p>
           </div>
 
           <div
             role="tablist"
             aria-label="Measure Word and Verb Complement Lab views"
-            className="inline-flex shrink-0 flex-wrap items-center gap-1 rounded-xl border border-slate-200 bg-[#F8FAFC] p-1 sm:flex-nowrap"
+            className="inline-flex shrink-0 flex-wrap items-center gap-1 border border-[#DCE0DD] bg-[#F4F5F4] p-1 sm:flex-nowrap"
           >
             {(
               [
@@ -170,8 +167,8 @@ export function MeasureAndComplementLabPanel({
                   onClick={() => setWorkspace(tab.id)}
                   className={`rounded-lg px-3 py-2 text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                     active
-                      ? 'bg-[#0F172A] text-white'
-                      : 'text-slate-600 hover:bg-white hover:text-[#0F172A]'
+                      ? 'bg-[#101418] text-white'
+                      : 'text-slate-600 hover:bg-white hover:text-[#101418]'
                   }`}
                 >
                   {tab.label}
@@ -186,19 +183,19 @@ export function MeasureAndComplementLabPanel({
           <div className="flex flex-wrap items-center gap-x-6 gap-y-1.5 font-mono tabular-nums">
             <span className="text-slate-600">
               Measure Drills:{' '}
-              <strong className="text-[#0F172A]">
+              <strong className="text-[#101418]">
                 {progress.masteredMeasureIds.length}/{MEASURE_DRILL_QUESTIONS.length}
               </strong>
             </span>
             <span className="text-slate-600">
               Complement Drills:{' '}
-              <strong className="text-[#0F172A]">
+              <strong className="text-[#101418]">
                 {progress.masteredComplementIds.length}/{COMPLEMENT_DRILL_QUESTIONS.length}
               </strong>
             </span>
             <span className="text-slate-600">
               Accuracy:{' '}
-              <strong className="text-[#0F766E]">
+              <strong className="text-[#B83227]">
                 {overallAccuracy !== null ? `${overallAccuracy}%` : '—'}
               </strong>
             </span>
@@ -208,7 +205,7 @@ export function MeasureAndComplementLabPanel({
             <button
               type="button"
               onClick={() => setWorkspace('measures')}
-              className="text-xs font-semibold text-slate-600 hover:text-[#0F766E] hover:underline cursor-pointer"
+              className="text-xs font-semibold text-slate-600 hover:text-[#B83227] hover:underline cursor-pointer"
             >
               ← Browse Reference Guides
             </button>
@@ -219,7 +216,7 @@ export function MeasureAndComplementLabPanel({
                 setWorkspace('drill');
                 setSelectedOption(null);
               }}
-              className="text-xs font-semibold text-[#0F766E] hover:underline cursor-pointer"
+              className="text-xs font-semibold text-[#B83227] hover:underline cursor-pointer"
             >
               Jump to Interactive Drill →
             </button>
@@ -241,7 +238,7 @@ export function MeasureAndComplementLabPanel({
                   onClick={() => setMeasureCategory(cat)}
                   className={`rounded-lg px-2.5 py-1.5 text-xs font-medium whitespace-nowrap cursor-pointer transition-colors ${
                     measureCategory === cat
-                      ? 'bg-[#0F766E] text-white'
+                      ? 'bg-[#B83227] text-white'
                       : 'border border-slate-200 bg-white text-slate-600 hover:border-slate-400'
                   }`}
                 >
@@ -258,7 +255,7 @@ export function MeasureAndComplementLabPanel({
                 value={measureQuery}
                 onChange={(e) => setMeasureQuery(e.target.value)}
                 placeholder="Search classifier or noun (ticket, 张)..."
-                className="w-full rounded-lg border border-slate-300 bg-[#F8FAFC] py-2 pr-3 pl-8 text-xs text-[#0F172A] focus:border-[#0F766E] focus:bg-white focus:outline-none"
+                className="w-full rounded-lg border border-slate-300 bg-[#F4F5F4] py-2 pr-3 pl-8 text-xs text-[#101418] focus:border-[#B83227] focus:bg-white focus:outline-none"
               />
             </div>
           </div>
@@ -279,20 +276,20 @@ export function MeasureAndComplementLabPanel({
                         type="button"
                         onClick={() => onOpenChar(mw.char)}
                         title={`Inspect ${mw.char} stroke order in dictionary`}
-                        className="font-hanzi text-3xl font-semibold text-[#0F172A] hover:text-[#0F766E] cursor-pointer"
+                        className="font-hanzi text-3xl font-semibold text-[#101418] hover:text-[#B83227] cursor-pointer"
                       >
                         {mw.char}
                       </button>
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="font-mono text-sm font-semibold text-[#0F766E]">
+                          <span className="font-mono text-sm font-semibold text-[#B83227]">
                             {mw.pinyin}
                           </span>
                           <button
                             type="button"
                             onClick={() => void speakMandarin(mw.char, 0.85)}
                             aria-label={`Pronounce ${mw.char}`}
-                            className="inline-flex h-6 w-6 items-center justify-center rounded border border-slate-200 text-slate-600 hover:border-[#0F766E] hover:text-[#0F766E] cursor-pointer"
+                            className="inline-flex h-6 w-6 items-center justify-center rounded border border-slate-200 text-slate-600 hover:border-[#B83227] hover:text-[#B83227] cursor-pointer"
                           >
                             <Volume2 className="h-3 w-3" />
                           </button>
@@ -316,13 +313,13 @@ export function MeasureAndComplementLabPanel({
                         key={col.phrase}
                         type="button"
                         onClick={() => void speakMandarin(col.phrase, 0.88)}
-                        className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-[#F8FAFC] px-3 py-2 text-left transition-colors hover:border-[#0F766E] hover:bg-white cursor-pointer"
+                        className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-[#F4F5F4] px-3 py-2 text-left transition-colors hover:border-[#B83227] hover:bg-white cursor-pointer"
                       >
                         <div className="min-w-0">
-                          <div className="font-hanzi text-sm font-medium text-[#0F172A]">
+                          <div className="font-hanzi text-sm font-medium text-[#101418]">
                             {col.phrase}
                           </div>
-                          <div className="truncate font-mono text-[10px] text-[#0F766E]">
+                          <div className="truncate font-mono text-[10px] text-[#B83227]">
                             {col.pinyin} · {col.english}
                           </div>
                         </div>
@@ -360,7 +357,7 @@ export function MeasureAndComplementLabPanel({
                   onClick={() => setComplementFamily(fam)}
                   className={`rounded-lg px-3 py-1.5 text-xs font-medium whitespace-nowrap cursor-pointer transition-colors ${
                     complementFamily === fam
-                      ? 'bg-[#0F766E] text-white'
+                      ? 'bg-[#B83227] text-white'
                       : 'border border-slate-200 bg-white text-slate-600 hover:border-slate-400'
                   }`}
                 >
@@ -376,7 +373,7 @@ export function MeasureAndComplementLabPanel({
                 value={complementQuery}
                 onChange={(e) => setComplementQuery(e.target.value)}
                 placeholder="Search complement (起来, 完, afford)..."
-                className="w-full rounded-lg border border-slate-300 bg-[#F8FAFC] py-2 pr-3 pl-8 text-xs text-[#0F172A] focus:border-[#0F766E] focus:bg-white focus:outline-none"
+                className="w-full rounded-lg border border-slate-300 bg-[#F4F5F4] py-2 pr-3 pl-8 text-xs text-[#101418] focus:border-[#B83227] focus:bg-white focus:outline-none"
               />
             </div>
           </div>
@@ -393,25 +390,25 @@ export function MeasureAndComplementLabPanel({
                 <div>
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <span className="font-mono text-[11px] font-semibold text-[#0F766E]">
+                      <span className="font-mono text-[11px] font-semibold text-[#B83227]">
                         {vc.family} · HSK {vc.hskLevel}
                       </span>
                       <div className="mt-1 flex flex-wrap items-baseline gap-2.5">
-                        <h3 className="font-hanzi text-2xl font-semibold text-[#0F172A]">
+                        <h3 className="font-hanzi text-2xl font-semibold text-[#101418]">
                           {vc.complement}
                         </h3>
                         <span className="font-mono text-xs text-slate-500">{vc.pinyin}</span>
                       </div>
                     </div>
 
-                    <span className="rounded-md border border-slate-200 bg-[#F8FAFC] px-2.5 py-1 font-mono text-[11px] font-medium text-[#0F172A]">
+                    <span className="rounded-md border border-slate-200 bg-[#F4F5F4] px-2.5 py-1 font-mono text-[11px] font-medium text-[#101418]">
                       {vc.formula}
                     </span>
                   </div>
 
-                  <p className="mt-2.5 text-sm font-medium text-[#0F172A]">{vc.meaning}</p>
+                  <p className="mt-2.5 text-sm font-medium text-[#101418]">{vc.meaning}</p>
                   {vc.extendedNote && (
-                    <p className="mt-1 text-xs text-[#0F766E]">{vc.extendedNote}</p>
+                    <p className="mt-1 text-xs text-[#B83227]">{vc.extendedNote}</p>
                   )}
 
                   <div className="mt-2.5 font-mono text-xs text-slate-600">
@@ -425,13 +422,13 @@ export function MeasureAndComplementLabPanel({
                         key={ex.sentence}
                         type="button"
                         onClick={() => void speakMandarin(ex.sentence, 0.88)}
-                        className="flex w-full items-start justify-between gap-3 rounded-lg border border-slate-200 bg-[#F8FAFC] p-3 text-left transition-colors hover:border-[#0F766E] hover:bg-white cursor-pointer"
+                        className="flex w-full items-start justify-between gap-3 rounded-lg border border-slate-200 bg-[#F4F5F4] p-3 text-left transition-colors hover:border-[#B83227] hover:bg-white cursor-pointer"
                       >
                         <div className="min-w-0">
-                          <div className="font-hanzi text-sm font-medium text-[#0F172A]">
+                          <div className="font-hanzi text-sm font-medium text-[#101418]">
                             {ex.sentence}
                           </div>
-                          <div className="mt-0.5 font-mono text-[11px] text-[#0F766E]">
+                          <div className="mt-0.5 font-mono text-[11px] text-[#B83227]">
                             {ex.pinyin}
                           </div>
                           <div className="mt-0.5 text-xs text-slate-600">{ex.english}</div>
@@ -471,7 +468,7 @@ export function MeasureAndComplementLabPanel({
                   }}
                   className={`rounded-lg px-3.5 py-2 text-xs font-semibold cursor-pointer ${
                     drillTrack === 'measures'
-                      ? 'bg-[#0F766E] text-white'
+                      ? 'bg-[#B83227] text-white'
                       : 'border border-slate-200 bg-white text-slate-600 hover:border-slate-400'
                   }`}
                 >
@@ -487,7 +484,7 @@ export function MeasureAndComplementLabPanel({
                   }}
                   className={`rounded-lg px-3.5 py-2 text-xs font-semibold cursor-pointer ${
                     drillTrack === 'complements'
-                      ? 'bg-[#0F766E] text-white'
+                      ? 'bg-[#B83227] text-white'
                       : 'border border-slate-200 bg-white text-slate-600 hover:border-slate-400'
                   }`}
                 >
@@ -505,7 +502,7 @@ export function MeasureAndComplementLabPanel({
                       setDrillIndex(0);
                       setSelectedOption(null);
                     }}
-                    className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-[#0F172A]"
+                    className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-[#101418]"
                   >
                     {MEASURE_CATEGORIES.map((c) => (
                       <option key={c} value={c}>
@@ -522,7 +519,7 @@ export function MeasureAndComplementLabPanel({
                       setDrillIndex(0);
                       setSelectedOption(null);
                     }}
-                    className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-[#0F172A]"
+                    className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-[#101418]"
                   >
                     {COMPLEMENT_FAMILIES.map((f) => (
                       <option key={f} value={f}>
@@ -546,9 +543,9 @@ export function MeasureAndComplementLabPanel({
             {/* Active Question Card */}
             <div
               data-testid="mc-drill-card"
-              className="mt-5 rounded-xl border border-slate-200 bg-[#F8FAFC] p-6"
+              className="mt-5 rounded-xl border border-slate-200 bg-[#F4F5F4] p-6"
             >
-              <div className="flex items-center justify-between font-mono text-xs text-[#0F766E]">
+              <div className="flex items-center justify-between font-mono text-xs text-[#B83227]">
                 <span>
                   {drillTrack === 'measures' ? 'MEASURE WORD DRILL' : 'VERB-COMPLEMENT DRILL'} · HSK{' '}
                   {activeQuestion.hskLevel}
@@ -558,14 +555,14 @@ export function MeasureAndComplementLabPanel({
                 </span>
               </div>
 
-              <p className="mt-4 font-hanzi text-2xl leading-relaxed font-medium text-[#0F172A]">
+              <p className="mt-4 font-hanzi text-2xl leading-relaxed font-medium text-[#101418]">
                 {selectedOption !== null
                   ? fillBlankSentence(activeQuestion.sentenceWithBlank, activeQuestion.correct)
                   : activeQuestion.sentenceWithBlank}
               </p>
 
               {showPinyinHint && (
-                <p className="mt-2 font-mono text-xs text-[#0F766E]">{activeQuestion.pinyin}</p>
+                <p className="mt-2 font-mono text-xs text-[#B83227]">{activeQuestion.pinyin}</p>
               )}
               <p className="mt-2 text-sm text-slate-600">{activeQuestion.english}</p>
 
@@ -587,7 +584,7 @@ export function MeasureAndComplementLabPanel({
                           ? 'border-emerald-500 bg-emerald-50 text-emerald-900'
                           : isWrong
                             ? 'border-rose-400 bg-rose-50 text-rose-900'
-                            : 'border-slate-300 bg-white text-[#0F172A] hover:border-[#0F766E] hover:bg-[#F0FDFA] cursor-pointer disabled:cursor-default'
+                            : 'border-slate-300 bg-white text-[#101418] hover:border-[#B83227] hover:bg-[#FDF2F1] cursor-pointer disabled:cursor-default'
                       }`}
                     >
                       <span>{opt}</span>
@@ -609,7 +606,7 @@ export function MeasureAndComplementLabPanel({
                   }`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F172A]">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#101418]">
                       {selectedOption === activeQuestion.correct ? (
                         <>
                           <CheckCircle2 className="h-4 w-4 text-emerald-600" /> Correct!
@@ -617,7 +614,7 @@ export function MeasureAndComplementLabPanel({
                       ) : (
                         <>
                           <XCircle className="h-4 w-4 text-rose-600" /> Correct answer:{' '}
-                          <span className="font-hanzi text-sm text-[#0F766E]">
+                          <span className="font-hanzi text-sm text-[#B83227]">
                             {activeQuestion.correct}
                           </span>
                         </>
@@ -632,9 +629,9 @@ export function MeasureAndComplementLabPanel({
                           0.88
                         )
                       }
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-[#0F172A] hover:border-[#0F766E] cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-[#101418] hover:border-[#B83227] cursor-pointer"
                     >
-                      <Volume2 className="h-3.5 w-3.5 text-[#0F766E]" /> Hear Completed Sentence
+                      <Volume2 className="h-3.5 w-3.5 text-[#B83227]" /> Hear Completed Sentence
                     </button>
                   </div>
                   <p className="mt-2 text-xs leading-relaxed text-slate-700">
@@ -650,7 +647,7 @@ export function MeasureAndComplementLabPanel({
                     setDrillIndex(0);
                     setSelectedOption(null);
                   }}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-[#0F172A] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-[#101418] cursor-pointer"
                 >
                   <RotateCcw className="h-3.5 w-3.5" /> Restart Deck
                 </button>
@@ -658,7 +655,7 @@ export function MeasureAndComplementLabPanel({
                   type="button"
                   data-testid="mc-drill-next-btn"
                   onClick={handleNextDrill}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F172A] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0F766E] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#101418] px-4 py-2 text-xs font-semibold text-white hover:bg-[#B83227] cursor-pointer"
                 >
                   Next Question <ChevronRight className="h-4 w-4" />
                 </button>

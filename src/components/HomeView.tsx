@@ -2,10 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
-  BookOpen,
   ChevronDown,
-  Headphones,
-  Languages,
   PenLine,
   Play,
   Search,
@@ -29,8 +26,8 @@ import { speakMandarin } from '../utils/speech';
 import { HanziCanvas, type HanziCanvasHandle } from './HanziCanvas';
 import type { AppView } from './Header';
 
-const STUDY_DESK_IMG = '/src/assets/images/modern_hsk_study_desk_1795843961423.jpg';
-const READING_LOUNGE_IMG = '/src/assets/images/modern_reading_lounge_1795843959944.jpg';
+const CALLIGRAPHY_DESK_IMG = '/src/assets/images/zixing_calligraphy_desk_1797093383770.jpg';
+const READING_GALLERY_IMG = '/src/assets/images/zixing_reading_gallery_1797093384073.jpg';
 
 const HSK_HERO_SAMPLES: Record<
   number,
@@ -50,7 +47,7 @@ const HSK_HERO_SAMPLES: Record<
 > = {
   1: {
     label: 'HSK 1',
-    tier: 'Elementary Foundation',
+    tier: 'Elementary foundation',
     char: '学',
     word: '学习',
     pinyin: 'xué xí',
@@ -67,7 +64,7 @@ const HSK_HERO_SAMPLES: Record<
   },
   2: {
     label: 'HSK 2',
-    tier: 'Elementary Fluency',
+    tier: 'Elementary fluency',
     char: '清',
     word: '清楚',
     pinyin: 'qīng chu',
@@ -84,7 +81,7 @@ const HSK_HERO_SAMPLES: Record<
   },
   3: {
     label: 'HSK 3',
-    tier: 'Lower Intermediate',
+    tier: 'Lower intermediate',
     char: '环',
     word: '环境',
     pinyin: 'huán jìng',
@@ -101,7 +98,7 @@ const HSK_HERO_SAMPLES: Record<
   },
   4: {
     label: 'HSK 4',
-    tier: 'Intermediate Core',
+    tier: 'Intermediate core',
     char: '顺',
     word: '顺利',
     pinyin: 'shùn lì',
@@ -118,11 +115,11 @@ const HSK_HERO_SAMPLES: Record<
   },
   5: {
     label: 'HSK 5',
-    tier: 'Upper Intermediate',
+    tier: 'Upper intermediate',
     char: '墨',
     word: '水墨',
     pinyin: 'shuǐ mò',
-    meaning: 'ink and wash, literary culture',
+    meaning: 'ink and wash, literary art',
     sampleSentence: '传统艺术讲究意境与留白。',
     sampleTranslation: 'Traditional art values mood and negative space.',
     wordsCount: 1600,
@@ -135,7 +132,7 @@ const HSK_HERO_SAMPLES: Record<
   },
   6: {
     label: 'HSK 6',
-    tier: 'Pre-Advanced Mastery',
+    tier: 'Pre-advanced mastery',
     char: '雅',
     word: '优雅',
     pinyin: 'yōu yǎ',
@@ -151,8 +148,8 @@ const HSK_HERO_SAMPLES: Record<
     ],
   },
   7: {
-    label: 'HSK 7–9',
-    tier: 'Advanced Academic',
+    label: 'HSK 7-9',
+    tier: 'Advanced academic',
     char: '永',
     word: '永恒',
     pinyin: 'yǒng héng',
@@ -169,60 +166,94 @@ const HSK_HERO_SAMPLES: Record<
   },
 };
 
-const WORKSPACE_MODULES = [
+interface StudioHighlight {
+  id: string;
+  label: string;
+  headline: string;
+  summary: string;
+  points: string[];
+  specimenHanzi: string;
+  specimenPinyin: string;
+  specimenNote: string;
+  ctaLabel: string;
+  view: AppView;
+  subTab: string;
+}
+
+const STUDIO_HIGHLIGHTS: StudioHighlight[] = [
   {
-    icon: BookOpen,
-    category: 'Grammar & Context',
-    title: '112 HSK Grammar Patterns & 700 Readings',
-    description:
-      'Master all 112 HSK 1–9 sentence formulas with mistake guides and drills, then climb 100 progressively tougher stories per level with clickable vocabulary and narration.',
-    primaryLabel: 'HSK Grammar',
-    primaryView: 'curriculum' as const,
-    primarySubTab: 'grammar',
-    secondaryLabel: 'Graded Reading',
-    secondaryView: 'curriculum' as const,
-    secondarySubTab: 'reading',
+    id: 'speaking',
+    label: 'Speaking and tones',
+    headline: 'Hear your own tones and fix slips immediately',
+    summary:
+      'Record your Mandarin against native HSKK shadowing prompts, compare your waveform side by side, and sharpen your ear on minimal pairs.',
+    points: [
+      'Character-by-character speech diff flags exact matches, tone slips, and missed syllables.',
+      'Practice all 20 two-syllable tone combinations with 5-level Chao pitch contours.',
+      'Train your ear with a blind minimal-pair quiz covering pairs like 买 and 卖.',
+    ],
+    specimenHanzi: '声调',
+    specimenPinyin: 'shēng diào',
+    specimenNote: 'Tone sandhi, minimal pairs, and live mic shadowing',
+    ctaLabel: 'Open speaking trainer',
+    view: 'practice',
+    subTab: 'speaking',
   },
   {
-    icon: Headphones,
-    category: 'Voice & Active Recall',
-    title: 'Speaking Tone Trainer, SRS & Dictation',
-    description:
-      'Record your Mandarin with live waveform feedback, tone-pair accuracy diffs, and blind ear quizzes, or review with SM-2 flashcards.',
-    primaryLabel: 'Speaking & Tones',
-    primaryView: 'practice' as const,
-    primarySubTab: 'speaking',
-    secondaryLabel: 'SRS Flashcards',
-    secondaryView: 'practice' as const,
-    secondarySubTab: 'flashcards',
+    id: 'grammar',
+    label: 'Measures and complements',
+    headline: 'Choose natural classifiers and verb endings by instinct',
+    summary:
+      'Stop defaulting to 个 or guessing resultative endings. Study 32 visual measure words and 20 verb complements with focused contextual drills.',
+    points: [
+      'Measure words organized by physical shape, containers, clothing, and abstract actions.',
+      'All four verb-complement families: resultative, directional, potential, and degree.',
+      '36 interactive HSK drills with instant explanations and saved mastery tracking.',
+    ],
+    specimenHanzi: '量词',
+    specimenPinyin: 'liàng cí',
+    specimenNote: '32 HSK classifiers and 20 core verb complements',
+    ctaLabel: 'Open grammar lab',
+    view: 'studio',
+    subTab: 'measure-complements',
   },
   {
-    icon: PenLine,
-    category: 'Character Studio',
-    title: 'Interactive Writing & 9,574-Char Atlas',
-    description:
-      'Inspect canonical stroke trajectories, explore 293 Kangxi radicals, and trace characters directly on interactive Mi Zi Ge grids.',
-    primaryLabel: 'Character Dictionary',
-    primaryView: 'dictionary' as const,
-    primarySubTab: 'lookup',
-    secondaryLabel: 'Writing Drill',
-    secondaryView: 'practice' as const,
-    secondarySubTab: 'drill',
+    id: 'mock-tests',
+    label: 'HSK 3.0 mock exams',
+    headline: 'Simulate official HSK 3.0 listening, reading, and writing',
+    summary:
+      'Build real exam stamina across 40 full-length mock tests aligned with the enforced HSK 3.0 syllabus, including 20 dedicated HSK 3 papers.',
+    points: [
+      '10 HSK 1 tests, 10 HSK 2 tests, and 20 HSK 3 tests with timed exam pacing.',
+      'Native Mandarin listening audio, reading comprehension, and sentence reordering.',
+      'Instant graded score reports with section breakdowns and answer explanations.',
+    ],
+    specimenHanzi: '模拟',
+    specimenPinyin: 'mó nǐ',
+    specimenNote: '40 full syllabus-enforced mock exams across HSK 1 to 3',
+    ctaLabel: 'Start a mock exam',
+    view: 'mock-tests',
+    subTab: 'hsk-1',
   },
   {
-    icon: Languages,
-    category: 'Precision Grammar & Print',
-    title: 'Measure Words, Verb Complements & Sheets',
-    description:
-      'Drill 32 essential HSK measure words and 20 resultative/directional/potential verb complements, or print custom writing sheets.',
-    primaryLabel: 'Measure & Complements',
-    primaryView: 'studio' as const,
-    primarySubTab: 'measure-complements',
-    secondaryLabel: 'Worksheets',
-    secondaryView: 'worksheets' as const,
-    secondarySubTab: 'generator',
+    id: 'writing-srs',
+    label: 'Stroke writing and SRS',
+    headline: 'Lock characters into memory through active stroke recall',
+    summary:
+      'Trace canonical stroke trajectories across 9,574 animated characters, inspect 293 Kangxi radicals, and review due vocabulary with SM-2 intervals.',
+    points: [
+      'Guided Mi Zi Ge stroke tracing and blind recall quizzes for any pasted character queue.',
+      'Multi-character word lookup supporting joined Pinyin like xihuan, Hanzi, and English.',
+      '112 HSK grammar patterns and 700 graded readings with clickable vocabulary.',
+    ],
+    specimenHanzi: '笔顺',
+    specimenPinyin: 'bǐ shùn',
+    specimenNote: '9,574 animated characters, SM-2 flashcards, and audio dictation',
+    ctaLabel: 'Open writing drill',
+    view: 'practice',
+    subTab: 'drill',
   },
-] as const;
+];
 
 interface HomeViewProps {
   onOpenChar: (char: string) => void;
@@ -251,6 +282,7 @@ export function HomeView({
   const [searchFocused, setSearchFocused] = useState(false);
   const [previewBand, setPreviewBand] = useState<number>(1);
   const [canvasMode, setCanvasMode] = useState<'animate' | 'quiz'>('animate');
+  const [activeStudioId, setActiveStudioId] = useState<string>(STUDIO_HIGHLIGHTS[0].id);
   const [showStrokeGuide, setShowStrokeGuide] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [imgErrors, setImgErrors] = useState<Record<string, boolean>>({});
@@ -266,6 +298,8 @@ export function HomeView({
   }, []);
 
   const activeSample = HSK_HERO_SAMPLES[previewBand] || HSK_HERO_SAMPLES[1];
+  const activeStudio =
+    STUDIO_HIGHLIGHTS.find((item) => item.id === activeStudioId) || STUDIO_HIGHLIGHTS[0];
   const wordSuggestions = query.trim() ? searchVocabularyWords(query, fullVocab, 4) : [];
   const charSuggestions = query.trim() ? searchCatalog(query).slice(0, 4) : [];
   const hasSuggestions = wordSuggestions.length > 0 || charSuggestions.length > 0;
@@ -287,363 +321,348 @@ export function HomeView({
   };
 
   return (
-    <div className="bg-[#F8FAFC] text-[#0F172A]">
+    <div className="bg-[#F4F5F4] text-[#101418]">
       {/* ============================================================
-          SECTION 1: SLEEK HSK 3.0 PLATFORM HERO & LIVE BAND EXPLORER
+          SECTION 1: CENTERED MONUMENTAL HEADLINE + WIDE INTERACTIVE STAGE
+          Bleeds seamlessly to y = 0 behind borderless header
          ============================================================ */}
-      <section className="border-b border-slate-200 bg-white">
-        <div className="mx-auto max-w-[1320px] px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-          <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
-            {/* Left 7 Columns: Modern HSK Value Proposition + Search + Metrics */}
-            <div className="flex flex-col justify-between lg:col-span-7">
-              <div>
-                <p className="text-xs font-medium text-[#0F766E]">
-                  Official HSK 3.0 Curriculum · Levels 1–9 · 8 University Textbook Tracks
-                </p>
+      <section className="hero-gallery-surface -mt-16 border-b border-[#DCE0DD] pt-24 pb-16 sm:pt-28 lg:pt-32 lg:pb-20">
+        <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
+          {/* Monumental Centered Opening Headline (with inline animated Hanzi specimen) */}
+          <div className="mx-auto max-w-5xl text-center">
+            <h1
+              className="hero-rise font-editorial font-extrabold text-[#101418]"
+              style={{
+                fontSize: 'clamp(2.85rem, 6.2vw, 5.5rem)',
+                lineHeight: 0.98,
+                letterSpacing: '-0.04em',
+              }}
+            >
+              Read, write, and speak{' '}
+              <button
+                type="button"
+                onClick={() => void speakMandarin(activeSample.word)}
+                aria-label={`Hear pronunciation of ${activeSample.word}`}
+                className="mx-1 inline-flex h-[0.95em] w-[1.08em] translate-y-[0.06em] items-center justify-center border border-[#B83227]/35 bg-[#FDF2F1] align-baseline font-hanzi text-[0.72em] font-semibold text-[#B83227] hover:border-[#B83227] hover:bg-[#B83227] hover:text-white cursor-pointer"
+              >
+                {activeSample.char}
+              </button>{' '}
+              with real clarity.
+            </h1>
 
-                <h1
-                  className="mt-4 font-editorial font-bold text-[#0F172A]"
-                  style={{
-                    fontSize: 'clamp(2.25rem, 4vw, 3.6rem)',
-                    lineHeight: 1.08,
-                    letterSpacing: '-0.03em',
-                  }}
-                >
-                  Structured Mandarin mastery for every HSK band.
-                </h1>
+            <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#4B5563]">
+              Master all nine HSK 3.0 levels through interactive stroke writing, live tone
+              training, full mock exams, and spaced repetition.
+            </p>
 
-                <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-slate-600 sm:text-base">
-                  Build lasting vocabulary and character literacy across all 11,000 implemented HSK
-                  3.0 words with spaced repetition, native Mandarin audio, interactive writing
-                  drills, and printable study sheets.
-                </p>
+            {/* Single clear primary CTA */}
+            <div className="mt-7 flex justify-center">
+              <button
+                type="button"
+                onClick={() => onNavigate('mock-tests', 'hsk-1')}
+                className="inline-flex items-center gap-2.5 rounded-sm bg-[#B83227] px-6 py-3.5 text-sm font-semibold text-white whitespace-nowrap cursor-pointer hover:bg-[#96261D]"
+              >
+                Take HSK 3.0 mock tests <ArrowRight className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
 
-                {/* Sleek Unified Search Bar */}
-                <div className="relative mt-7 max-w-xl">
-                  <form
-                    onSubmit={handleSearchSubmit}
-                    className="flex items-center rounded-xl border border-slate-300 bg-white p-1.5 transition-all focus-within:border-[#0F766E] focus-within:ring-2 focus-within:ring-[#0F766E]/15"
-                  >
-                    <label htmlFor="hero-hanzi-search" className="sr-only">
-                      Search Chinese character, pinyin, or English meaning
-                    </label>
-                    <div className="flex flex-1 items-center gap-2.5 px-3">
-                      <Search className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
-                      <input
-                        id="hero-hanzi-search"
-                        type="text"
-                        value={query}
-                        onFocus={() => setSearchFocused(true)}
-                        onBlur={() => setTimeout(() => setSearchFocused(false), 180)}
-                        onChange={(e) => setQuery(e.target.value)}
-                        placeholder="Search words (xihuan, 喜欢), Hanzi, or English..."
-                        className="h-10 w-full bg-transparent text-sm text-[#0F172A] placeholder:text-slate-400 focus:outline-none"
-                      />
-                    </div>
+          {/* Wide Interactive HSK 3.0 Studio Workbench visible above the fold */}
+          <div className="mt-12 bg-[#101418] text-white">
+            {/* Top Toolbar: Connected HSK 1-7-9 Band Switcher + Instant Word Search */}
+            <div className="flex flex-col justify-between gap-4 border-b border-[#232931] px-5 py-4 lg:flex-row lg:items-center lg:px-7">
+              <div
+                role="tablist"
+                aria-label="Preview HSK level"
+                className="grid w-full grid-cols-7 border border-[#2C333D] bg-[#161B21] sm:inline-flex sm:w-auto"
+              >
+                {[1, 2, 3, 4, 5, 6, 7].map((lvl) => {
+                  const active = previewBand === lvl;
+                  return (
                     <button
-                      type="submit"
-                      disabled={!query.trim()}
-                      className="rounded-lg bg-[#0F172A] px-4 py-2.5 text-xs font-semibold text-white whitespace-nowrap shrink-0 cursor-pointer transition-colors hover:bg-[#0F766E] disabled:cursor-not-allowed disabled:bg-slate-300"
+                      key={lvl}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      aria-label={lvl === 7 ? 'HSK 7-9' : `HSK ${lvl}`}
+                      onClick={() => {
+                        setPreviewBand(lvl);
+                        setCanvasMode('animate');
+                      }}
+                      className={`whitespace-nowrap px-1.5 py-2 text-center text-sm font-semibold tabular-nums cursor-pointer sm:px-3.5 ${
+                        active
+                          ? 'bg-[#B83227] text-white'
+                          : 'text-[#D1D5DB] hover:bg-[#222830] hover:text-white'
+                      }`}
                     >
-                      Look Up
+                      <span className="hidden sm:inline">HSK </span>
+                      {lvl === 7 ? '7-9' : lvl}
                     </button>
-                  </form>
-
-                  {searchFocused && hasSuggestions && (
-                    <div
-                      role="listbox"
-                      aria-label="Word and character search suggestions"
-                      className="absolute right-0 left-0 z-30 mt-1.5 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-lg"
-                    >
-                      {wordSuggestions.map((w) => (
-                        <button
-                          key={`w-${w.simplified}`}
-                          type="button"
-                          onMouseDown={(e) => {
-                            e.preventDefault();
-                            if (onOpenWord) onOpenWord(w.simplified);
-                            else onOpenChar(w.chars[0] || w.simplified);
-                            setQuery('');
-                            setSearchFocused(false);
-                          }}
-                          className="flex w-full items-center justify-between border-b border-slate-100 px-4 py-2.5 text-left last:border-b-0 hover:bg-slate-50 cursor-pointer"
-                        >
-                          <div className="flex items-baseline gap-3 min-w-0">
-                            <span className="font-hanzi text-lg font-medium text-[#0F172A] shrink-0">
-                              {w.simplified}
-                            </span>
-                            <span className="font-mono text-xs text-[#0F766E] shrink-0">
-                              {w.pinyin}
-                            </span>
-                            <span className="truncate text-xs text-slate-500">{w.meaning}</span>
-                          </div>
-                          <span className="ml-2 shrink-0 font-mono text-[11px] text-[#0F766E] tabular-nums">
-                            {w.hsk3 ? `HSK ${w.hsk3 === 7 ? '7–9' : w.hsk3}` : 'Word'}
-                          </span>
-                        </button>
-                      ))}
-                      {charSuggestions.map((item) => (
-                        <button
-                          key={`c-${item.char}`}
-                          type="button"
-                          onMouseDown={(e) => {
-                            e.preventDefault();
-                            onOpenChar(item.char);
-                            setQuery('');
-                            setSearchFocused(false);
-                          }}
-                          className="flex w-full items-center justify-between border-b border-slate-100 px-4 py-2.5 text-left last:border-b-0 hover:bg-slate-50 cursor-pointer"
-                        >
-                          <div className="flex items-baseline gap-3 min-w-0">
-                            <span className="font-hanzi text-xl font-medium text-[#0F172A]">
-                              {item.char}
-                            </span>
-                            <span className="font-mono text-xs text-[#0F766E]">{item.pinyin}</span>
-                            <span className="truncate text-xs text-slate-500">{item.meaning}</span>
-                          </div>
-                          <span className="ml-2 shrink-0 font-mono text-[11px] text-slate-400 tabular-nums">
-                            {item.hsk3 ? `HSK ${item.hsk3 === 7 ? '7–9' : item.hsk3}` : 'Char'}
-                          </span>
-                        </button>
-                      ))}
-                    </div>
-                  )}
-                </div>
-
-                {/* Primary & Secondary Actions */}
-                <div className="mt-6 flex flex-wrap items-center gap-3">
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('mock-tests', 'hsk-1')}
-                    className="inline-flex items-center gap-2 rounded-xl bg-[#0F766E] px-5 py-3 text-sm font-semibold text-white whitespace-nowrap cursor-pointer transition-colors hover:bg-[#115E59]"
-                  >
-                    Take HSK 3.0 Mock Tests <ArrowRight className="h-4 w-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onOpenHskLevel(previewBand)}
-                    className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-[#0F172A] whitespace-nowrap cursor-pointer transition-colors hover:border-slate-400 hover:bg-slate-50"
-                  >
-                    Explore HSK Curriculum
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('practice', 'flashcards')}
-                    className="px-2 py-2 text-sm font-semibold text-[#0F766E] whitespace-nowrap cursor-pointer transition-colors hover:text-[#115E59]"
-                  >
-                    SRS Review →
-                  </button>
-                </div>
+                  );
+                })}
               </div>
 
-              {/* Clean Unboxed Quantitative Proof Row */}
-              <div className="mt-10 grid grid-cols-2 gap-6 border-t border-slate-200 pt-7 sm:grid-cols-4">
-                <div>
-                  <div className="font-mono text-2xl font-semibold text-[#0F172A] tabular-nums">
-                    11,000
+              {/* Instant Multi-Character Word & Hanzi Lookup */}
+              <div className="relative w-full lg:w-96">
+                <form
+                  onSubmit={handleSearchSubmit}
+                  className="flex items-center border border-[#2C333D] bg-[#161B21] focus-within:border-[#E26D62]"
+                >
+                  <label htmlFor="hero-hanzi-search" className="sr-only">
+                    Search Chinese word, pinyin, or English meaning
+                  </label>
+                  <div className="flex flex-1 items-center gap-2.5 px-3.5">
+                    <Search className="h-4 w-4 shrink-0 text-[#9CA3AF]" aria-hidden="true" />
+                    <input
+                      id="hero-hanzi-search"
+                      type="text"
+                      value={query}
+                      onFocus={() => setSearchFocused(true)}
+                      onBlur={() => setTimeout(() => setSearchFocused(false), 180)}
+                      onChange={(e) => setQuery(e.target.value)}
+                      placeholder="Search xihuan, 喜欢, or English..."
+                      className="h-10 w-full bg-transparent text-sm text-white placeholder:text-[#9CA3AF] focus:outline-none"
+                    />
                   </div>
-                  <div className="mt-1 text-xs text-slate-500">HSK 3.0 Words</div>
-                </div>
-                <div>
-                  <div className="font-mono text-2xl font-semibold text-[#0F172A] tabular-nums">
-                    9,574
+                  <button
+                    type="submit"
+                    disabled={!query.trim()}
+                    className="h-10 border-l border-[#2C333D] px-4 text-sm font-semibold text-white whitespace-nowrap shrink-0 cursor-pointer hover:bg-[#B83227] disabled:cursor-not-allowed disabled:text-[#6B7280]"
+                  >
+                    Look up
+                  </button>
+                </form>
+
+                {searchFocused && hasSuggestions && (
+                  <div
+                    role="listbox"
+                    aria-label="Word and character search suggestions"
+                    className="absolute right-0 left-0 z-30 mt-1 border border-[#2C333D] bg-[#161B21] shadow-xl"
+                  >
+                    {wordSuggestions.map((w) => (
+                      <button
+                        key={`w-${w.simplified}`}
+                        type="button"
+                        onMouseDown={(e) => {
+                          e.preventDefault();
+                          if (onOpenWord) onOpenWord(w.simplified);
+                          else onOpenChar(w.chars[0] || w.simplified);
+                          setQuery('');
+                          setSearchFocused(false);
+                        }}
+                        className="flex w-full items-center justify-between border-b border-[#232931] px-4 py-2.5 text-left last:border-b-0 hover:bg-[#222830] cursor-pointer"
+                      >
+                        <div className="flex min-w-0 items-baseline gap-3">
+                          <span className="font-hanzi text-base font-semibold text-white shrink-0">
+                            {w.simplified}
+                          </span>
+                          <span className="text-sm text-[#E26D62] shrink-0">{w.pinyin}</span>
+                          <span className="truncate text-sm text-[#D1D5DB]">{w.meaning}</span>
+                        </div>
+                        <span className="ml-2 shrink-0 text-sm text-[#9CA3AF] tabular-nums">
+                          {w.hsk3 ? `HSK ${w.hsk3 === 7 ? '7-9' : w.hsk3}` : 'Word'}
+                        </span>
+                      </button>
+                    ))}
+                    {charSuggestions.map((item) => (
+                      <button
+                        key={`c-${item.char}`}
+                        type="button"
+                        onMouseDown={(e) => {
+                          e.preventDefault();
+                          onOpenChar(item.char);
+                          setQuery('');
+                          setSearchFocused(false);
+                        }}
+                        className="flex w-full items-center justify-between border-b border-[#232931] px-4 py-2.5 text-left last:border-b-0 hover:bg-[#222830] cursor-pointer"
+                      >
+                        <div className="flex min-w-0 items-baseline gap-3">
+                          <span className="font-hanzi text-base font-semibold text-white">
+                            {item.char}
+                          </span>
+                          <span className="text-sm text-[#E26D62]">{item.pinyin}</span>
+                          <span className="truncate text-sm text-[#D1D5DB]">{item.meaning}</span>
+                        </div>
+                        <span className="ml-2 shrink-0 text-sm text-[#9CA3AF] tabular-nums">
+                          {item.hsk3 ? `HSK ${item.hsk3 === 7 ? '7-9' : item.hsk3}` : 'Char'}
+                        </span>
+                      </button>
+                    ))}
                   </div>
-                  <div className="mt-1 text-xs text-slate-500">Animated Hanzi</div>
-                </div>
-                <div>
-                  <div className="font-mono text-2xl font-semibold text-[#0F172A] tabular-nums">
-                    8
-                  </div>
-                  <div className="mt-1 text-xs text-slate-500">Textbook Tracks</div>
-                </div>
-                <div>
-                  <div className="font-mono text-2xl font-semibold text-[#0F172A] tabular-nums">
-                    405
-                  </div>
-                  <div className="mt-1 text-xs text-slate-500">Pinyin Syllables</div>
-                </div>
+                )}
               </div>
             </div>
 
-            {/* Right 5 Columns: Single Dominant Focal Anchor — Dark Slate Interactive HSK Band Studio */}
-            <div className="flex flex-col justify-between rounded-2xl bg-[#0F172A] p-6 text-white lg:col-span-5">
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <div>
-                    <div className="text-xs font-medium text-[#2DD4BF]">
-                      Live HSK Band Preview
-                    </div>
-                    <div className="mt-0.5 text-sm text-slate-300">
-                      {activeSample.tier} · {activeSample.wordsCount.toLocaleString()} words
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => onOpenHskLevel(previewBand)}
-                    className="inline-flex items-center gap-1 text-xs font-medium text-slate-300 hover:text-[#2DD4BF] whitespace-nowrap cursor-pointer"
-                  >
-                    Full List <ArrowUpRight className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-
-                {/* Interactive HSK 1–7–9 Band Switcher */}
+            {/* Interactive Workbench Interior (3 clean architectural columns separated by hairlines) */}
+            <div className="grid grid-cols-1 divide-y divide-[#232931] lg:grid-cols-12 lg:divide-x lg:divide-y-0">
+              {/* Left 4 cols: Interactive Stroke Canvas + Animate/Trace segmented toggle */}
+              <div className="flex flex-col items-center justify-center p-6 sm:p-8 lg:col-span-4">
+                <HanziCanvas
+                  ref={previewCanvasRef}
+                  char={activeSample.char}
+                  size={184}
+                  mode={canvasMode}
+                  gridStyle="mizige"
+                  showOutline
+                  highlightRadical
+                  autoAnimate={canvasMode === 'animate'}
+                  testId="hero-hanzi-canvas"
+                />
                 <div
                   role="tablist"
-                  aria-label="Preview HSK level"
-                  className="mt-4 grid grid-cols-7 gap-1 rounded-xl bg-slate-800/80 p-1"
+                  aria-label="Character canvas mode"
+                  className="mt-4 grid w-[184px] grid-cols-2 border border-[#2C333D] bg-[#161B21]"
                 >
-                  {[1, 2, 3, 4, 5, 6, 7].map((lvl) => {
-                    const active = previewBand === lvl;
-                    return (
-                      <button
-                        key={lvl}
-                        type="button"
-                        role="tab"
-                        aria-selected={active}
-                        onClick={() => {
-                          setPreviewBand(lvl);
-                          setCanvasMode('animate');
-                        }}
-                        className={`rounded-lg py-1.5 font-mono text-xs font-medium tabular-nums cursor-pointer transition-colors ${
-                          active
-                            ? 'bg-[#0F766E] text-white'
-                            : 'text-slate-400 hover:bg-slate-700/60 hover:text-white'
-                        }`}
-                      >
-                        {lvl === 7 ? '7–9' : lvl}
-                      </button>
-                    );
-                  })}
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={canvasMode === 'animate'}
+                    onClick={() => {
+                      setCanvasMode('animate');
+                      setTimeout(() => previewCanvasRef.current?.animate(), 30);
+                    }}
+                    className={`inline-flex items-center justify-center gap-1.5 py-2 text-sm font-medium cursor-pointer ${
+                      canvasMode === 'animate'
+                        ? 'bg-[#B83227] text-white'
+                        : 'text-[#D1D5DB] hover:bg-[#222830]'
+                    }`}
+                  >
+                    <Play className="h-3.5 w-3.5" /> Animate
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={canvasMode === 'quiz'}
+                    onClick={() => setCanvasMode('quiz')}
+                    className={`inline-flex items-center justify-center gap-1.5 py-2 text-sm font-medium cursor-pointer ${
+                      canvasMode === 'quiz'
+                        ? 'bg-white text-[#101418]'
+                        : 'text-[#D1D5DB] hover:bg-[#222830]'
+                    }`}
+                  >
+                    <PenLine className="h-3.5 w-3.5" /> Trace
+                  </button>
                 </div>
+              </div>
 
-                {/* Featured Band Word + Interactive Character Tile */}
-                <div className="mt-5 flex flex-col gap-5 sm:flex-row sm:items-center">
-                  <div className="flex shrink-0 flex-col items-center">
-                    <HanziCanvas
-                      ref={previewCanvasRef}
-                      char={activeSample.char}
-                      size={164}
-                      mode={canvasMode}
-                      gridStyle="mizige"
-                      showOutline
-                      highlightRadical
-                      autoAnimate={canvasMode === 'animate'}
-                      testId="hero-hanzi-canvas"
-                    />
-                    <div className="mt-2.5 grid w-[164px] grid-cols-2 gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setCanvasMode('animate');
-                          setTimeout(() => previewCanvasRef.current?.animate(), 30);
-                        }}
-                        className={`inline-flex items-center justify-center gap-1 rounded-lg py-1.5 text-[11px] font-medium cursor-pointer transition-colors ${
-                          canvasMode === 'animate'
-                            ? 'bg-[#0F766E] text-white'
-                            : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-                        }`}
-                      >
-                        <Play className="h-3 w-3" /> Animate
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setCanvasMode('quiz')}
-                        className={`inline-flex items-center justify-center gap-1 rounded-lg py-1.5 text-[11px] font-medium cursor-pointer transition-colors ${
-                          canvasMode === 'quiz'
-                            ? 'bg-white text-[#0F172A]'
-                            : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-                        }`}
-                      >
-                        <PenLine className="h-3 w-3" /> Trace
-                      </button>
+              {/* Center 5 cols: Featured Word, Meaning, Example Sentence & Actions */}
+              <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
+                <div>
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <p className="text-sm text-[#9CA3AF] tabular-nums">
+                        {activeSample.tier} · {activeSample.wordsCount.toLocaleString()} words
+                      </p>
+                      <div className="mt-2 flex items-baseline gap-3">
+                        <span className="font-hanzi text-4xl font-semibold text-white">
+                          {activeSample.word}
+                        </span>
+                        <span className="text-base font-medium text-[#E26D62]">
+                          {activeSample.pinyin}
+                        </span>
+                      </div>
+                      <p className="mt-2 text-base text-[#D1D5DB]">{activeSample.meaning}</p>
                     </div>
+                    <button
+                      type="button"
+                      onClick={() => void speakMandarin(activeSample.word)}
+                      aria-label={`Pronounce ${activeSample.word}`}
+                      className="inline-flex h-10 w-10 shrink-0 items-center justify-center border border-[#2C333D] bg-[#161B21] text-white hover:border-[#B83227] hover:bg-[#B83227] cursor-pointer"
+                    >
+                      <Volume2 className="h-4 w-4" />
+                    </button>
                   </div>
 
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="font-hanzi text-3xl font-semibold text-white">
-                        {activeSample.word}
-                      </div>
+                  <div className="mt-6 border-t border-[#232931] pt-5">
+                    <div className="flex items-start justify-between gap-3">
+                      <p className="font-hanzi text-lg leading-relaxed text-white">
+                        {activeSample.sampleSentence}
+                      </p>
                       <button
                         type="button"
-                        onClick={() => void speakMandarin(activeSample.word)}
-                        aria-label={`Pronounce ${activeSample.word}`}
-                        className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-800 text-slate-200 hover:bg-[#0F766E] hover:text-white cursor-pointer transition-colors"
+                        onClick={() => void speakMandarin(activeSample.sampleSentence)}
+                        aria-label="Play example sentence audio"
+                        className="mt-1 shrink-0 text-[#9CA3AF] hover:text-[#E26D62] cursor-pointer"
                       >
                         <Volume2 className="h-4 w-4" />
                       </button>
                     </div>
-                    <div className="mt-1 font-mono text-xs text-[#2DD4BF]">
-                      {activeSample.pinyin}
-                    </div>
-                    <p className="mt-1.5 text-sm text-slate-300">{activeSample.meaning}</p>
-
-                    <div className="mt-4 border-t border-slate-800 pt-3">
-                      <div className="flex items-start justify-between gap-2">
-                        <p className="font-hanzi text-sm text-white">
-                          {activeSample.sampleSentence}
-                        </p>
-                        <button
-                          type="button"
-                          onClick={() => void speakMandarin(activeSample.sampleSentence)}
-                          aria-label="Play example sentence audio"
-                          className="shrink-0 text-slate-400 hover:text-[#2DD4BF] cursor-pointer"
-                        >
-                          <Volume2 className="h-3.5 w-3.5" />
-                        </button>
-                      </div>
-                      <p className="mt-1 text-xs leading-relaxed text-slate-400">
-                        {activeSample.sampleTranslation}
-                      </p>
-                    </div>
+                    <p className="mt-1.5 text-sm leading-relaxed text-[#9CA3AF]">
+                      {activeSample.sampleTranslation}
+                    </p>
                   </div>
                 </div>
 
-                {/* 3-Word Band Vocabulary Quick Sampler */}
-                <div className="mt-5 grid grid-cols-3 gap-2 border-t border-slate-800 pt-4">
-                  {activeSample.bandWords.map((item) => (
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#232931] pt-4 text-sm">
+                  <span className="text-[#9CA3AF] tabular-nums">
+                    {savedCount} saved · {srsReviewedCount} SRS tracked
+                  </span>
+                  <div className="flex items-center gap-5">
                     <button
-                      key={item.word}
                       type="button"
-                      onClick={() => void speakMandarin(item.word)}
-                      className="rounded-xl border border-slate-800 bg-slate-800/50 px-3 py-2.5 text-left transition-colors hover:border-[#0F766E] hover:bg-slate-800 cursor-pointer"
+                      onClick={() => onOpenChar(activeSample.char)}
+                      className="font-medium text-[#D1D5DB] hover:text-white cursor-pointer"
                     >
-                      <div className="flex items-baseline justify-between gap-1">
-                        <span className="font-hanzi text-base font-medium text-white">
-                          {item.word}
-                        </span>
-                        <Volume2 className="h-3 w-3 shrink-0 text-slate-500" aria-hidden="true" />
-                      </div>
-                      <div className="mt-0.5 font-mono text-[10px] text-[#2DD4BF]">
-                        {item.pinyin}
-                      </div>
-                      <div className="truncate text-[11px] text-slate-400">{item.meaning}</div>
+                      Inspect {activeSample.char}
                     </button>
-                  ))}
+                    <button
+                      type="button"
+                      onClick={() => onStartPracticeWithChars(activeSample.word)}
+                      className="font-semibold text-[#E26D62] hover:text-white cursor-pointer"
+                    >
+                      Practice band →
+                    </button>
+                  </div>
                 </div>
               </div>
 
-              {/* Bottom Real Local Progress + Direct Action */}
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-4">
-                <div className="font-mono text-[11px] text-slate-400 tabular-nums">
-                  {savedCount} Vault saved · {srsReviewedCount} SRS tracked
+              {/* Right 3 cols: Band Vocabulary Audio Sampler */}
+              <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-3">
+                <div>
+                  <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#232931]">
+                    <span className="text-sm font-semibold text-white">
+                      {activeSample.label} sample words
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => onOpenHskLevel(previewBand)}
+                      className="inline-flex items-center gap-1 text-sm text-[#9CA3AF] hover:text-white cursor-pointer"
+                    >
+                      All <ArrowUpRight className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+
+                  <div className="divide-y divide-[#232931]">
+                    {activeSample.bandWords.map((item) => (
+                      <button
+                        key={item.word}
+                        type="button"
+                        onClick={() => void speakMandarin(item.word)}
+                        className="flex w-full items-center justify-between gap-3 py-3.5 text-left hover:text-[#E26D62] cursor-pointer"
+                      >
+                        <div className="min-w-0">
+                          <div className="flex items-baseline gap-2.5">
+                            <span className="font-hanzi text-lg font-medium text-white">
+                              {item.word}
+                            </span>
+                            <span className="text-sm text-[#E26D62]">{item.pinyin}</span>
+                          </div>
+                          <p className="mt-0.5 truncate text-sm text-[#9CA3AF]">{item.meaning}</p>
+                        </div>
+                        <Volume2 className="h-4 w-4 shrink-0 text-[#9CA3AF]" aria-hidden="true" />
+                      </button>
+                    ))}
+                  </div>
                 </div>
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => onOpenChar(activeSample.char)}
-                    className="rounded-lg border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-slate-500 hover:text-white cursor-pointer"
-                  >
-                    Inspect {activeSample.char}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onStartPracticeWithChars(activeSample.word)}
-                    className="rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-[#0F172A] hover:bg-[#2DD4BF] cursor-pointer"
-                  >
-                    Practice Band
-                  </button>
-                </div>
+
+                <button
+                  type="button"
+                  onClick={() => onOpenHskLevel(previewBand)}
+                  className="mt-4 flex items-center justify-between border-t border-[#232931] pt-4 text-sm font-semibold text-white hover:text-[#E26D62] cursor-pointer"
+                >
+                  <span>Browse full {activeSample.label} list</span>
+                  <ArrowRight className="h-4 w-4" />
+                </button>
               </div>
             </div>
           </div>
@@ -651,441 +670,442 @@ export function HomeView({
       </section>
 
       {/* ============================================================
-          SECTION 2: OFFICIAL HSK 3.0 PROFICIENCY ROADMAP
+          SECTION 2: OFFICIAL HSK 3.0 PROFICIENCY LEDGER (WHITE GALLERY BAND)
          ============================================================ */}
-      <section className="mx-auto max-w-[1320px] px-4 py-14 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <div>
-            <p className="text-xs font-medium text-[#0F766E]">
-              Official Implemented Standard · 11,000 Graded Entries
-            </p>
-            <h2 className="mt-1.5 font-editorial text-2xl font-bold text-[#0F172A] sm:text-3xl">
-              HSK 3.0 Proficiency Roadmap
+      <section className="border-b border-[#DCE0DD] bg-white">
+        <div className="mx-auto max-w-[1320px] px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <h2 className="font-editorial text-[28px] leading-tight font-bold text-[#101418]">
+              Climb every HSK 3.0 band at your own pace
             </h2>
-          </div>
-          <div className="flex flex-wrap items-center gap-5">
-            <button
-              type="button"
-              onClick={() => onNavigate('mock-tests', 'hsk-1')}
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F766E] hover:text-[#115E59] whitespace-nowrap cursor-pointer"
-            >
-              40 HSK 3.0 Mock Tests <ArrowRight className="h-4 w-4" />
-            </button>
             <button
               type="button"
               onClick={() => onNavigate('curriculum', 'hsk')}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-[#0F172A] whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#B83227] hover:text-[#96261D] whitespace-nowrap cursor-pointer"
             >
               Browse complete lexicon <ArrowRight className="h-4 w-4" />
             </button>
           </div>
-        </div>
 
-        <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {HSK_LEVEL_SUMMARIES.map((lvl) => {
-            const pct = HSK_HERO_SAMPLES[lvl.level]?.cumulativePct ?? 20;
-            return (
-              <button
-                key={lvl.level}
-                type="button"
-                onClick={() => onOpenHskLevel(lvl.level)}
-                className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 text-left transition-all hover:border-[#0F766E] hover:shadow-sm cursor-pointer"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 text-xs">
-                    <span className="text-slate-500">{lvl.band}</span>
-                    <span className="font-mono font-semibold text-[#0F766E] tabular-nums">
-                      {lvl.entries3.toLocaleString()} words
-                    </span>
-                  </div>
-
-                  <div className="mt-3 font-editorial text-xl font-bold text-[#0F172A] group-hover:text-[#0F766E]">
-                    {lvl.title}
-                  </div>
-
-                  <p className="mt-1.5 font-mono text-[11px] text-slate-500 tabular-nums">
-                    {lvl.chars3.toLocaleString()} single chars · HSK 2.0:{' '}
-                    {lvl.words2 ? `${lvl.words2.toLocaleString()} words` : 'Band 7–9 only'}
-                  </p>
-                </div>
-
-                <div className="mt-5">
-                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
-                    <div
-                      className="h-full rounded-full bg-[#0F766E] transition-all group-hover:bg-[#0D9488]"
-                      style={{ width: `${pct}%` }}
-                    />
-                  </div>
-                </div>
-              </button>
-            );
-          })}
-
-          {/* 8th Card: Passage HSK Diagnostic Tool */}
-          <button
-            type="button"
-            onClick={() => onNavigate('worksheets', 'hsk-checker')}
-            className="group flex flex-col justify-between rounded-xl bg-[#0F172A] p-5 text-left text-white transition-colors hover:bg-[#1E293B] cursor-pointer"
-          >
-            <div>
-              <div className="flex items-center justify-between text-xs">
-                <span className="text-[#2DD4BF]">Text Diagnostic</span>
-                <ArrowUpRight className="h-4 w-4 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#2DD4BF]" />
-              </div>
-              <div className="mt-3 font-editorial text-xl font-bold text-white">
-                HSK Level Checker
-              </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
-                Paste any Chinese article or dialogue to classify every character by HSK 3.0 or 2.0
-                band.
-              </p>
-            </div>
-            <div className="mt-5 font-mono text-[11px] font-medium text-[#2DD4BF]">
-              Analyze passage →
-            </div>
-          </button>
-        </div>
-      </section>
-
-      {/* ============================================================
-          SECTION 3: FOUR INTEGRATED LEARNING WORKSPACES
-         ============================================================ */}
-      <section className="border-y border-slate-200 bg-white">
-        <div className="mx-auto max-w-[1320px] px-4 py-14 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="text-xs font-medium text-[#0F766E]">Unified Learning Environment</p>
-            <h2 className="mt-1.5 font-editorial text-2xl font-bold text-[#0F172A] sm:text-3xl">
-              One platform for recall, phonetics, writing, and print
-            </h2>
-          </div>
-
-          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
-            {WORKSPACE_MODULES.map((mod) => {
-              const Icon = mod.icon;
+          <div className="mt-10 grid grid-cols-1 border-t border-l border-[#DCE0DD] sm:grid-cols-2 lg:grid-cols-4">
+            {HSK_LEVEL_SUMMARIES.map((lvl) => {
+              const pct = HSK_HERO_SAMPLES[lvl.level]?.cumulativePct ?? 20;
               return (
-                <div
-                  key={mod.title}
-                  className="flex flex-col justify-between rounded-xl border border-slate-200 bg-[#F8FAFC] p-6"
+                <button
+                  key={lvl.level}
+                  type="button"
+                  onClick={() => onOpenHskLevel(lvl.level)}
+                  className="group flex flex-col justify-between border-r border-b border-[#DCE0DD] bg-white p-6 text-left hover:bg-[#F4F5F4] cursor-pointer"
                 >
                   <div>
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-medium text-slate-500">{mod.category}</span>
-                      <Icon className="h-4 w-4 text-[#0F766E]" aria-hidden="true" />
+                    <div className="flex items-baseline justify-between gap-2 text-sm">
+                      <span className="text-[#4B5563]">{lvl.band}</span>
+                      <span className="font-semibold text-[#B83227] tabular-nums">
+                        {lvl.entries3.toLocaleString()} words
+                      </span>
                     </div>
-                    <h3 className="mt-3 font-editorial text-base font-bold text-[#0F172A]">
-                      {mod.title}
+
+                    <h3 className="mt-3 font-editorial text-base font-bold text-[#101418] group-hover:text-[#B83227]">
+                      {lvl.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                      {mod.description}
+
+                    <p className="mt-2 text-sm text-[#4B5563] tabular-nums">
+                      {lvl.chars3.toLocaleString()} characters · HSK 2.0:{' '}
+                      {lvl.words2 ? `${lvl.words2.toLocaleString()} words` : 'Band 7-9 only'}
                     </p>
                   </div>
 
-                  <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-slate-200 pt-4">
-                    <button
-                      type="button"
-                      onClick={() => onNavigate(mod.primaryView, mod.primarySubTab)}
-                      className="text-xs font-semibold text-[#0F766E] hover:text-[#115E59] cursor-pointer"
-                    >
-                      {mod.primaryLabel} →
-                    </button>
-                    <span className="text-slate-300" aria-hidden="true">
-                      ·
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => onNavigate(mod.secondaryView, mod.secondarySubTab)}
-                      className="text-xs font-medium text-slate-600 hover:text-[#0F172A] cursor-pointer"
-                    >
-                      {mod.secondaryLabel}
-                    </button>
+                  <div className="mt-6 h-[2px] w-full bg-[#ECEEEB]">
+                    <div
+                      className="h-full bg-[#101418] group-hover:bg-[#B83227]"
+                      style={{ width: `${pct}%` }}
+                    />
                   </div>
-                </div>
+                </button>
               );
             })}
-          </div>
-        </div>
-      </section>
 
-      {/* ============================================================
-          SECTION 4: 8 TEXTBOOK COMPANION CURRICULA
-         ============================================================ */}
-      <section className="mx-auto max-w-[1320px] px-4 py-14 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <div>
-            <p className="text-xs font-medium text-[#0F766E]">
-              University &amp; Exam Companion Tracks
-            </p>
-            <h2 className="mt-1.5 font-editorial text-2xl font-bold text-[#0F172A] sm:text-3xl">
-              8 Structured Textbook Curricula
-            </h2>
-          </div>
-          <button
-            type="button"
-            onClick={() => onNavigate('curriculum', 'courses')}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F766E] hover:text-[#115E59] whitespace-nowrap cursor-pointer"
-          >
-            View all courses &amp; lessons <ArrowRight className="h-4 w-4" />
-          </button>
-        </div>
-
-        <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {TEXTBOOK_SERIES.map((course, idx) => (
+            {/* 8th Cell: Passage Level Checker in contrasting Sumi Ink */}
             <button
-              key={course.id}
               type="button"
-              onClick={() => onOpenCourse(course.id)}
-              className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 text-left transition-all hover:border-[#0F766E] hover:shadow-sm cursor-pointer"
+              onClick={() => onNavigate('worksheets', 'hsk-checker')}
+              className="group flex flex-col justify-between border-r border-b border-[#101418] bg-[#101418] p-6 text-left text-white hover:bg-[#1B2128] cursor-pointer"
             >
               <div>
-                <div className="flex items-baseline justify-between gap-2 text-xs text-slate-500">
-                  <span className="font-mono tabular-nums">
-                    {String(idx + 1).padStart(2, '0')} · {course.edition}
-                  </span>
-                  <span className="font-hanzi text-slate-600">{course.chineseTitle}</span>
+                <div className="flex items-center justify-between text-sm text-[#E26D62]">
+                  <span>Passage diagnostic</span>
+                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </div>
-                <h3 className="mt-2.5 font-editorial text-base font-bold text-[#0F172A] group-hover:text-[#0F766E]">
-                  {course.title}
+                <h3 className="mt-3 font-editorial text-base font-bold text-white">
+                  HSK level checker
                 </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-                  {course.description}
+                <p className="mt-2 text-sm leading-relaxed text-[#D1D5DB]">
+                  Paste any Chinese passage to classify every character by HSK 3.0 or 2.0 band.
                 </p>
               </div>
-              <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 font-mono text-[11px] text-slate-500">
-                <span>{course.volumes}</span>
-                <ArrowRight className="h-3.5 w-3.5 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-[#0F766E]" />
-              </div>
+              <span className="mt-6 text-sm font-semibold text-white group-hover:text-[#E26D62]">
+                Analyze a passage →
+              </span>
             </button>
-          ))}
+          </div>
         </div>
       </section>
 
       {/* ============================================================
-          SECTION 5: MODERN STUDY DESK & READING LOUNGE (2-COL EDITORIAL SPLIT)
+          SECTION 3: ASYMMETRIC INTERACTIVE STUDIO SHOWCASE (LIMESTONE BAND)
          ============================================================ */}
-      <section className="mx-auto max-w-[1320px] px-4 pb-14 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          {/* Card 1: Printable Worksheets & Stroke Order Reference */}
-          <div className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white">
-            <div className="relative aspect-[16/9] w-full bg-slate-100">
+      <section className="border-b border-[#DCE0DD] bg-[#F4F5F4]">
+        <div className="mx-auto max-w-[1320px] px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+          <h2 className="max-w-2xl font-editorial text-[28px] leading-tight font-bold text-[#101418]">
+            Practice speaking, grammar, and recall in one studio
+          </h2>
+
+          <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+            {/* Left 5 cols: Hairline Vertical Tab Selector */}
+            <div
+              role="tablist"
+              aria-label="Zixing study studios"
+              className="flex flex-col self-start divide-y divide-[#DCE0DD] border-y border-[#DCE0DD] lg:col-span-5"
+            >
+              {STUDIO_HIGHLIGHTS.map((studio) => {
+                const active = studio.id === activeStudio.id;
+                return (
+                  <button
+                    key={studio.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setActiveStudioId(studio.id)}
+                    className={`flex items-center justify-between gap-4 py-5 text-left cursor-pointer ${
+                      active
+                        ? 'border-l-2 border-[#B83227] pl-4 text-[#101418]'
+                        : 'pl-0 text-[#4B5563] hover:text-[#101418]'
+                    }`}
+                  >
+                    <div>
+                      <div
+                        className={`text-base ${
+                          active ? 'font-bold text-[#101418]' : 'font-medium text-[#4B5563]'
+                        }`}
+                      >
+                        {studio.label}
+                      </div>
+                      <p className="mt-1 text-sm text-[#4B5563]">{studio.specimenNote}</p>
+                    </div>
+                    <span
+                      className={`font-hanzi text-2xl shrink-0 ${
+                        active ? 'text-[#B83227]' : 'text-[#9CA3AF]'
+                      }`}
+                      aria-hidden="true"
+                    >
+                      {studio.specimenHanzi}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Right 7 cols: Active Studio Editorial Stage */}
+            <div
+              role="tabpanel"
+              className="flex flex-col justify-between border border-[#DCE0DD] bg-white p-7 sm:p-10 lg:col-span-7"
+            >
+              <div>
+                <div className="flex items-start justify-between gap-6 border-b border-[#ECEEEB] pb-6">
+                  <div>
+                    <h3 className="font-editorial text-[28px] leading-snug font-bold text-[#101418]">
+                      {activeStudio.headline}
+                    </h3>
+                    <p className="mt-3 max-w-[60ch] text-base leading-relaxed text-[#4B5563]">
+                      {activeStudio.summary}
+                    </p>
+                  </div>
+                  <div className="hidden shrink-0 text-right sm:block">
+                    <div className="font-hanzi text-4xl font-semibold text-[#B83227]">
+                      {activeStudio.specimenHanzi}
+                    </div>
+                    <div className="mt-1 text-sm text-[#4B5563]">{activeStudio.specimenPinyin}</div>
+                  </div>
+                </div>
+
+                <ul className="mt-6 space-y-3 text-base leading-relaxed text-[#101418]">
+                  {activeStudio.points.map((pt) => (
+                    <li key={pt} className="flex items-start gap-3">
+                      <span
+                        className="mt-2.5 h-1.5 w-1.5 shrink-0 bg-[#B83227]"
+                        aria-hidden="true"
+                      />
+                      <span className="max-w-[62ch]">{pt}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="mt-8 pt-6 border-t border-[#ECEEEB]">
+                <button
+                  type="button"
+                  onClick={() => onNavigate(activeStudio.view, activeStudio.subTab)}
+                  className="inline-flex items-center gap-2 rounded-sm bg-[#101418] px-5 py-3 text-sm font-semibold text-white hover:bg-[#B83227] cursor-pointer"
+                >
+                  {activeStudio.ctaLabel} <ArrowRight className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================
+          SECTION 4: ART-DIRECTED EDITORIAL SPREADS (SHEETS & POETRY)
+         ============================================================ */}
+      <section className="border-b border-[#DCE0DD] bg-white">
+        <div className="mx-auto max-w-[1320px] px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+          {/* Spread 1: Printable Calligraphy Sheets */}
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+            <div className="aspect-[16/9] w-full overflow-hidden bg-[#ECEEEB] lg:col-span-7">
               {!imgErrors.desk ? (
                 <img
-                  src={STUDY_DESK_IMG}
-                  alt="Modern language study desk with Chinese practice notebook, tablet, matte pen, and celadon teacup"
+                  src={CALLIGRAPHY_DESK_IMG}
+                  alt="Cool limestone study desk with Chinese character grid sheet, black pen, and red cinnabar seal"
                   referrerPolicy="no-referrer"
                   onError={() => setImgErrors((p) => ({ ...p, desk: true }))}
                   className="h-full w-full object-cover"
                 />
               ) : (
-                <div className="flex h-full items-center justify-center bg-slate-100 font-hanzi text-5xl text-slate-300">
+                <div className="flex h-full items-center justify-center font-hanzi text-5xl text-[#9CA3AF]">
                   练习本
                 </div>
               )}
             </div>
-            <div className="flex flex-1 flex-col justify-between p-6 sm:p-8">
-              <div>
-                <p className="text-xs font-medium text-[#0F766E]">
-                  Offline Study · A4 &amp; US Letter
-                </p>
-                <h3 className="mt-1.5 font-editorial text-2xl font-bold text-[#0F172A]">
-                  Printable Worksheets &amp; Writing Fundamentals
-                </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
-                  Print clean practice sheets for up to 1,000 characters with step-by-step headers,
-                  download blank Mi Zi Ge or Tian Zi Ge paper, or review the 8 core stroke order
-                  rules.
-                </p>
-              </div>
-              <div className="mt-6 flex flex-wrap items-center gap-3">
+
+            <div className="lg:col-span-5">
+              <h2 className="font-editorial text-[28px] leading-tight font-bold text-[#101418]">
+                Practice offline on crisp calligraphy sheets
+              </h2>
+              <p className="mt-4 max-w-[58ch] text-base leading-relaxed text-[#4B5563]">
+                Generate watermark-free A4 or US Letter writing sheets for up to 1,000 characters
+                with stroke-order headers, or print blank Mi Zi Ge and Tian Zi Ge practice paper.
+              </p>
+              <div className="mt-7 flex flex-wrap items-center gap-6">
                 <button
                   type="button"
                   onClick={() => onGenerateWorksheetWithChars('学习汉语中国朋友写字')}
-                  className="rounded-lg bg-[#0F172A] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#0F766E] cursor-pointer transition-colors"
+                  className="inline-flex items-center gap-2 rounded-sm bg-[#101418] px-5 py-3 text-sm font-semibold text-white hover:bg-[#B83227] cursor-pointer"
                 >
-                  Open Worksheet Generator
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('worksheets', 'blank-paper')}
-                  className="rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-[#0F172A] hover:bg-slate-50 cursor-pointer transition-colors"
-                >
-                  Blank Paper
+                  Open worksheet generator <ArrowRight className="h-4 w-4" />
                 </button>
                 <button
                   type="button"
                   onClick={() => setShowStrokeGuide((prev) => !prev)}
-                  className="text-xs font-semibold text-[#0F766E] hover:underline cursor-pointer"
+                  className="text-sm font-semibold text-[#B83227] hover:underline cursor-pointer"
                 >
-                  {showStrokeGuide ? 'Hide 8 Stroke Rules' : 'Quick 8 Stroke Rules'}
+                  {showStrokeGuide ? 'Hide stroke rules' : 'View 8 stroke order rules'}
                 </button>
               </div>
             </div>
           </div>
 
-          {/* Card 2: Tang Poetry Anthology & Reading Practice */}
-          <div className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white">
-            <div className="relative aspect-[16/9] w-full bg-slate-100">
+          {/* On-demand 8 Stroke Order Rules Hairline Reference */}
+          {showStrokeGuide && (
+            <div className="mt-10 border-t border-[#DCE0DD] pt-8">
+              <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                <div>
+                  <h3 className="font-editorial text-base font-bold text-[#101418]">
+                    Eight core stroke order rules and six basic strokes
+                  </h3>
+                  <p className="mt-1 text-sm text-[#4B5563]">
+                    Select any specimen to animate its stroke order in the dictionary.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => onStartPracticeWithChars('二川十人月国小犬')}
+                  className="text-sm font-semibold text-[#B83227] hover:underline whitespace-nowrap cursor-pointer"
+                >
+                  Drill all eight specimens →
+                </button>
+              </div>
+
+              <div className="mt-6 grid grid-cols-1 border-t border-l border-[#DCE0DD] sm:grid-cols-2 lg:grid-cols-4">
+                {STROKE_RULES.map((rule) => (
+                  <button
+                    key={rule.index}
+                    type="button"
+                    onClick={() => onOpenChar(rule.char)}
+                    className="flex items-center justify-between gap-3 border-r border-b border-[#DCE0DD] bg-[#F4F5F4] p-4 text-left hover:bg-white cursor-pointer"
+                  >
+                    <div className="min-w-0">
+                      <div className="text-sm font-semibold text-[#101418]">{rule.title}</div>
+                      <div className="mt-0.5 text-sm text-[#4B5563]">
+                        {rule.chineseName} · {rule.pinyin}
+                      </div>
+                    </div>
+                    <span className="font-hanzi text-3xl font-medium text-[#B83227] shrink-0">
+                      {rule.char}
+                    </span>
+                  </button>
+                ))}
+              </div>
+
+              <div className="mt-4 grid grid-cols-2 border-t border-l border-[#DCE0DD] sm:grid-cols-3 lg:grid-cols-6">
+                {BASIC_STROKES.map((st) => (
+                  <button
+                    key={st.name}
+                    type="button"
+                    onClick={() => onOpenChar(st.exampleChar)}
+                    className="border-r border-b border-[#DCE0DD] bg-white px-4 py-3 text-left hover:bg-[#F4F5F4] cursor-pointer"
+                  >
+                    <div className="flex items-baseline justify-between">
+                      <span className="font-hanzi text-lg font-medium text-[#101418]">
+                        {st.chinese}
+                      </span>
+                      <span className="text-sm text-[#4B5563]">{st.pinyin}</span>
+                    </div>
+                    <div className="mt-1 text-sm text-[#4B5563]">{st.name}</div>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Spread 2: Tang Poetry & Reading Gallery (Reversed Editorial Split) */}
+          <div className="mt-16 grid grid-cols-1 items-center gap-10 border-t border-[#DCE0DD] pt-16 lg:grid-cols-12 lg:gap-14">
+            <div className="order-2 lg:order-1 lg:col-span-5">
+              <h2 className="font-editorial text-[28px] leading-tight font-bold text-[#101418]">
+                Read classic Tang poetry with native audio
+              </h2>
+              <p className="mt-4 max-w-[58ch] text-base leading-relaxed text-[#4B5563]">
+                Explore 16 classic Tang poems with Pinyin annotations and native Mandarin
+                recitations, alongside 700 graded stories scaled from HSK 1 through Band 7-9.
+              </p>
+              <div className="mt-7 flex flex-wrap items-center gap-6">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('curriculum', 'poetry')}
+                  className="inline-flex items-center gap-2 rounded-sm bg-[#101418] px-5 py-3 text-sm font-semibold text-white hover:bg-[#B83227] cursor-pointer"
+                >
+                  Browse poetry library <ArrowRight className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('curriculum', 'reading')}
+                  className="text-sm font-semibold text-[#4B5563] hover:text-[#101418] cursor-pointer"
+                >
+                  Graded readings →
+                </button>
+              </div>
+            </div>
+
+            <div className="order-1 aspect-[16/9] w-full overflow-hidden bg-[#ECEEEB] lg:order-2 lg:col-span-7">
               {!imgErrors.lounge ? (
                 <img
-                  src={READING_LOUNGE_IMG}
-                  alt="Sunlit modern architectural reading library with timber desks and quiet bookshelves"
+                  src={READING_GALLERY_IMG}
+                  alt="Sunlit East Asian stone architectural reading hall with dark timber shelves and open poetry book"
                   referrerPolicy="no-referrer"
                   onError={() => setImgErrors((p) => ({ ...p, lounge: true }))}
                   className="h-full w-full object-cover"
                 />
               ) : (
-                <div className="flex h-full items-center justify-center bg-slate-100 font-hanzi text-5xl text-slate-300">
+                <div className="flex h-full items-center justify-center font-hanzi text-5xl text-[#9CA3AF]">
                   唐诗
                 </div>
               )}
             </div>
-            <div className="flex flex-1 flex-col justify-between p-6 sm:p-8">
-              <div>
-                <p className="text-xs font-medium text-[#0F766E]">
-                  Reading &amp; Cultural Fluency · 16 Classic Poems
-                </p>
-                <h3 className="mt-1.5 font-editorial text-2xl font-bold text-[#0F172A]">
-                  Tang Poetry Library &amp; Passage Practice
-                </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
-                  Read classic Tang poems with ruby pinyin annotations, listen to native Mandarin
-                  recitations, practice full passages character by character, and explore Chinese
-                  zodiac and name tools.
-                </p>
-              </div>
-              <div className="mt-6 flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('curriculum', 'poetry')}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F766E] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#115E59] cursor-pointer transition-colors"
-                >
-                  <BookOpen className="h-3.5 w-3.5" /> Browse Poetry Library
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('practice', 'sentence')}
-                  className="rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-[#0F172A] hover:bg-slate-50 cursor-pointer transition-colors"
-                >
-                  Passage Writing
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('worksheets', 'culture')}
-                  className="text-xs font-semibold text-slate-600 hover:text-[#0F172A] cursor-pointer"
-                >
-                  Zodiac &amp; Names
-                </button>
-              </div>
-            </div>
           </div>
         </div>
-
-        {/* Expandable Compact 8 Stroke Rules Reference Panel (on demand) */}
-        {showStrokeGuide && (
-          <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
-            <div className="flex flex-col justify-between gap-3 border-b border-slate-200 pb-5 sm:flex-row sm:items-center">
-              <div>
-                <h3 className="font-editorial text-lg font-bold text-[#0F172A]">
-                  Quick Reference: 8 Core Stroke Order Rules &amp; 6 Primitives
-                </h3>
-                <p className="mt-1 text-xs text-slate-500">
-                  Click any specimen to inspect its animated stroke sequence in the dictionary.
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => onStartPracticeWithChars('二川十人月国小犬')}
-                className="rounded-lg bg-[#0F766E] px-4 py-2 text-xs font-semibold text-white hover:bg-[#115E59] whitespace-nowrap cursor-pointer"
-              >
-                Drill All 8 Specimens
-              </button>
-            </div>
-
-            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {STROKE_RULES.map((rule) => (
-                <button
-                  key={rule.index}
-                  type="button"
-                  onClick={() => onOpenChar(rule.char)}
-                  className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-[#F8FAFC] p-4 text-left hover:border-[#0F766E] hover:bg-white cursor-pointer transition-colors"
-                >
-                  <div className="min-w-0">
-                    <div className="font-mono text-[11px] text-slate-400">
-                      {rule.index} · {rule.chineseName}
-                    </div>
-                    <div className="mt-1 text-sm font-semibold text-[#0F172A]">{rule.title}</div>
-                    <div className="mt-0.5 font-mono text-[11px] text-[#0F766E]">
-                      {rule.pinyin} · {rule.meaning}
-                    </div>
-                  </div>
-                  <span className="font-hanzi text-3xl font-medium text-[#0F172A] shrink-0">
-                    {rule.char}
-                  </span>
-                </button>
-              ))}
-            </div>
-
-            <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
-              {BASIC_STROKES.map((st) => (
-                <button
-                  key={st.name}
-                  type="button"
-                  onClick={() => onOpenChar(st.exampleChar)}
-                  className="rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-left hover:border-[#0F766E] cursor-pointer"
-                >
-                  <div className="flex items-baseline justify-between">
-                    <span className="font-hanzi text-lg font-medium text-[#0F172A]">
-                      {st.chinese}
-                    </span>
-                    <span className="font-mono text-[10px] text-slate-400">{st.pinyin}</span>
-                  </div>
-                  <div className="mt-1 text-xs font-medium text-slate-700">{st.name}</div>
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
       </section>
 
       {/* ============================================================
-          SECTION 6: PLATFORM FAQ
+          SECTION 5: UNIVERSITY TEXTBOOK COMPANION INDEX (LIMESTONE BAND)
          ============================================================ */}
-      <section className="mx-auto max-w-[1320px] px-4 pb-16 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-8 rounded-2xl border border-slate-200 bg-white p-6 sm:p-10 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <p className="text-xs font-medium text-[#0F766E]">Platform Guide</p>
-            <h2 className="mt-1.5 font-editorial text-2xl font-bold text-[#0F172A]">
-              Frequently Asked Questions
+      <section className="border-b border-[#DCE0DD] bg-[#F4F5F4]">
+        <div className="mx-auto max-w-[1320px] px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <h2 className="font-editorial text-[28px] leading-tight font-bold text-[#101418]">
+              Study alongside your university textbook
             </h2>
-            <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
-              How Zixing structures official HSK 3.0 vocabulary, textbook lessons, audio
-              pronunciation, and local SRS progress.
-            </p>
+            <button
+              type="button"
+              onClick={() => onNavigate('curriculum', 'courses')}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#B83227] hover:text-[#96261D] whitespace-nowrap cursor-pointer"
+            >
+              View all textbook courses <ArrowRight className="h-4 w-4" />
+            </button>
           </div>
 
-          <div className="divide-y divide-slate-200 lg:col-span-8">
-            {FAQ_ITEMS.map((item, idx) => {
-              const isOpen = openFaq === idx;
-              return (
-                <div key={item.q} className="first:pt-0">
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="flex w-full items-center justify-between gap-4 py-4 text-left cursor-pointer"
-                  >
-                    <span className="text-sm font-semibold text-[#0F172A]">{item.q}</span>
-                    <ChevronDown
-                      className={`h-4 w-4 shrink-0 text-slate-400 transition-transform ${
-                        isOpen ? 'rotate-180 text-[#0F766E]' : ''
-                      }`}
-                    />
-                  </button>
-                  {isOpen && (
-                    <p className="pb-4 text-sm leading-relaxed text-slate-600">{item.a}</p>
-                  )}
+          <div className="mt-10 grid grid-cols-1 border-t border-l border-[#DCE0DD] bg-white md:grid-cols-2 lg:grid-cols-4">
+            {TEXTBOOK_SERIES.map((course) => (
+              <button
+                key={course.id}
+                type="button"
+                onClick={() => onOpenCourse(course.id)}
+                className="group flex flex-col justify-between border-r border-b border-[#DCE0DD] p-6 text-left hover:bg-[#F4F5F4] cursor-pointer"
+              >
+                <div>
+                  <div className="flex items-baseline justify-between gap-2 text-sm text-[#4B5563]">
+                    <span>{course.edition}</span>
+                    <span className="font-hanzi text-[#101418]">{course.chineseTitle}</span>
+                  </div>
+                  <h3 className="mt-3 font-editorial text-base font-bold text-[#101418] group-hover:text-[#B83227]">
+                    {course.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#4B5563]">
+                    {course.description}
+                  </p>
                 </div>
-              );
-            })}
+                <div className="mt-5 flex items-center justify-between border-t border-[#ECEEEB] pt-4 text-sm text-[#4B5563]">
+                  <span>{course.volumes}</span>
+                  <ArrowRight className="h-4 w-4 text-[#9CA3AF] transition-transform group-hover:translate-x-0.5 group-hover:text-[#B83227]" />
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================
+          SECTION 6: FREQUENTLY ASKED QUESTIONS (OPEN EDITORIAL SPLIT)
+         ============================================================ */}
+      <section className="bg-white">
+        <div className="mx-auto max-w-[1320px] px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <h2 className="font-editorial text-[28px] leading-tight font-bold text-[#101418]">
+                Common questions about studying with Zixing
+              </h2>
+              <p className="mt-3 max-w-[42ch] text-base leading-relaxed text-[#4B5563]">
+                How official HSK 3.0 vocabulary, textbook lessons, native audio, and local spaced
+                repetition work together.
+              </p>
+            </div>
+
+            <div className="divide-y divide-[#DCE0DD] border-y border-[#DCE0DD] lg:col-span-8">
+              {FAQ_ITEMS.map((item, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <div key={item.q}>
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      onClick={() => setOpenFaq(isOpen ? null : idx)}
+                      className="flex w-full items-center justify-between gap-4 py-5 text-left cursor-pointer"
+                    >
+                      <span className="text-base font-semibold text-[#101418]">{item.q}</span>
+                      <ChevronDown
+                        className={`h-4 w-4 shrink-0 text-[#4B5563] transition-transform ${
+                          isOpen ? 'rotate-180 text-[#B83227]' : ''
+                        }`}
+                      />
+                    </button>
+                    {isOpen && (
+                      <p className="max-w-[65ch] pb-5 text-base leading-relaxed text-[#4B5563]">
+                        {item.a}
+                      </p>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>

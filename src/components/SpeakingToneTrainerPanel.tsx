@@ -76,12 +76,12 @@ function ToneContourSvg({ tone, size = 'md' }: { tone: ToneNumber; size?: 'sm' |
       <line x1="4" y1="16" x2="44" y2="16" stroke="#E2E8F0" strokeWidth="1" strokeDasharray="2 2" />
       <line x1="4" y1="26" x2="44" y2="26" stroke="#E2E8F0" strokeWidth="1" />
       {info.isDot ? (
-        <circle cx="24" cy="17" r="3.5" fill="#0F766E" />
+        <circle cx="24" cy="17" r="3.5" fill="#B83227" />
       ) : (
         <path
           d={info.path}
           fill="none"
-          stroke="#0F766E"
+          stroke="#B83227"
           strokeWidth="2.8"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -245,7 +245,7 @@ export function SpeakingToneTrainerPanel({ onOpenChar }: SpeakingToneTrainerPane
         const barH = Math.max(4, val * (height - 8));
         const x = i * (barWidth + gap);
         const y = (height - barH) / 2;
-        ctx.fillStyle = val > 0.45 ? '#0F766E' : '#94A3B8';
+        ctx.fillStyle = val > 0.45 ? '#B83227' : '#94A3B8';
         ctx.fillRect(x, y, barWidth, barH);
       }
 
@@ -415,9 +415,9 @@ export function SpeakingToneTrainerPanel({ onOpenChar }: SpeakingToneTrainerPane
       : null;
 
   return (
-    <div className="bg-white text-[#0F172A]">
+    <div className="bg-white text-[#101418]">
       {/* Top Sub-Mode Switcher & Live Stats */}
-      <div className="flex flex-col justify-between gap-4 border-b border-slate-200 bg-[#F8FAFC] px-6 py-4 sm:flex-row sm:items-center sm:px-8">
+      <div className="flex flex-col justify-between gap-4 border-b border-slate-200 bg-[#F4F5F4] px-6 py-4 sm:flex-row sm:items-center sm:px-8">
         <div
           role="tablist"
           aria-label="Speaking & Tone Trainer modes"
@@ -445,8 +445,8 @@ export function SpeakingToneTrainerPanel({ onOpenChar }: SpeakingToneTrainerPane
                 }}
                 className={`rounded-lg px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                   active
-                    ? 'bg-[#0F172A] text-white'
-                    : 'border border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-[#0F172A]'
+                    ? 'bg-[#101418] text-white'
+                    : 'border border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-[#101418]'
                 }`}
               >
                 {tab.label}
@@ -458,13 +458,13 @@ export function SpeakingToneTrainerPanel({ onOpenChar }: SpeakingToneTrainerPane
         <div className="flex items-center gap-5 font-mono text-xs text-slate-600 tabular-nums">
           <span>
             Speech Avg:{' '}
-            <strong className="text-[#0F766E]">
+            <strong className="text-[#B83227]">
               {avgSessionScore !== null ? `${avgSessionScore}%` : '—'}
             </strong>
           </span>
           <span>
             Tone Quiz:{' '}
-            <strong className="text-[#0F172A]">
+            <strong className="text-[#101418]">
               {quizCorrectCount}/{quizTotalCount}
             </strong>
           </span>
@@ -493,7 +493,7 @@ export function SpeakingToneTrainerPanel({ onOpenChar }: SpeakingToneTrainerPane
                     }}
                     className={`rounded-md px-2.5 py-1 text-xs font-medium cursor-pointer transition-colors ${
                       hskFilter === lvl
-                        ? 'bg-[#0F766E] text-white'
+                        ? 'bg-[#B83227] text-white'
                         : 'border border-slate-200 bg-white text-slate-600 hover:border-slate-400'
                     }`}
                   >
@@ -515,8 +515,8 @@ export function SpeakingToneTrainerPanel({ onOpenChar }: SpeakingToneTrainerPane
             </div>
 
             {/* Target Sentence Card */}
-            <div className="mt-5 rounded-xl border border-slate-200 bg-[#F8FAFC] p-5 sm:p-6">
-              <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-[#0F766E]">
+            <div className="mt-5 rounded-xl border border-slate-200 bg-[#F4F5F4] p-5 sm:p-6">
+              <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-[#B83227]">
                 <span>
                   HSK {activePrompt.hskLevel} · {activePrompt.category}
                 </span>
@@ -534,12 +534,12 @@ export function SpeakingToneTrainerPanel({ onOpenChar }: SpeakingToneTrainerPane
                     <button
                       type="button"
                       onClick={() => void speakMandarin(activePrompt.promptQuestion!, 0.9)}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#0F766E] hover:underline cursor-pointer"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#B83227] hover:underline cursor-pointer"
                     >
                       <Volume2 className="h-3.5 w-3.5" /> Hear Question
                     </button>
                   </div>
-                  <p className="mt-1 font-hanzi text-base font-medium text-[#0F172A]">
+                  <p className="mt-1 font-hanzi text-base font-medium text-[#101418]">
                     {activePrompt.promptQuestion}
                   </p>
                   {showPinyin && activePrompt.promptQuestionPinyin && (
@@ -553,12 +553,12 @@ export function SpeakingToneTrainerPanel({ onOpenChar }: SpeakingToneTrainerPane
               <div className="mt-4">
                 <p
                   data-testid="speaking-target-text"
-                  className="font-hanzi text-2xl leading-relaxed font-medium text-[#0F172A] sm:text-3xl"
+                  className="font-hanzi text-2xl leading-relaxed font-medium text-[#101418] sm:text-3xl"
                 >
                   {activePrompt.targetText}
                 </p>
                 {showPinyin && (
-                  <p className="mt-2 font-mono text-sm leading-relaxed text-[#0F766E]">
+                  <p className="mt-2 font-mono text-sm leading-relaxed text-[#B83227]">
                     {activePrompt.pinyin}
                   </p>
                 )}
@@ -573,14 +573,14 @@ export function SpeakingToneTrainerPanel({ onOpenChar }: SpeakingToneTrainerPane
                 <button
                   type="button"
                   onClick={() => void speakMandarin(activePrompt.targetText, 0.95)}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F172A] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0F766E] cursor-pointer transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#101418] px-4 py-2 text-xs font-semibold text-white hover:bg-[#B83227] cursor-pointer transition-colors"
                 >
                   <Volume2 className="h-3.5 w-3.5" /> Listen Native
                 </button>
                 <button
                   type="button"
                   onClick={() => void speakMandarin(activePrompt.targetText, 0.7)}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-[#0F172A] hover:border-[#0F766E] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-[#101418] hover:border-[#B83227] cursor-pointer"
                 >
                   Slow 0.7×
                 </button>
@@ -591,7 +591,7 @@ export function SpeakingToneTrainerPanel({ onOpenChar }: SpeakingToneTrainerPane
             <div className="mt-5 rounded-xl border border-slate-200 bg-white p-5">
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                 <div>
-                  <h3 className="font-editorial text-sm font-bold text-[#0F172A]">
+                  <h3 className="font-editorial text-sm font-bold text-[#101418]">
                     Microphone Practice &amp; Tone Alignment
                   </h3>
                   <p className="mt-0.5 text-xs text-slate-500">
@@ -609,7 +609,7 @@ export function SpeakingToneTrainerPanel({ onOpenChar }: SpeakingToneTrainerPane
                     className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                       isRecording
                         ? 'bg-rose-600 text-white hover:bg-rose-700'
-                        : 'bg-[#0F766E] text-white hover:bg-[#115E59]'
+                        : 'bg-[#B83227] text-white hover:bg-[#96261D]'
                     }`}
                   >
                     {isRecording ? (
@@ -632,9 +632,9 @@ export function SpeakingToneTrainerPanel({ onOpenChar }: SpeakingToneTrainerPane
                           void playbackAudioRef.current.play();
                         }
                       }}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs font-semibold text-[#0F172A] hover:border-[#0F766E] cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs font-semibold text-[#101418] hover:border-[#B83227] cursor-pointer"
                     >
-                      <Play className="h-3.5 w-3.5 text-[#0F766E]" /> Play My Voice
+                      <Play className="h-3.5 w-3.5 text-[#B83227]" /> Play My Voice
                     </button>
                   )}
                 </div>
@@ -645,7 +645,7 @@ export function SpeakingToneTrainerPanel({ onOpenChar }: SpeakingToneTrainerPane
               )}
 
               {/* Live Audio Energy Bar Canvas */}
-              <div className="mt-4 flex items-center justify-between gap-4 rounded-lg border border-slate-200 bg-[#F8FAFC] px-4 py-2.5">
+              <div className="mt-4 flex items-center justify-between gap-4 rounded-lg border border-slate-200 bg-[#F4F5F4] px-4 py-2.5">
                 <canvas
                   ref={waveCanvasRef}
                   width={360}
@@ -680,14 +680,14 @@ export function SpeakingToneTrainerPanel({ onOpenChar }: SpeakingToneTrainerPane
                     value={spokenTranscript}
                     onChange={(e) => setSpokenTranscript(e.target.value)}
                     placeholder="Speak into microphone or paste/type Mandarin here..."
-                    className="flex-1 rounded-lg border border-slate-300 bg-white px-3.5 py-2 font-hanzi text-sm text-[#0F172A] focus:border-[#0F766E] focus:outline-none"
+                    className="flex-1 rounded-lg border border-slate-300 bg-white px-3.5 py-2 font-hanzi text-sm text-[#101418] focus:border-[#B83227] focus:outline-none"
                   />
                   <button
                     type="button"
                     data-testid="evaluate-speech-btn"
                     disabled={!spokenTranscript.trim()}
                     onClick={() => runEvaluation(spokenTranscript)}
-                    className="rounded-lg bg-[#0F172A] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0F766E] disabled:cursor-not-allowed disabled:bg-slate-300 cursor-pointer whitespace-nowrap"
+                    className="rounded-lg bg-[#101418] px-4 py-2 text-xs font-semibold text-white hover:bg-[#B83227] disabled:cursor-not-allowed disabled:bg-slate-300 cursor-pointer whitespace-nowrap"
                   >
                     Check Tone Diff
                   </button>
@@ -698,24 +698,24 @@ export function SpeakingToneTrainerPanel({ onOpenChar }: SpeakingToneTrainerPane
               {evaluation && (
                 <div
                   data-testid="speech-evaluation-card"
-                  className="mt-5 rounded-xl border border-slate-200 bg-[#F8FAFC] p-5"
+                  className="mt-5 rounded-xl border border-slate-200 bg-[#F4F5F4] p-5"
                 >
                   <div className="grid grid-cols-3 gap-4 border-b border-slate-200 pb-4">
                     <div>
                       <div className="text-[11px] text-slate-500">Overall Score</div>
-                      <div className="mt-0.5 font-mono text-2xl font-bold text-[#0F766E] tabular-nums">
+                      <div className="mt-0.5 font-mono text-2xl font-bold text-[#B83227] tabular-nums">
                         {evaluation.overallScore}%
                       </div>
                     </div>
                     <div>
                       <div className="text-[11px] text-slate-500">Tone Accuracy</div>
-                      <div className="mt-0.5 font-mono text-2xl font-bold text-[#0F172A] tabular-nums">
+                      <div className="mt-0.5 font-mono text-2xl font-bold text-[#101418] tabular-nums">
                         {evaluation.toneAccuracyPct}%
                       </div>
                     </div>
                     <div>
                       <div className="text-[11px] text-slate-500">Tone Slips / Missed</div>
-                      <div className="mt-0.5 font-mono text-lg font-bold text-[#0F172A] tabular-nums">
+                      <div className="mt-0.5 font-mono text-lg font-bold text-[#101418] tabular-nums">
                         {evaluation.toneMismatchCount} / {evaluation.missedCount}
                       </div>
                     </div>
@@ -744,7 +744,7 @@ export function SpeakingToneTrainerPanel({ onOpenChar }: SpeakingToneTrainerPane
                               ? `Target: ${tok.targetPinyin}, Heard: ${tok.spokenPinyin}`
                               : `Inspect ${tok.targetChar} in dictionary`
                           }
-                          className={`flex flex-col items-center rounded-lg border px-2.5 py-1.5 cursor-pointer transition-colors hover:border-[#0F172A] ${cls}`}
+                          className={`flex flex-col items-center rounded-lg border px-2.5 py-1.5 cursor-pointer transition-colors hover:border-[#101418] ${cls}`}
                         >
                           <span className="font-hanzi text-lg font-medium">{tok.targetChar}</span>
                           <span className="font-mono text-[10px]">{tok.targetPinyin}</span>
@@ -766,14 +766,14 @@ export function SpeakingToneTrainerPanel({ onOpenChar }: SpeakingToneTrainerPane
               <button
                 type="button"
                 onClick={() => handleSelectPrompt(promptIndex - 1)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-[#0F172A] hover:bg-slate-50 cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-[#101418] hover:bg-slate-50 cursor-pointer"
               >
                 <ChevronLeft className="h-4 w-4" /> Previous Prompt
               </button>
               <button
                 type="button"
                 onClick={() => handleSelectPrompt(promptIndex + 1)}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F172A] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0F766E] cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#101418] px-4 py-2 text-xs font-semibold text-white hover:bg-[#B83227] cursor-pointer"
               >
                 Next Prompt <ChevronRight className="h-4 w-4" />
               </button>
@@ -781,8 +781,8 @@ export function SpeakingToneTrainerPanel({ onOpenChar }: SpeakingToneTrainerPane
           </div>
 
           {/* Right Prompt Queue Rail (4 cols) */}
-          <aside className="bg-[#F8FAFC] p-5 sm:p-6 lg:col-span-4">
-            <h3 className="font-editorial text-sm font-bold text-[#0F172A]">
+          <aside className="bg-[#F4F5F4] p-5 sm:p-6 lg:col-span-4">
+            <h3 className="font-editorial text-sm font-bold text-[#101418]">
               Shadowing &amp; HSKK Queue ({filteredPrompts.length})
             </h3>
             <p className="mt-1 text-xs text-slate-500">
@@ -798,12 +798,12 @@ export function SpeakingToneTrainerPanel({ onOpenChar }: SpeakingToneTrainerPane
                     onClick={() => handleSelectPrompt(idx)}
                     className={`w-full rounded-xl border p-3.5 text-left transition-colors cursor-pointer ${
                       active
-                        ? 'border-[#0F172A] bg-[#0F172A] text-white'
-                        : 'border-slate-200 bg-white text-[#0F172A] hover:border-[#0F766E]'
+                        ? 'border-[#101418] bg-[#101418] text-white'
+                        : 'border-slate-200 bg-white text-[#101418] hover:border-[#B83227]'
                     }`}
                   >
                     <div className="flex items-center justify-between font-mono text-[10px]">
-                      <span className={active ? 'text-[#2DD4BF]' : 'text-[#0F766E]'}>
+                      <span className={active ? 'text-[#E26D62]' : 'text-[#B83227]'}>
                         HSK {p.hskLevel} · {p.category}
                       </span>
                       <span className={active ? 'text-slate-400' : 'text-slate-400'}>
@@ -827,10 +827,10 @@ export function SpeakingToneTrainerPanel({ onOpenChar }: SpeakingToneTrainerPane
       {subMode === 'tone-pairs' && (
         <div className="space-y-8 p-6 sm:p-8">
           {/* Interactive Blind Tone Ear-Quiz */}
-          <div className="rounded-xl border border-slate-200 bg-[#0F172A] p-6 text-white">
+          <div className="rounded-xl border border-slate-200 bg-[#101418] p-6 text-white">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
               <div>
-                <p className="font-mono text-xs text-[#2DD4BF]">
+                <p className="font-mono text-xs text-[#E26D62]">
                   ACTIVE EAR TRAINING · STREAK {quizStreak}
                 </p>
                 <h2 className="mt-1 font-editorial text-xl font-bold">
@@ -845,7 +845,7 @@ export function SpeakingToneTrainerPanel({ onOpenChar }: SpeakingToneTrainerPane
                     setQuizChoice(null);
                   }}
                   className={`rounded-md px-3 py-1.5 text-xs font-semibold cursor-pointer ${
-                    quizKind === 'minimal' ? 'bg-[#0F766E] text-white' : 'text-slate-300 hover:text-white'
+                    quizKind === 'minimal' ? 'bg-[#B83227] text-white' : 'text-slate-300 hover:text-white'
                   }`}
                 >
                   Minimal Pairs (16)
@@ -857,7 +857,7 @@ export function SpeakingToneTrainerPanel({ onOpenChar }: SpeakingToneTrainerPane
                     setQuizChoice(null);
                   }}
                   className={`rounded-md px-3 py-1.5 text-xs font-semibold cursor-pointer ${
-                    quizKind === 'matrix' ? 'bg-[#0F766E] text-white' : 'text-slate-300 hover:text-white'
+                    quizKind === 'matrix' ? 'bg-[#B83227] text-white' : 'text-slate-300 hover:text-white'
                   }`}
                 >
                   20 Tone Patterns
@@ -870,7 +870,7 @@ export function SpeakingToneTrainerPanel({ onOpenChar }: SpeakingToneTrainerPane
                 type="button"
                 data-testid="ear-quiz-play-btn"
                 onClick={handlePlayEarQuizAudio}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#0F766E] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#14B8A6] hover:text-[#0F172A] cursor-pointer transition-colors"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#B83227] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#14B8A6] hover:text-[#101418] cursor-pointer transition-colors"
               >
                 <Headphones className="h-4 w-4" /> Play Mystery Audio
               </button>
@@ -899,12 +899,12 @@ export function SpeakingToneTrainerPanel({ onOpenChar }: SpeakingToneTrainerPane
                           ? 'border-emerald-400 bg-emerald-950/60 text-white'
                           : isWrong
                             ? 'border-rose-400 bg-rose-950/60 text-white'
-                            : 'border-slate-700 bg-slate-800/70 text-white hover:border-[#2DD4BF]'
+                            : 'border-slate-700 bg-slate-800/70 text-white hover:border-[#E26D62]'
                       }`}
                     >
                       <div>
                         <div className="font-hanzi text-2xl font-medium">{item.word}</div>
-                        <div className="mt-0.5 font-mono text-xs text-[#2DD4BF]">{item.pinyin}</div>
+                        <div className="mt-0.5 font-mono text-xs text-[#E26D62]">{item.pinyin}</div>
                         <div className="mt-0.5 text-xs text-slate-300">{item.meaning}</div>
                       </div>
                       {isCorrect && <CheckCircle2 className="h-5 w-5 text-emerald-400 shrink-0" />}
@@ -928,7 +928,7 @@ export function SpeakingToneTrainerPanel({ onOpenChar }: SpeakingToneTrainerPane
                           ? 'border-emerald-400 bg-emerald-950/60 text-white'
                           : isWrong
                             ? 'border-rose-400 bg-rose-950/60 text-white'
-                            : 'border-slate-700 bg-slate-800/70 text-white hover:border-[#2DD4BF]'
+                            : 'border-slate-700 bg-slate-800/70 text-white hover:border-[#E26D62]'
                       }`}
                     >
                       <span>Tone {opt}</span>
@@ -950,7 +950,7 @@ export function SpeakingToneTrainerPanel({ onOpenChar }: SpeakingToneTrainerPane
                 <button
                   type="button"
                   onClick={handleNextEarQuiz}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-[#0F172A] hover:bg-[#2DD4BF] cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-[#101418] hover:bg-[#E26D62] cursor-pointer whitespace-nowrap"
                 >
                   Next Ear Challenge <ChevronRight className="h-3.5 w-3.5" />
                 </button>
@@ -962,7 +962,7 @@ export function SpeakingToneTrainerPanel({ onOpenChar }: SpeakingToneTrainerPane
           <div>
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <div>
-                <h3 className="font-editorial text-lg font-bold text-[#0F172A]">
+                <h3 className="font-editorial text-lg font-bold text-[#101418]">
                   All 20 Mandarin Two-Syllable Tone Combinations
                 </h3>
                 <p className="mt-0.5 text-xs text-slate-500">
@@ -978,20 +978,20 @@ export function SpeakingToneTrainerPanel({ onOpenChar }: SpeakingToneTrainerPane
                   key={item.id}
                   type="button"
                   onClick={() => void speakMandarin(item.word, 0.85)}
-                  className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-[#F8FAFC] p-3.5 text-left transition-colors hover:border-[#0F766E] hover:bg-white cursor-pointer"
+                  className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-[#F4F5F4] p-3.5 text-left transition-colors hover:border-[#B83227] hover:bg-white cursor-pointer"
                 >
                   <div className="flex items-center justify-between gap-1">
-                    <span className="font-mono text-[11px] font-semibold text-[#0F766E] tabular-nums">
+                    <span className="font-mono text-[11px] font-semibold text-[#B83227] tabular-nums">
                       {item.patternLabel}
                     </span>
-                    <Volume2 className="h-3.5 w-3.5 text-slate-400 group-hover:text-[#0F766E]" />
+                    <Volume2 className="h-3.5 w-3.5 text-slate-400 group-hover:text-[#B83227]" />
                   </div>
                   <div className="mt-2 flex items-center gap-1">
                     <ToneContourSvg tone={item.tones[0]} size="sm" />
                     <ToneContourSvg tone={item.tones[1]} size="sm" />
                   </div>
                   <div className="mt-2">
-                    <div className="font-hanzi text-lg font-medium text-[#0F172A]">{item.word}</div>
+                    <div className="font-hanzi text-lg font-medium text-[#101418]">{item.word}</div>
                     <div className="font-mono text-[11px] text-slate-600">{item.pinyin}</div>
                     <div className="truncate text-[11px] text-slate-500">{item.meaning}</div>
                   </div>
@@ -1002,7 +1002,7 @@ export function SpeakingToneTrainerPanel({ onOpenChar }: SpeakingToneTrainerPane
 
           {/* 16 High-Confusion Minimal Pairs Reference */}
           <div>
-            <h3 className="font-editorial text-lg font-bold text-[#0F172A]">
+            <h3 className="font-editorial text-lg font-bold text-[#101418]">
               16 High-Confusion Tone &amp; Sound Minimal Pairs
             </h3>
             <p className="mt-0.5 text-xs text-slate-500">
@@ -1015,7 +1015,7 @@ export function SpeakingToneTrainerPanel({ onOpenChar }: SpeakingToneTrainerPane
                   className="rounded-xl border border-slate-200 bg-white p-4"
                 >
                   <div className="flex items-center justify-between font-mono text-[11px] text-slate-500">
-                    <span className="font-semibold text-[#0F766E]">{pair.focus}</span>
+                    <span className="font-semibold text-[#B83227]">{pair.focus}</span>
                     <span>HSK {pair.hskLevel}</span>
                   </div>
                   <div className="mt-3 grid grid-cols-2 gap-2.5">
@@ -1024,15 +1024,15 @@ export function SpeakingToneTrainerPanel({ onOpenChar }: SpeakingToneTrainerPane
                         key={side.word}
                         type="button"
                         onClick={() => void speakMandarin(side.word, 0.85)}
-                        className="rounded-lg border border-slate-200 bg-[#F8FAFC] p-3 text-left transition-colors hover:border-[#0F766E] hover:bg-white cursor-pointer"
+                        className="rounded-lg border border-slate-200 bg-[#F4F5F4] p-3 text-left transition-colors hover:border-[#B83227] hover:bg-white cursor-pointer"
                       >
                         <div className="flex items-center justify-between">
-                          <span className="font-hanzi text-xl font-medium text-[#0F172A]">
+                          <span className="font-hanzi text-xl font-medium text-[#101418]">
                             {side.word}
                           </span>
-                          <Volume2 className="h-3.5 w-3.5 text-[#0F766E]" />
+                          <Volume2 className="h-3.5 w-3.5 text-[#B83227]" />
                         </div>
-                        <div className="mt-0.5 font-mono text-xs text-[#0F766E]">{side.pinyin}</div>
+                        <div className="mt-0.5 font-mono text-xs text-[#B83227]">{side.pinyin}</div>
                         <div className="text-xs text-slate-600">{side.meaning}</div>
                       </button>
                     ))}
@@ -1051,8 +1051,8 @@ export function SpeakingToneTrainerPanel({ onOpenChar }: SpeakingToneTrainerPane
       {subMode === 'sandhi' && (
         <div className="space-y-6 p-6 sm:p-8">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs text-[#0F766E]">MANDATORY SPOKEN TONE SHIFTS</p>
-            <h2 className="mt-1 font-editorial text-xl font-bold text-[#0F172A]">
+            <p className="font-mono text-xs text-[#B83227]">MANDATORY SPOKEN TONE SHIFTS</p>
+            <h2 className="mt-1 font-editorial text-xl font-bold text-[#101418]">
               Essential Mandarin Tone Sandhi Rules (变调)
             </h2>
             <p className="mt-1.5 text-sm text-slate-600">
@@ -1065,13 +1065,13 @@ export function SpeakingToneTrainerPanel({ onOpenChar }: SpeakingToneTrainerPane
             {TONE_SANDHI_RULES.map((rule) => (
               <div
                 key={rule.id}
-                className="rounded-xl border border-slate-200 bg-[#F8FAFC] p-5 sm:p-6"
+                className="rounded-xl border border-slate-200 bg-[#F4F5F4] p-5 sm:p-6"
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="font-editorial text-base font-bold text-[#0F172A]">
+                  <h3 className="font-editorial text-base font-bold text-[#101418]">
                     {rule.title}
                   </h3>
-                  <span className="font-hanzi text-sm text-[#0F766E]">{rule.chineseTitle}</span>
+                  <span className="font-hanzi text-sm text-[#B83227]">{rule.chineseTitle}</span>
                 </div>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">{rule.ruleSummary}</p>
 
@@ -1081,18 +1081,18 @@ export function SpeakingToneTrainerPanel({ onOpenChar }: SpeakingToneTrainerPane
                       key={ex.word}
                       type="button"
                       onClick={() => void speakMandarin(ex.word, 0.85)}
-                      className="rounded-lg border border-slate-200 bg-white p-3.5 text-left transition-colors hover:border-[#0F766E] cursor-pointer"
+                      className="rounded-lg border border-slate-200 bg-white p-3.5 text-left transition-colors hover:border-[#B83227] cursor-pointer"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="font-hanzi text-xl font-medium text-[#0F172A]">
+                        <span className="font-hanzi text-xl font-medium text-[#101418]">
                           {ex.word}
                         </span>
-                        <Volume2 className="h-3.5 w-3.5 text-[#0F766E]" />
+                        <Volume2 className="h-3.5 w-3.5 text-[#B83227]" />
                       </div>
                       <div className="mt-1.5 font-mono text-[11px] text-slate-400">
                         Written: {ex.writtenPinyin}
                       </div>
-                      <div className="font-mono text-xs font-semibold text-[#0F766E]">
+                      <div className="font-mono text-xs font-semibold text-[#B83227]">
                         Spoken: {ex.spokenPinyin}
                       </div>
                       <div className="mt-1 text-xs text-slate-600">{ex.meaning}</div>
@@ -1107,7 +1107,7 @@ export function SpeakingToneTrainerPanel({ onOpenChar }: SpeakingToneTrainerPane
             <button
               type="button"
               onClick={() => setSubMode('shadowing')}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F766E] px-4 py-2 text-xs font-semibold text-white hover:bg-[#115E59] cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#B83227] px-4 py-2 text-xs font-semibold text-white hover:bg-[#96261D] cursor-pointer"
             >
               <RotateCcw className="h-3.5 w-3.5" /> Practice in Microphone Shadowing
             </button>

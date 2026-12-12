@@ -322,31 +322,30 @@ export function DictionaryView({
   };
 
   return (
-    <div className="w-full bg-white text-[#0F172A]">
-      {/* Modern Platform Workspace Header */}
-      <div className="border-b border-slate-200 bg-white px-6 py-7 sm:px-8">
-        <p className="text-xs font-medium text-[#0F766E]">
-          Mandarin Dictionary ·{' '}
-          {fullVocab ? `${fullVocab.length.toLocaleString()} Words` : '11,189 Words'} ·{' '}
-          {fullDict ? `${Object.keys(fullDict).length.toLocaleString()} Characters` : '9,574 Characters'} · Simplified &amp; Traditional
-        </p>
-        <h1 className="mt-1.5 font-editorial text-2xl font-bold text-[#0F172A] sm:text-3xl">
-          Word &amp; Character Dictionary, Radicals &amp; Pinyin Lab
+    <div className="w-full bg-white text-[#101418]">
+      {/* Workspace Header */}
+      <div className="border-b border-[#DCE0DD] bg-white px-6 py-7 sm:px-8">
+        <h1 className="font-editorial text-[28px] font-bold text-[#101418] sm:text-3xl">
+          Word and character dictionary
         </h1>
+        <p className="mt-1.5 text-sm text-[#4B5563] tabular-nums">
+          {fullVocab ? `${fullVocab.length.toLocaleString()} words` : '11,189 words'} ·{' '}
+          {fullDict ? `${Object.keys(fullDict).length.toLocaleString()} characters` : '9,574 characters'} · Simplified and Traditional
+        </p>
       </div>
 
-      {/* Sleek Segmented Workspace Sub-Tab Bar */}
+      {/* Architectural Sub-Tab Bar */}
       <div
         role="tablist"
         aria-label="Dictionary sections"
-        className="flex items-center gap-1.5 overflow-x-auto border-b border-slate-200 bg-slate-50 px-6 py-2.5 sm:px-8"
+        className="flex items-center gap-1 overflow-x-auto border-b border-[#DCE0DD] bg-[#F4F5F4] px-6 sm:px-8"
       >
         {(
           [
-            { id: 'lookup', label: 'Word & Character Lookup' },
+            { id: 'lookup', label: 'Word & character lookup' },
             { id: 'radicals', label: 'Radicals (293)' },
-            { id: 'compare', label: 'Character Compare' },
-            { id: 'pinyin-chart', label: 'Pinyin Chart' },
+            { id: 'compare', label: 'Character compare' },
+            { id: 'pinyin-chart', label: 'Pinyin chart' },
             { id: 'traditional', label: '简 ↔ 繁 Traditional' },
           ] as { id: DictionarySubTab; label: string }[]
         ).map((tab) => (
@@ -356,10 +355,10 @@ export function DictionaryView({
             type="button"
             aria-selected={subTab === tab.id}
             onClick={() => onSubTabChange(tab.id)}
-            className={`rounded-lg px-4 py-2 text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
+            className={`relative px-4 py-3 text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
               subTab === tab.id
-                ? 'bg-[#0F766E] text-white shadow-xs'
-                : 'text-slate-600 hover:bg-white hover:text-[#0F172A]'
+                ? 'font-semibold text-[#101418] after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[2px] after:bg-[#B83227]'
+                : 'text-[#4B5563] hover:text-[#101418]'
             }`}
           >
             {tab.label}
@@ -388,14 +387,14 @@ export function DictionaryView({
                     onChange={(e) => setSearchInput(e.target.value)}
                     onKeyDown={handleSearchKeyDown}
                     placeholder="Search words or Hanzi (xihuan, 喜欢, water)..."
-                    className="w-full rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] py-2.5 pr-8 pl-9 text-sm text-[#0F172A] placeholder:text-[#64748B] focus:border-[#0F766E] focus:bg-white focus:outline-none"
+                    className="w-full rounded-lg border border-[#E2E8F0] bg-[#F4F5F4] py-2.5 pr-8 pl-9 text-sm text-[#101418] placeholder:text-[#64748B] focus:border-[#B83227] focus:bg-white focus:outline-none"
                   />
                   {searchInput && (
                     <button
                       type="button"
                       onClick={() => setSearchInput('')}
                       aria-label="Clear search"
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-0.5 text-slate-400 hover:bg-slate-100 hover:text-[#0F172A] cursor-pointer"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-0.5 text-slate-400 hover:bg-slate-100 hover:text-[#101418] cursor-pointer"
                     >
                       <X className="h-3.5 w-3.5" />
                     </button>
@@ -422,7 +421,7 @@ export function DictionaryView({
                     {/* Multi-character Word Matches (shown first whenever present) */}
                     {wordMatches.length > 0 && (
                       <div data-testid="dict-word-results">
-                        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2 font-mono text-[11px] font-semibold text-[#0F766E]">
+                        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#E2E8F0] bg-[#F4F5F4] px-4 py-2 font-mono text-[11px] font-semibold text-[#B83227]">
                           <span>Words &amp; Compounds</span>
                           <span className="tabular-nums">{wordMatches.length}</span>
                         </div>
@@ -436,7 +435,7 @@ export function DictionaryView({
                                 data-testid={`dict-word-item-${w.simplified}`}
                                 onClick={() => handleChooseWord(w)}
                                 className={`flex w-full items-center justify-between px-4 py-3 text-left transition-colors cursor-pointer ${
-                                  isWordActive ? 'bg-[#0F172A] text-white' : 'hover:bg-[#F8FAFC]'
+                                  isWordActive ? 'bg-[#101418] text-white' : 'hover:bg-[#F4F5F4]'
                                 }`}
                               >
                                 <div className="flex items-center gap-3 min-w-0">
@@ -446,7 +445,7 @@ export function DictionaryView({
                                   <div className="min-w-0">
                                     <div
                                       className={`font-mono text-xs ${
-                                        isWordActive ? 'text-[#2DD4BF]' : 'text-[#0F766E]'
+                                        isWordActive ? 'text-[#E26D62]' : 'text-[#B83227]'
                                       }`}
                                     >
                                       {w.pinyin}
@@ -485,7 +484,7 @@ export function DictionaryView({
                     {filteredList.length > 0 && (
                       <div data-testid="dict-char-results">
                         {searchInput.trim() && (
-                          <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2 font-mono text-[11px] font-semibold text-slate-600">
+                          <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#E2E8F0] bg-[#F4F5F4] px-4 py-2 font-mono text-[11px] font-semibold text-slate-600">
                             <span>Single Characters</span>
                             <span className="tabular-nums">{filteredList.length}</span>
                           </div>
@@ -503,7 +502,7 @@ export function DictionaryView({
                                   setLiveStrokeCount(null);
                                 }}
                                 className={`flex w-full items-center justify-between px-4 py-3 text-left transition-colors cursor-pointer ${
-                                  active ? 'bg-[#0F172A] text-white' : 'hover:bg-[#F8FAFC]'
+                                  active ? 'bg-[#101418] text-white' : 'hover:bg-[#F4F5F4]'
                                 }`}
                               >
                                 <div className="flex items-center gap-3.5 min-w-0">
@@ -511,7 +510,7 @@ export function DictionaryView({
                                   <div className="min-w-0">
                                     <div
                                       className={`font-mono text-xs ${
-                                        active ? 'text-[#E2E8F0]' : 'text-[#0F766E]'
+                                        active ? 'text-[#E2E8F0]' : 'text-[#B83227]'
                                       }`}
                                     >
                                       {item.pinyin}
@@ -519,7 +518,7 @@ export function DictionaryView({
                                     </div>
                                     <div
                                       className={`truncate text-xs ${
-                                        active ? 'text-[#F8FAFC]/80' : 'text-[#475569]'
+                                        active ? 'text-[#F4F5F4]/80' : 'text-[#475569]'
                                       }`}
                                     >
                                       {item.meaning}
@@ -528,7 +527,7 @@ export function DictionaryView({
                                 </div>
                                 <span
                                   className={`ml-2 shrink-0 font-mono text-[11px] tabular-nums ${
-                                    active ? 'text-[#F8FAFC]/70' : 'text-[#64748B]'
+                                    active ? 'text-[#F4F5F4]/70' : 'text-[#64748B]'
                                   }`}
                                 >
                                   {item.hsk3 ? `HSK ${item.hsk3 === 7 ? '7–9' : item.hsk3}` : 'Live'}
@@ -550,11 +549,11 @@ export function DictionaryView({
               {activeWord && (
                 <div
                   data-testid="active-word-card"
-                  className="mb-6 rounded-xl border border-slate-200 bg-[#F8FAFC] p-5"
+                  className="mb-6 rounded-xl border border-slate-200 bg-[#F4F5F4] p-5"
                 >
                   <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
                     <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-[#0F766E]">
+                      <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-[#B83227]">
                         <span>WORD DEFINITION</span>
                         {activeWord.hsk3 && (
                           <>
@@ -573,7 +572,7 @@ export function DictionaryView({
                       </div>
 
                       <div className="mt-2 flex flex-wrap items-baseline gap-3">
-                        <h2 className="font-hanzi text-4xl font-semibold text-[#0F172A]">
+                        <h2 className="font-hanzi text-4xl font-semibold text-[#101418]">
                           {activeWord.simplified}
                         </h2>
                         {activeWord.traditional &&
@@ -582,7 +581,7 @@ export function DictionaryView({
                               ({activeWord.traditional})
                             </span>
                           )}
-                        <span className="font-mono text-base font-medium text-[#0F766E]">
+                        <span className="font-mono text-base font-medium text-[#B83227]">
                           {activeWord.pinyin}
                         </span>
                         <button
@@ -592,8 +591,8 @@ export function DictionaryView({
                           className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border cursor-pointer transition-colors ${
                             speechState.activeText === activeWord.simplified &&
                             (speechState.status === 'loading' || speechState.status === 'playing')
-                              ? 'border-[#0F766E] bg-[#0F766E] text-white'
-                              : 'border-slate-300 bg-white text-[#0F172A] hover:border-[#0F766E]'
+                              ? 'border-[#B83227] bg-[#B83227] text-white'
+                              : 'border-slate-300 bg-white text-[#101418] hover:border-[#B83227]'
                           }`}
                         >
                           <Volume2 className="h-3.5 w-3.5" />
@@ -602,7 +601,7 @@ export function DictionaryView({
 
                       <p
                         data-testid="active-word-meaning"
-                        className="mt-2 text-sm leading-relaxed font-medium text-[#0F172A]"
+                        className="mt-2 text-sm leading-relaxed font-medium text-[#101418]"
                       >
                         {activeWord.meaning}
                       </p>
@@ -612,14 +611,14 @@ export function DictionaryView({
                       <button
                         type="button"
                         onClick={() => onPracticeChars(activeWord.simplified)}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F766E] px-3 py-2 text-xs font-semibold text-white whitespace-nowrap hover:bg-[#115E59] cursor-pointer"
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#B83227] px-3 py-2 text-xs font-semibold text-white whitespace-nowrap hover:bg-[#96261D] cursor-pointer"
                       >
                         <PenLine className="h-3.5 w-3.5" /> Practice Word
                       </button>
                       <button
                         type="button"
                         onClick={() => onWorksheetChars(activeWord.simplified)}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-[#0F172A] whitespace-nowrap hover:border-[#0F172A] cursor-pointer"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-[#101418] whitespace-nowrap hover:border-[#101418] cursor-pointer"
                       >
                         <FileText className="h-3.5 w-3.5" /> Worksheet
                       </button>
@@ -627,7 +626,7 @@ export function DictionaryView({
                         type="button"
                         onClick={() => onSelectWord?.(null)}
                         aria-label="Close word view"
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 hover:border-slate-400 hover:text-[#0F172A] cursor-pointer"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 hover:border-slate-400 hover:text-[#101418] cursor-pointer"
                       >
                         <X className="h-3.5 w-3.5" />
                       </button>
@@ -637,7 +636,7 @@ export function DictionaryView({
                   {/* Character-by-Character Breakdown Strip */}
                   <div className="mt-4 border-t border-slate-200 pt-3.5">
                     <div className="text-[11px] font-medium text-slate-500">
-                      Click any character in <span className="font-hanzi text-[#0F172A]">{activeWord.simplified}</span> to inspect its stroke order &amp; etymology below:
+                      Click any character in <span className="font-hanzi text-[#101418]">{activeWord.simplified}</span> to inspect its stroke order &amp; etymology below:
                     </div>
                     <div className="mt-2 flex flex-wrap gap-2">
                       {activeWordCharEntries.map(({ char, info }, idx) => {
@@ -653,15 +652,15 @@ export function DictionaryView({
                             }}
                             className={`flex items-center gap-2.5 rounded-lg border px-3 py-2 text-left transition-colors cursor-pointer ${
                               isInspecting
-                                ? 'border-[#0F172A] bg-[#0F172A] text-white'
-                                : 'border-slate-200 bg-white text-[#0F172A] hover:border-[#0F766E]'
+                                ? 'border-[#101418] bg-[#101418] text-white'
+                                : 'border-slate-200 bg-white text-[#101418] hover:border-[#B83227]'
                             }`}
                           >
                             <span className="font-hanzi text-xl font-medium">{char}</span>
                             <div className="min-w-0">
                               <div
                                 className={`font-mono text-[11px] ${
-                                  isInspecting ? 'text-[#2DD4BF]' : 'text-[#0F766E]'
+                                  isInspecting ? 'text-[#E26D62]' : 'text-[#B83227]'
                                 }`}
                               >
                                 {info?.pinyin ?? ''}
@@ -686,12 +685,12 @@ export function DictionaryView({
               <div className="flex flex-col justify-between gap-4 border-b border-[#E2E8F0] pb-6 sm:flex-row sm:items-start">
                 <div>
                   <div className="flex items-baseline gap-4">
-                    <h2 className="font-hanzi text-5xl font-normal text-[#0F172A]">
+                    <h2 className="font-hanzi text-5xl font-normal text-[#101418]">
                       {entry.char}
                     </h2>
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-mono text-lg text-[#0F766E]">{entry.pinyin}</span>
+                        <span className="font-mono text-lg text-[#B83227]">{entry.pinyin}</span>
                         <button
                           type="button"
                           onClick={() => void speakMandarin(entry.char)}
@@ -699,8 +698,8 @@ export function DictionaryView({
                           className={`inline-flex h-8 w-8 items-center justify-center border cursor-pointer transition-colors ${
                             speechState.activeText === entry.char &&
                             (speechState.status === 'loading' || speechState.status === 'playing')
-                              ? 'border-[#0F766E] bg-[#0F766E] text-white'
-                              : 'border-[#E2E8F0] text-[#0F172A] hover:border-[#0F172A]'
+                              ? 'border-[#B83227] bg-[#B83227] text-white'
+                              : 'border-[#E2E8F0] text-[#101418] hover:border-[#101418]'
                           }`}
                         >
                           {speechState.activeText === entry.char &&
@@ -718,16 +717,16 @@ export function DictionaryView({
                               onSelectChar(entry.counterpart!);
                               setLiveStrokeCount(null);
                             }}
-                            className="inline-flex items-center gap-1.5 border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-xs text-[#0F172A] hover:border-[#0F172A] cursor-pointer"
+                            className="inline-flex items-center gap-1.5 border border-[#E2E8F0] bg-[#F4F5F4] px-2.5 py-1 text-xs text-[#101418] hover:border-[#101418] cursor-pointer"
                             title="Switch between Simplified and Traditional character"
                           >
-                            <ArrowLeftRight className="h-3 w-3 text-[#0F766E]" />
+                            <ArrowLeftRight className="h-3 w-3 text-[#B83227]" />
                             <span>Variant:</span>
                             <span className="font-hanzi text-sm">{entry.counterpart}</span>
                           </button>
                         )}
                       </div>
-                      <p className="mt-1 text-sm text-[#0F172A]">{entry.meaning}</p>
+                      <p className="mt-1 text-sm text-[#101418]">{entry.meaning}</p>
                     </div>
                   </div>
                   <div className="mt-3 flex flex-wrap items-center gap-2 font-mono text-xs text-[#475569] tabular-nums">
@@ -766,8 +765,8 @@ export function DictionaryView({
                     onClick={() => onToggleSave(entry.char)}
                     className={`inline-flex items-center gap-1.5 border px-3 py-2 text-xs font-medium whitespace-nowrap cursor-pointer transition-colors ${
                       isSaved
-                        ? 'border-[#0F766E] bg-[#0F766E] text-white'
-                        : 'border-[#0F172A] bg-white text-[#0F172A] hover:bg-[#F1F5F9]'
+                        ? 'border-[#B83227] bg-[#B83227] text-white'
+                        : 'border-[#101418] bg-white text-[#101418] hover:bg-[#F1F5F9]'
                     }`}
                   >
                     {isSaved ? (
@@ -783,14 +782,14 @@ export function DictionaryView({
                   <button
                     type="button"
                     onClick={() => onPracticeChars(entry.char)}
-                    className="rounded-lg inline-flex items-center gap-1.5 bg-[#0F172A] px-3 py-2 text-xs font-medium text-white whitespace-nowrap hover:bg-[#0F766E] cursor-pointer transition-colors"
+                    className="rounded-lg inline-flex items-center gap-1.5 bg-[#101418] px-3 py-2 text-xs font-medium text-white whitespace-nowrap hover:bg-[#B83227] cursor-pointer transition-colors"
                   >
                     <PenLine className="h-3.5 w-3.5" /> Practice
                   </button>
                   <button
                     type="button"
                     onClick={() => onWorksheetChars(entry.char)}
-                    className="rounded-lg inline-flex items-center gap-1.5 border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-medium text-[#0F172A] whitespace-nowrap hover:border-[#0F172A] cursor-pointer transition-colors"
+                    className="rounded-lg inline-flex items-center gap-1.5 border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-medium text-[#101418] whitespace-nowrap hover:border-[#101418] cursor-pointer transition-colors"
                   >
                     <FileText className="h-3.5 w-3.5" /> Worksheet
                   </button>
@@ -817,14 +816,14 @@ export function DictionaryView({
                     <button
                       type="button"
                       onClick={() => canvasRef.current?.animate()}
-                      className="rounded-lg flex-1 inline-flex items-center justify-center gap-1.5 bg-[#0F172A] px-3 py-2 text-xs font-medium text-white hover:bg-[#0F766E] cursor-pointer"
+                      className="rounded-lg flex-1 inline-flex items-center justify-center gap-1.5 bg-[#101418] px-3 py-2 text-xs font-medium text-white hover:bg-[#B83227] cursor-pointer"
                     >
                       <Play className="h-3.5 w-3.5" /> Replay Animation
                     </button>
                     <button
                       type="button"
                       onClick={() => void speakMandarin(entry.char, 0.7)}
-                      className="rounded-lg inline-flex items-center gap-1.5 border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-medium text-[#0F172A] hover:border-[#0F172A] cursor-pointer"
+                      className="rounded-lg inline-flex items-center gap-1.5 border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-medium text-[#101418] hover:border-[#101418] cursor-pointer"
                     >
                       {speechState.activeText === entry.char &&
                       speechState.status === 'loading' ? (
@@ -840,7 +839,7 @@ export function DictionaryView({
                   {/* Display Parameters */}
                   <div className="space-y-4 border-b border-[#E2E8F0] pb-5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-xs font-semibold text-[#0F172A]">Calligraphy Grid</span>
+                      <span className="text-xs font-semibold text-[#101418]">Calligraphy Grid</span>
                       <div className="flex border border-[#E2E8F0]">
                         {(
                           [
@@ -856,8 +855,8 @@ export function DictionaryView({
                             onClick={() => setGridStyle(g.id)}
                             className={`rounded-lg px-2.5 py-1.5 text-[11px] font-medium whitespace-nowrap cursor-pointer ${
                               gridStyle === g.id
-                                ? 'bg-[#0F172A] text-white'
-                                : 'bg-white text-[#475569] hover:text-[#0F172A]'
+                                ? 'bg-[#101418] text-white'
+                                : 'bg-white text-[#475569] hover:text-[#101418]'
                             }`}
                           >
                             {g.label}
@@ -867,7 +866,7 @@ export function DictionaryView({
                     </div>
 
                     <div className="flex items-center justify-between gap-4">
-                      <label htmlFor="anim-speed" className="text-xs font-semibold text-[#0F172A]">
+                      <label htmlFor="anim-speed" className="text-xs font-semibold text-[#101418]">
                         Animation Speed:{' '}
                         <span className="font-mono tabular-nums">{speed.toFixed(1)}x</span>
                       </label>
@@ -879,12 +878,12 @@ export function DictionaryView({
                         step={0.25}
                         value={speed}
                         onChange={(e) => setSpeed(Number(e.target.value))}
-                        className="w-40 accent-[#0F766E]"
+                        className="w-40 accent-[#B83227]"
                       />
                     </div>
 
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-xs font-semibold text-[#0F172A]">Mandarin Speaker</span>
+                      <span className="text-xs font-semibold text-[#101418]">Mandarin Speaker</span>
                       <div className="flex border border-[#E2E8F0]">
                         {(
                           [
@@ -898,8 +897,8 @@ export function DictionaryView({
                             onClick={() => setPreferredVoice(v.id)}
                             className={`rounded-lg px-2.5 py-1.5 text-[11px] font-medium whitespace-nowrap cursor-pointer ${
                               speechState.voice === v.id
-                                ? 'bg-[#0F172A] text-white'
-                                : 'bg-white text-[#475569] hover:text-[#0F172A]'
+                                ? 'bg-[#101418] text-white'
+                                : 'bg-white text-[#475569] hover:text-[#101418]'
                             }`}
                           >
                             {v.label}
@@ -914,7 +913,7 @@ export function DictionaryView({
                           type="checkbox"
                           checked={showOutline}
                           onChange={(e) => setShowOutline(e.target.checked)}
-                          className="accent-[#0F172A]"
+                          className="accent-[#101418]"
                         />
                         <span>Show stroke outline</span>
                       </label>
@@ -923,7 +922,7 @@ export function DictionaryView({
                           type="checkbox"
                           checked={highlightRadical}
                           onChange={(e) => setHighlightRadical(e.target.checked)}
-                          className="accent-[#0F766E]"
+                          className="accent-[#B83227]"
                         />
                         <span>Highlight radical in jade</span>
                       </label>
@@ -932,7 +931,7 @@ export function DictionaryView({
 
                   {/* Components & Etymology */}
                   <div>
-                    <h3 className="text-xs font-semibold text-[#0F172A]">
+                    <h3 className="text-xs font-semibold text-[#101418]">
                       Structural Components &amp; Origin
                     </h3>
                     <div className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -945,11 +944,11 @@ export function DictionaryView({
                               onSelectChar(comp.symbol);
                             }
                           }}
-                          className="rounded-lg flex items-center gap-3 border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-left hover:border-[#0F172A] cursor-pointer"
+                          className="rounded-lg flex items-center gap-3 border border-[#E2E8F0] bg-[#F4F5F4] px-3 py-2 text-left hover:border-[#101418] cursor-pointer"
                         >
-                          <span className="font-hanzi text-2xl text-[#0F766E]">{comp.symbol}</span>
+                          <span className="font-hanzi text-2xl text-[#B83227]">{comp.symbol}</span>
                           <div>
-                            <div className="text-xs font-semibold text-[#0F172A]">{comp.role}</div>
+                            <div className="text-xs font-semibold text-[#101418]">{comp.role}</div>
                             <div className="text-[11px] text-[#475569]">{comp.gloss}</div>
                           </div>
                         </button>
@@ -965,7 +964,7 @@ export function DictionaryView({
               {/* Canonical Stroke-by-Stroke Sequence Strip */}
               <div className="mt-8 border-t border-[#E2E8F0] pt-6">
                 <div className="mb-3 flex items-baseline justify-between">
-                  <h3 className="text-xs font-semibold text-[#0F172A]">
+                  <h3 className="text-xs font-semibold text-[#101418]">
                     Step-by-Step Stroke Order Breakdown
                   </h3>
                   <span className="font-mono text-[11px] text-[#64748B]">
@@ -979,7 +978,7 @@ export function DictionaryView({
               {compoundExamples.length > 0 && (
                 <div className="mt-8 border-t border-[#E2E8F0] pt-6">
                   <div className="flex items-baseline justify-between">
-                    <h3 className="text-xs font-semibold text-[#0F172A]">Common Compound Words</h3>
+                    <h3 className="text-xs font-semibold text-[#101418]">Common Compound Words</h3>
                     <span className="font-mono text-[11px] text-[#64748B] tabular-nums">
                       {compoundExamples.length} examples
                     </span>
@@ -988,7 +987,7 @@ export function DictionaryView({
                     {compoundExamples.map((ex) => (
                       <div
                         key={ex.word}
-                        className="flex items-center justify-between gap-2 border-r border-b border-[#E2E8F0] bg-[#F8FAFC] p-4 transition-colors hover:bg-white"
+                        className="flex items-center justify-between gap-2 border-r border-b border-[#E2E8F0] bg-[#F4F5F4] p-4 transition-colors hover:bg-white"
                       >
                         <button
                           type="button"
@@ -1003,17 +1002,17 @@ export function DictionaryView({
                           }}
                           className="min-w-0 flex-1 text-left cursor-pointer"
                         >
-                          <div className="font-hanzi text-xl text-[#0F172A] hover:text-[#0F766E]">
+                          <div className="font-hanzi text-xl text-[#101418] hover:text-[#B83227]">
                             {ex.word}
                           </div>
-                          <div className="font-mono text-xs text-[#0F766E]">{ex.pinyin}</div>
+                          <div className="font-mono text-xs text-[#B83227]">{ex.pinyin}</div>
                           <div className="mt-0.5 truncate text-xs text-[#475569]">{ex.meaning}</div>
                         </button>
                         <button
                           type="button"
                           onClick={() => void speakMandarin(ex.word)}
                           aria-label={`Pronounce ${ex.word}`}
-                          className="flex h-8 w-8 shrink-0 items-center justify-center border border-[#E2E8F0] bg-white text-[#0F172A] hover:border-[#0F172A] cursor-pointer"
+                          className="flex h-8 w-8 shrink-0 items-center justify-center border border-[#E2E8F0] bg-white text-[#101418] hover:border-[#101418] cursor-pointer"
                         >
                           <Volume2 className="h-3.5 w-3.5" />
                         </button>
@@ -1027,7 +1026,7 @@ export function DictionaryView({
               <div className="mt-8 border-t border-[#E2E8F0] pt-6">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <div>
-                    <h3 className="text-xs font-semibold text-[#0F172A]">
+                    <h3 className="text-xs font-semibold text-[#101418]">
                       Example Sentences in Context
                     </h3>
                     <p className="mt-0.5 text-xs text-[#64748B]">
@@ -1050,8 +1049,8 @@ export function DictionaryView({
                     onClick={() => setSentenceFilter('All')}
                     className={`rounded-md border px-2.5 py-1 text-[11px] font-medium cursor-pointer transition-colors ${
                       sentenceFilter === 'All'
-                        ? 'border-[#0F766E] bg-[#0F766E] text-white'
-                        : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:border-[#0F172A] hover:text-[#0F172A]'
+                        ? 'border-[#B83227] bg-[#B83227] text-white'
+                        : 'border-[#E2E8F0] bg-[#F4F5F4] text-[#475569] hover:border-[#101418] hover:text-[#101418]'
                     }`}
                   >
                     All ({exampleSentences.length})
@@ -1063,8 +1062,8 @@ export function DictionaryView({
                       onClick={() => setSentenceFilter(type)}
                       className={`rounded-md border px-2.5 py-1 text-[11px] font-medium cursor-pointer transition-colors ${
                         sentenceFilter === type
-                          ? 'border-[#0F766E] bg-[#0F766E] text-white'
-                          : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:border-[#0F172A] hover:text-[#0F172A]'
+                          ? 'border-[#B83227] bg-[#B83227] text-white'
+                          : 'border-[#E2E8F0] bg-[#F4F5F4] text-[#475569] hover:border-[#101418] hover:text-[#101418]'
                       }`}
                     >
                       {type}
@@ -1073,7 +1072,7 @@ export function DictionaryView({
                 </div>
 
                 {/* Sentence Cards */}
-                <div className="mt-4 divide-y divide-[#E2E8F0] rounded-xl border border-[#E2E8F0] bg-[#F8FAFC]">
+                <div className="mt-4 divide-y divide-[#E2E8F0] rounded-xl border border-[#E2E8F0] bg-[#F4F5F4]">
                   {visibleSentences.map((sent, idx) => {
                     const highlightParts = sent.highlight.split('...').filter(Boolean);
                     const renderHighlighted = () => {
@@ -1094,7 +1093,7 @@ export function DictionaryView({
                       }
                       return tokens.map((ch, cIdx) =>
                         highlightedMask[cIdx] ? (
-                          <span key={cIdx} className="font-semibold text-[#0F766E]">
+                          <span key={cIdx} className="font-semibold text-[#B83227]">
                             {ch}
                           </span>
                         ) : (
@@ -1113,12 +1112,12 @@ export function DictionaryView({
                             <span className="font-mono text-[11px] font-semibold text-[#64748B] tabular-nums">
                               {String(idx + 1).padStart(2, '0')}
                             </span>
-                            <span className="font-mono text-[11px] font-semibold uppercase tracking-wide text-[#0F766E]">
+                            <span className="font-mono text-[11px] font-semibold uppercase tracking-wide text-[#B83227]">
                               {sent.type}
                             </span>
                             <span className="text-[11px] text-[#64748B]">· {sent.usageNote}</span>
                           </div>
-                          <p className="mt-1.5 font-hanzi text-lg leading-relaxed text-[#0F172A]">
+                          <p className="mt-1.5 font-hanzi text-lg leading-relaxed text-[#101418]">
                             {renderHighlighted()}
                           </p>
                           <p className="mt-0.5 font-mono text-xs text-[#475569]">{sent.pinyin}</p>
@@ -1132,9 +1131,9 @@ export function DictionaryView({
                             type="button"
                             onClick={() => void speakMandarin(sent.chinese)}
                             aria-label={`Listen to sentence ${idx + 1}`}
-                            className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#E2E8F0] bg-white px-2.5 text-xs font-medium text-[#0F172A] hover:border-[#0F172A] cursor-pointer"
+                            className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#E2E8F0] bg-white px-2.5 text-xs font-medium text-[#101418] hover:border-[#101418] cursor-pointer"
                           >
-                            <Volume2 className="h-3.5 w-3.5 text-[#0F766E]" /> Listen
+                            <Volume2 className="h-3.5 w-3.5 text-[#B83227]" /> Listen
                           </button>
                           <button
                             type="button"
@@ -1144,7 +1143,7 @@ export function DictionaryView({
                                 : onPracticeChars(sent.chinese)
                             }
                             aria-label={`Write sentence ${idx + 1}`}
-                            className="inline-flex h-8 items-center gap-1 rounded-md border border-[#E2E8F0] bg-white px-2.5 text-xs font-medium text-[#475569] hover:border-[#0F172A] hover:text-[#0F172A] cursor-pointer"
+                            className="inline-flex h-8 items-center gap-1 rounded-md border border-[#E2E8F0] bg-white px-2.5 text-xs font-medium text-[#475569] hover:border-[#101418] hover:text-[#101418] cursor-pointer"
                           >
                             <PenLine className="h-3.5 w-3.5" /> Write
                           </button>
@@ -1183,14 +1182,14 @@ export function DictionaryView({
                     value={radicalQuery}
                     onChange={(e) => setRadicalQuery(e.target.value)}
                     placeholder="Filter by radical (氵, 木), pinyin, or meaning (water, wood)..."
-                    className="w-full border border-[#E2E8F0] bg-[#F8FAFC] py-2 pr-3 pl-9 text-xs text-[#0F172A] placeholder:text-[#64748B] focus:border-[#0F172A] focus:bg-white focus:outline-none"
+                    className="w-full border border-[#E2E8F0] bg-[#F4F5F4] py-2 pr-3 pl-9 text-xs text-[#101418] placeholder:text-[#64748B] focus:border-[#101418] focus:bg-white focus:outline-none"
                   />
                 </div>
               </div>
 
               {!radicalsList ? (
                 <div className="flex items-center gap-2 p-6 text-xs text-[#475569]">
-                  <Loader2 className="h-4 w-4 animate-spin text-[#0F766E]" /> Loading all 293
+                  <Loader2 className="h-4 w-4 animate-spin text-[#B83227]" /> Loading all 293
                   Kangxi radicals...
                 </div>
               ) : (
@@ -1206,13 +1205,13 @@ export function DictionaryView({
                           setRadicalShowAll(false);
                         }}
                         className={`flex flex-col items-center justify-center border-r border-b border-[#E2E8F0] py-3 px-1 transition-colors cursor-pointer ${
-                          active ? 'bg-[#0F172A] text-white' : 'hover:bg-[#F8FAFC]'
+                          active ? 'bg-[#101418] text-white' : 'hover:bg-[#F4F5F4]'
                         }`}
                       >
                         <span className="font-hanzi text-2xl">{rad.r}</span>
                         <span
                           className={`mt-1 font-mono text-[10px] tabular-nums ${
-                            active ? 'text-[#F8FAFC]/70' : 'text-[#64748B]'
+                            active ? 'text-[#F4F5F4]/70' : 'text-[#64748B]'
                           }`}
                         >
                           {rad.c}
@@ -1230,7 +1229,7 @@ export function DictionaryView({
                 <>
                   <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#E2E8F0] pb-5">
                     <div className="flex items-baseline gap-4">
-                      <span className="font-hanzi text-6xl text-[#0F766E]">
+                      <span className="font-hanzi text-6xl text-[#B83227]">
                         {activeRadicalGroup.r}
                       </span>
                       <div>
@@ -1240,7 +1239,7 @@ export function DictionaryView({
                             {activeRadicalGroup.c} characters in atlas
                           </span>
                         </div>
-                        <h3 className="mt-1 font-editorial text-2xl font-medium text-[#0F172A]">
+                        <h3 className="mt-1 font-editorial text-2xl font-medium text-[#101418]">
                           {activeRadicalGroup.m || `Radical ${activeRadicalGroup.r}`}
                         </h3>
                       </div>
@@ -1250,14 +1249,14 @@ export function DictionaryView({
                       <button
                         type="button"
                         onClick={() => onPracticeChars(activeRadicalGroup.chars.slice(0, 20))}
-                        className="bg-[#0F172A] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#0F766E] cursor-pointer"
+                        className="bg-[#101418] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#B83227] cursor-pointer"
                       >
                         Drill Top 20
                       </button>
                       <button
                         type="button"
                         onClick={() => onWorksheetChars(activeRadicalGroup.chars.slice(0, 30))}
-                        className="border border-[#0F172A] bg-white px-3.5 py-2 text-xs font-medium text-[#0F172A] hover:bg-[#F1F5F9] cursor-pointer"
+                        className="border border-[#101418] bg-white px-3.5 py-2 text-xs font-medium text-[#101418] hover:bg-[#F1F5F9] cursor-pointer"
                       >
                         Print Top 30 Sheet
                       </button>
@@ -1283,7 +1282,7 @@ export function DictionaryView({
                                 title={
                                   tuple ? `${ch} (${tuple[0]}) — ${tuple[1]}` : `Inspect ${ch}`
                                 }
-                                className="flex flex-col items-center justify-center border-r border-b border-[#E2E8F0] bg-[#F8FAFC] py-2.5 hover:bg-[#0F172A] hover:text-white cursor-pointer transition-colors"
+                                className="flex flex-col items-center justify-center border-r border-b border-[#E2E8F0] bg-[#F4F5F4] py-2.5 hover:bg-[#101418] hover:text-white cursor-pointer transition-colors"
                               >
                                 <span className="font-hanzi text-xl">{ch}</span>
                                 <span className="mt-0.5 font-mono text-[9px] opacity-65">
@@ -1302,7 +1301,7 @@ export function DictionaryView({
                             <button
                               type="button"
                               onClick={() => setRadicalShowAll((s) => !s)}
-                              className="border border-[#0F172A] px-3 py-1.5 font-medium text-[#0F172A] hover:bg-[#0F172A] hover:text-white cursor-pointer"
+                              className="border border-[#101418] px-3 py-1.5 font-medium text-[#101418] hover:bg-[#101418] hover:text-white cursor-pointer"
                             >
                               {radicalShowAll
                                 ? 'Collapse to Top 84'
@@ -1320,7 +1319,7 @@ export function DictionaryView({
 
           {/* Curated High-Yield Component Families */}
           <div className="bg-white">
-            <div className="border-b border-[#E2E8F0] bg-[#F8FAFC] px-6 py-5 sm:px-10">
+            <div className="border-b border-[#E2E8F0] bg-[#F4F5F4] px-6 py-5 sm:px-10">
               <h2 className="font-editorial text-xl font-semibold">
                 Featured Semantic &amp; Phonetic Component Families
               </h2>
@@ -1333,12 +1332,12 @@ export function DictionaryView({
                 >
                   <div>
                     <div className="flex items-baseline justify-between">
-                      <span className="font-hanzi text-4xl text-[#0F766E]">{fam.symbol}</span>
+                      <span className="font-hanzi text-4xl text-[#B83227]">{fam.symbol}</span>
                       <span className="font-mono text-xs text-[#475569]">
                         {fam.role} · {fam.pinyin}
                       </span>
                     </div>
-                    <h3 className="mt-3 font-editorial text-lg font-medium text-[#0F172A]">
+                    <h3 className="mt-3 font-editorial text-lg font-medium text-[#101418]">
                       {fam.title}
                     </h3>
                     <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">
@@ -1354,7 +1353,7 @@ export function DictionaryView({
                           onSelectChar(ch);
                           onSubTabChange('lookup');
                         }}
-                        className="flex h-9 w-9 items-center justify-center border border-[#E2E8F0] bg-[#F8FAFC] font-hanzi text-base text-[#0F172A] hover:border-[#0F172A] cursor-pointer"
+                        className="flex h-9 w-9 items-center justify-center border border-[#E2E8F0] bg-[#F4F5F4] font-hanzi text-base text-[#101418] hover:border-[#101418] cursor-pointer"
                       >
                         {ch}
                       </button>
@@ -1377,7 +1376,7 @@ export function DictionaryView({
               <div className="flex-1">
                 <label
                   htmlFor="compare-chars-input"
-                  className="text-xs font-semibold text-[#0F172A]"
+                  className="text-xs font-semibold text-[#101418]"
                 >
                   Compare 2–4 Chinese Characters Side by Side (Simplified or Traditional)
                 </label>
@@ -1387,7 +1386,7 @@ export function DictionaryView({
                   value={compareInput}
                   onChange={(e) => setCompareInput(e.target.value)}
                   placeholder="Enter up to 4 characters, e.g. 清请情晴 or 汉漢国國"
-                  className="mt-2 w-full max-w-md border border-[#0F172A] bg-[#F8FAFC] px-3.5 py-2.5 font-hanzi text-lg text-[#0F172A] focus:outline-none"
+                  className="mt-2 w-full max-w-md border border-[#101418] bg-[#F4F5F4] px-3.5 py-2.5 font-hanzi text-lg text-[#101418] focus:outline-none"
                 />
               </div>
 
@@ -1397,7 +1396,7 @@ export function DictionaryView({
                     key={preset.label}
                     type="button"
                     onClick={() => setCompareInput(preset.chars.join(''))}
-                    className="border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-xs text-[#0F172A] hover:border-[#0F172A] cursor-pointer"
+                    className="border border-[#E2E8F0] bg-[#F4F5F4] px-3 py-2 text-xs text-[#101418] hover:border-[#101418] cursor-pointer"
                   >
                     <span className="font-hanzi mr-1.5">{preset.chars.join(' ')}</span>
                     <span className="text-[#475569]">{preset.label}</span>
@@ -1406,7 +1405,7 @@ export function DictionaryView({
                 <button
                   type="button"
                   onClick={() => setCompareInput('汉漢国國')}
-                  className="border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-xs text-[#0F172A] hover:border-[#0F172A] cursor-pointer"
+                  className="border border-[#E2E8F0] bg-[#F4F5F4] px-3 py-2 text-xs text-[#101418] hover:border-[#101418] cursor-pointer"
                 >
                   <span className="font-hanzi mr-1.5">汉 漢 国 國</span>
                   <span className="text-[#475569]">Simplified vs Traditional</span>
@@ -1420,12 +1419,12 @@ export function DictionaryView({
                 return (
                   <div key={ch} className="flex flex-col items-center p-6">
                     <div className="flex w-full items-baseline justify-between border-b border-[#E2E8F0] pb-3">
-                      <span className="font-hanzi text-3xl text-[#0F172A]">{ch}</span>
+                      <span className="font-hanzi text-3xl text-[#101418]">{ch}</span>
                       <button
                         type="button"
                         onClick={() => void speakMandarin(ch)}
                         aria-label={`Pronounce ${ch}`}
-                        className="inline-flex items-center gap-1 font-mono text-xs text-[#0F766E] hover:underline cursor-pointer"
+                        className="inline-flex items-center gap-1 font-mono text-xs text-[#B83227] hover:underline cursor-pointer"
                       >
                         <Volume2 className="h-3.5 w-3.5" /> {cEntry.pinyin}
                       </button>
@@ -1440,7 +1439,7 @@ export function DictionaryView({
                         autoAnimate
                       />
                     </div>
-                    <p className="text-center text-xs font-medium text-[#0F172A]">
+                    <p className="text-center text-xs font-medium text-[#101418]">
                       {cEntry.meaning}
                     </p>
                     <p className="mt-1 font-mono text-[11px] text-[#475569]">
@@ -1453,14 +1452,14 @@ export function DictionaryView({
                           onSelectChar(ch);
                           onSubTabChange('lookup');
                         }}
-                        className="flex-1 border border-[#E2E8F0] py-1.5 text-xs text-[#0F172A] hover:border-[#0F172A] cursor-pointer"
+                        className="flex-1 border border-[#E2E8F0] py-1.5 text-xs text-[#101418] hover:border-[#101418] cursor-pointer"
                       >
                         Inspect
                       </button>
                       <button
                         type="button"
                         onClick={() => onPracticeChars(ch)}
-                        className="flex-1 bg-[#0F172A] py-1.5 text-xs text-white hover:bg-[#0F766E] cursor-pointer"
+                        className="flex-1 bg-[#101418] py-1.5 text-xs text-white hover:bg-[#B83227] cursor-pointer"
                       >
                         Practice
                       </button>
@@ -1482,7 +1481,7 @@ export function DictionaryView({
           <div className="border-b border-[#E2E8F0] bg-white p-6 sm:p-10">
             <div className="flex flex-col justify-between gap-4 border-b border-[#E2E8F0] pb-5 lg:flex-row lg:items-center">
               <div>
-                <p className="font-mono text-xs text-[#0F766E]">
+                <p className="font-mono text-xs text-[#B83227]">
                   Interactive Putonghua Phonology · 405 Valid Syllables
                 </p>
                 <h2 className="mt-1 font-editorial text-2xl font-medium">
@@ -1495,7 +1494,7 @@ export function DictionaryView({
               </div>
 
               {/* 4-Tone Selector + Audio Triggers */}
-              <div className="grid grid-cols-4 border border-[#0F172A]">
+              <div className="grid grid-cols-4 border border-[#101418]">
                 {([1, 2, 3, 4] as const).map((t) => {
                   const marked = applyToneMark(selectedSyllable, t);
                   const count = toneMatches[t].length;
@@ -1507,8 +1506,8 @@ export function DictionaryView({
                       onClick={() => handlePlayTone(t)}
                       className={`flex flex-col items-center border-r border-[#E2E8F0] px-4 py-2.5 last:border-r-0 transition-colors cursor-pointer ${
                         active
-                          ? 'bg-[#0F766E] text-white'
-                          : 'bg-white text-[#0F172A] hover:bg-[#F8FAFC]'
+                          ? 'bg-[#B83227] text-white'
+                          : 'bg-white text-[#101418] hover:bg-[#F4F5F4]'
                       }`}
                     >
                       <span className="flex items-center gap-1 font-mono text-base font-medium">
@@ -1532,7 +1531,7 @@ export function DictionaryView({
             <div className="mt-5">
               <div className="flex items-baseline justify-between">
                 <span className="font-mono text-xs text-[#475569]">
-                  Characters pronounced <strong className="text-[#0F766E]">{activeToneSyllable}</strong>{' '}
+                  Characters pronounced <strong className="text-[#B83227]">{activeToneSyllable}</strong>{' '}
                   (click any character to inspect stroke order)
                 </span>
                 <span className="font-mono text-[11px] text-[#64748B] tabular-nums">
@@ -1555,9 +1554,9 @@ export function DictionaryView({
                         onSelectChar(item.char);
                         onSubTabChange('lookup');
                       }}
-                      className="rounded-lg flex items-center gap-2 border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-left hover:border-[#0F172A] hover:bg-white cursor-pointer"
+                      className="rounded-lg flex items-center gap-2 border border-[#E2E8F0] bg-[#F4F5F4] px-3 py-2 text-left hover:border-[#101418] hover:bg-white cursor-pointer"
                     >
-                      <span className="font-hanzi text-xl text-[#0F172A]">{item.char}</span>
+                      <span className="font-hanzi text-xl text-[#101418]">{item.char}</span>
                       <span className="max-w-[110px] truncate text-[11px] text-[#475569]">
                         {item.meaning.split(/[;,]/)[0]}
                       </span>
@@ -1572,14 +1571,14 @@ export function DictionaryView({
           <div className="overflow-x-auto bg-white">
             <table className="w-full border-collapse text-center font-mono text-xs">
               <thead>
-                <tr className="border-b border-[#0F172A] bg-[#F8FAFC]">
-                  <th className="sticky left-0 z-10 border-r border-[#0F172A] bg-[#0F172A] px-3 py-2.5 text-left text-[11px] font-medium text-white">
+                <tr className="border-b border-[#101418] bg-[#F4F5F4]">
+                  <th className="sticky left-0 z-10 border-r border-[#101418] bg-[#101418] px-3 py-2.5 text-left text-[11px] font-medium text-white">
                     Init \ Final
                   </th>
                   {PINYIN_FINALS.map((fin) => (
                     <th
                       key={fin}
-                      className="border-r border-[#E2E8F0] px-2.5 py-2.5 font-medium text-[#0F172A]"
+                      className="border-r border-[#E2E8F0] px-2.5 py-2.5 font-medium text-[#101418]"
                     >
                       {fin}
                     </th>
@@ -1588,8 +1587,8 @@ export function DictionaryView({
               </thead>
               <tbody className="divide-y divide-[#E2E8F0]">
                 {PINYIN_INITIALS.map((init) => (
-                  <tr key={init || 'zero'} className="hover:bg-[#F8FAFC]/60">
-                    <th className="sticky left-0 z-10 border-r border-[#0F172A] bg-[#F8FAFC] px-3 py-2 text-left font-semibold text-[#0F172A]">
+                  <tr key={init || 'zero'} className="hover:bg-[#F4F5F4]/60">
+                    <th className="sticky left-0 z-10 border-r border-[#101418] bg-[#F4F5F4] px-3 py-2 text-left font-semibold text-[#101418]">
                       {init || '∅'}
                     </th>
                     {PINYIN_FINALS.map((fin) => {
@@ -1598,7 +1597,7 @@ export function DictionaryView({
                         return (
                           <td
                             key={`${init}|${fin}`}
-                            className="border-r border-[#E2E8F0]/60 bg-[#F8FAFC]/40 px-1.5 py-2 text-[#E2E8F0]"
+                            className="border-r border-[#E2E8F0]/60 bg-[#F4F5F4]/40 px-1.5 py-2 text-[#E2E8F0]"
                           >
                             ·
                           </td>
@@ -1622,8 +1621,8 @@ export function DictionaryView({
                             }}
                             className={`h-full w-full px-2 py-2 transition-colors cursor-pointer ${
                               active
-                                ? 'bg-[#0F766E] font-semibold text-white'
-                                : 'text-[#0F172A] hover:bg-[#0F172A] hover:text-white'
+                                ? 'bg-[#B83227] font-semibold text-white'
+                                : 'text-[#101418] hover:bg-[#101418] hover:text-white'
                             }`}
                           >
                             {syl}
@@ -1650,14 +1649,14 @@ export function DictionaryView({
             <div className="bg-white p-6 sm:p-10 lg:col-span-7">
               <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#E2E8F0] pb-4">
                 <div>
-                  <p className="font-mono text-xs text-[#0F766E]">
+                  <p className="font-mono text-xs text-[#B83227]">
                     Side-by-Side Stroke Order · {allScriptPairs.length.toLocaleString()} Pairs
                   </p>
                   <h2 className="mt-1 font-editorial text-2xl font-medium">
                     <span className="font-hanzi">{activeScriptPair.simplified}</span>
                     <span className="mx-2 text-[#64748B]">↔</span>
                     <span className="font-hanzi">{activeScriptPair.traditional}</span>
-                    <span className="ml-3 font-mono text-base text-[#0F766E]">
+                    <span className="ml-3 font-mono text-base text-[#B83227]">
                       {activeScriptPair.pinyin}
                     </span>
                   </h2>
@@ -1667,9 +1666,9 @@ export function DictionaryView({
                   <button
                     type="button"
                     onClick={() => void speakMandarin(activeScriptPair.simplified)}
-                    className="rounded-lg inline-flex items-center gap-1.5 border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-xs font-medium text-[#0F172A] hover:border-[#0F172A] cursor-pointer"
+                    className="rounded-lg inline-flex items-center gap-1.5 border border-[#E2E8F0] bg-[#F4F5F4] px-3 py-2 text-xs font-medium text-[#101418] hover:border-[#101418] cursor-pointer"
                   >
-                    <Volume2 className="h-3.5 w-3.5 text-[#0F766E]" /> Listen
+                    <Volume2 className="h-3.5 w-3.5 text-[#B83227]" /> Listen
                   </button>
                   <button
                     type="button"
@@ -1678,7 +1677,7 @@ export function DictionaryView({
                         `${activeScriptPair.simplified}${activeScriptPair.traditional}`
                       )
                     }
-                    className="rounded-lg inline-flex items-center gap-1.5 bg-[#0F172A] px-3 py-2 text-xs font-medium text-white hover:bg-[#0F766E] cursor-pointer"
+                    className="rounded-lg inline-flex items-center gap-1.5 bg-[#101418] px-3 py-2 text-xs font-medium text-white hover:bg-[#B83227] cursor-pointer"
                   >
                     <PenLine className="h-3.5 w-3.5" /> Practice Both
                   </button>
@@ -1687,7 +1686,7 @@ export function DictionaryView({
 
               <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
                 {/* Simplified Specimen */}
-                <div className="flex flex-col items-center border border-[#E2E8F0] bg-[#F8FAFC] p-5">
+                <div className="flex flex-col items-center border border-[#E2E8F0] bg-[#F4F5F4] p-5">
                   <div className="flex w-full items-center justify-between text-xs">
                     <span className="font-mono text-[#475569]">Simplified (简体)</span>
                     <button
@@ -1696,7 +1695,7 @@ export function DictionaryView({
                         onSelectChar(activeScriptPair.simplified);
                         onSubTabChange('lookup');
                       }}
-                      className="text-[#0F766E] hover:underline cursor-pointer"
+                      className="text-[#B83227] hover:underline cursor-pointer"
                     >
                       Inspect {activeScriptPair.simplified} →
                     </button>
@@ -1716,16 +1715,16 @@ export function DictionaryView({
                 </div>
 
                 {/* Traditional Specimen */}
-                <div className="flex flex-col items-center border border-[#E2E8F0] bg-[#F8FAFC] p-5">
+                <div className="flex flex-col items-center border border-[#E2E8F0] bg-[#F4F5F4] p-5">
                   <div className="flex w-full items-center justify-between text-xs">
-                    <span className="font-mono text-[#0F766E]">Traditional (繁體)</span>
+                    <span className="font-mono text-[#B83227]">Traditional (繁體)</span>
                     <button
                       type="button"
                       onClick={() => {
                         onSelectChar(activeScriptPair.traditional);
                         onSubTabChange('lookup');
                       }}
-                      className="text-[#0F766E] hover:underline cursor-pointer"
+                      className="text-[#B83227] hover:underline cursor-pointer"
                     >
                       Inspect {activeScriptPair.traditional} →
                     </button>
@@ -1760,8 +1759,8 @@ export function DictionaryView({
                         onClick={() => setSelectedPairSimp(simp)}
                         className={`border px-2.5 py-1 font-hanzi text-sm cursor-pointer transition-colors ${
                           active
-                            ? 'border-[#0F766E] bg-[#0F766E] text-white'
-                            : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] hover:border-[#0F172A]'
+                            ? 'border-[#B83227] bg-[#B83227] text-white'
+                            : 'border-[#E2E8F0] bg-[#F4F5F4] text-[#101418] hover:border-[#101418]'
                         }`}
                       >
                         {pair.simplified}↔{pair.traditional}
@@ -1779,14 +1778,14 @@ export function DictionaryView({
                 <h2 className="mt-1 font-editorial text-2xl font-medium">
                   Simplified ↔ Traditional Converter
                 </h2>
-                <div className="mt-4 grid grid-cols-2 border border-[#0F172A]">
+                <div className="mt-4 grid grid-cols-2 border border-[#101418]">
                   <button
                     type="button"
                     onClick={() => setScriptDirection('traditional')}
                     className={`py-2 text-xs font-semibold cursor-pointer ${
                       scriptDirection === 'traditional'
-                        ? 'bg-[#0F172A] text-white'
-                        : 'bg-white text-[#475569] hover:text-[#0F172A]'
+                        ? 'bg-[#101418] text-white'
+                        : 'bg-white text-[#475569] hover:text-[#101418]'
                     }`}
                   >
                     Simplified → Traditional
@@ -1796,8 +1795,8 @@ export function DictionaryView({
                     onClick={() => setScriptDirection('simplified')}
                     className={`py-2 text-xs font-semibold cursor-pointer ${
                       scriptDirection === 'simplified'
-                        ? 'bg-[#0F172A] text-white'
-                        : 'bg-white text-[#475569] hover:text-[#0F172A]'
+                        ? 'bg-[#101418] text-white'
+                        : 'bg-white text-[#475569] hover:text-[#101418]'
                     }`}
                   >
                     Traditional → Simplified
@@ -1812,7 +1811,7 @@ export function DictionaryView({
                   rows={3}
                   value={scriptText}
                   onChange={(e) => setScriptText(e.target.value)}
-                  className="mt-2 w-full border border-[#E2E8F0] bg-[#F8FAFC] p-3 font-hanzi text-base text-[#0F172A] focus:border-[#0F172A] focus:bg-white focus:outline-none"
+                  className="mt-2 w-full border border-[#E2E8F0] bg-[#F4F5F4] p-3 font-hanzi text-base text-[#101418] focus:border-[#101418] focus:bg-white focus:outline-none"
                 />
 
                 <div className="mt-4 flex items-center justify-between text-xs font-semibold">
@@ -1827,12 +1826,12 @@ export function DictionaryView({
                         d === 'traditional' ? 'simplified' : 'traditional'
                       );
                     }}
-                    className="inline-flex items-center gap-1 font-mono text-[11px] font-normal text-[#0F766E] hover:underline cursor-pointer"
+                    className="inline-flex items-center gap-1 font-mono text-[11px] font-normal text-[#B83227] hover:underline cursor-pointer"
                   >
                     <ArrowLeftRight className="h-3 w-3" /> Swap
                   </button>
                 </div>
-                <div className="mt-2 min-h-[84px] border border-[#E2E8F0] bg-[#F8FAFC] p-3 font-hanzi text-lg leading-relaxed text-[#0F172A]">
+                <div className="mt-2 min-h-[84px] border border-[#E2E8F0] bg-[#F4F5F4] p-3 font-hanzi text-lg leading-relaxed text-[#101418]">
                   {convertedScriptText}
                 </div>
               </div>
@@ -1841,21 +1840,21 @@ export function DictionaryView({
                 <button
                   type="button"
                   onClick={() => void speakMandarin(convertedScriptText.slice(0, 60))}
-                  className="rounded-lg inline-flex items-center gap-1.5 border border-[#0F172A] bg-white px-3 py-2 text-xs font-medium text-[#0F172A] hover:bg-[#F1F5F9] cursor-pointer"
+                  className="rounded-lg inline-flex items-center gap-1.5 border border-[#101418] bg-white px-3 py-2 text-xs font-medium text-[#101418] hover:bg-[#F1F5F9] cursor-pointer"
                 >
-                  <Volume2 className="h-3.5 w-3.5 text-[#0F766E]" /> Read Aloud
+                  <Volume2 className="h-3.5 w-3.5 text-[#B83227]" /> Read Aloud
                 </button>
                 <button
                   type="button"
                   onClick={() => onPracticeChars(convertedScriptText)}
-                  className="rounded-lg inline-flex items-center gap-1.5 bg-[#0F172A] px-3 py-2 text-xs font-medium text-white hover:bg-[#0F766E] cursor-pointer"
+                  className="rounded-lg inline-flex items-center gap-1.5 bg-[#101418] px-3 py-2 text-xs font-medium text-white hover:bg-[#B83227] cursor-pointer"
                 >
                   <PenLine className="h-3.5 w-3.5" /> Practice Converted
                 </button>
                 <button
                   type="button"
                   onClick={() => onWorksheetChars(convertedScriptText)}
-                  className="rounded-lg inline-flex items-center gap-1.5 border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-xs font-medium text-[#0F172A] hover:border-[#0F172A] cursor-pointer"
+                  className="rounded-lg inline-flex items-center gap-1.5 border border-[#E2E8F0] bg-[#F4F5F4] px-3 py-2 text-xs font-medium text-[#101418] hover:border-[#101418] cursor-pointer"
                 >
                   <FileText className="h-3.5 w-3.5" /> Print Sheet
                 </button>
@@ -1865,7 +1864,7 @@ export function DictionaryView({
 
           {/* Searchable Simplified <-> Traditional Pair Directory */}
           <div className="bg-white">
-            <div className="flex flex-col justify-between gap-4 border-b border-[#E2E8F0] bg-[#F8FAFC] px-6 py-5 sm:flex-row sm:items-center sm:px-10">
+            <div className="flex flex-col justify-between gap-4 border-b border-[#E2E8F0] bg-[#F4F5F4] px-6 py-5 sm:flex-row sm:items-center sm:px-10">
               <div>
                 <h3 className="font-editorial text-xl font-medium">
                   Simplified ↔ Traditional Character Pair Atlas
@@ -1881,7 +1880,7 @@ export function DictionaryView({
                   value={pairSearch}
                   onChange={(e) => setPairSearch(e.target.value)}
                   placeholder="Filter by Hanzi, pinyin, meaning..."
-                  className="w-full border border-[#E2E8F0] bg-[#F8FAFC] py-2 pr-3 pl-9 text-xs text-[#0F172A] focus:border-[#0F172A] focus:bg-white focus:outline-none"
+                  className="w-full border border-[#E2E8F0] bg-[#F4F5F4] py-2 pr-3 pl-9 text-xs text-[#101418] focus:border-[#101418] focus:bg-white focus:outline-none"
                 />
               </div>
             </div>
@@ -1896,8 +1895,8 @@ export function DictionaryView({
                     onClick={() => setSelectedPairSimp(pair.simplified)}
                     className={`flex flex-col items-start border-r border-b border-[#E2E8F0] p-4 text-left cursor-pointer transition-colors ${
                       active
-                        ? 'bg-[#0F172A] text-white'
-                        : 'bg-white text-[#0F172A] hover:bg-[#F8FAFC]'
+                        ? 'bg-[#101418] text-white'
+                        : 'bg-white text-[#101418] hover:bg-[#F4F5F4]'
                     }`}
                   >
                     <div className="flex w-full items-baseline justify-between">
@@ -1908,7 +1907,7 @@ export function DictionaryView({
                       </span>
                       <span
                         className={`font-mono text-[11px] ${
-                          active ? 'text-[#FF8A80]' : 'text-[#0F766E]'
+                          active ? 'text-[#FF8A80]' : 'text-[#B83227]'
                         }`}
                       >
                         {pair.pinyin}

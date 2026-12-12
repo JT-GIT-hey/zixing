@@ -185,21 +185,17 @@ export function Hsk30MockExamView({
   }
 
   return (
-    <div className="bg-white text-[#0F172A]">
+    <div className="bg-white text-[#101418]">
       {/* Header & Level Switcher */}
-      <div className="border-b border-slate-200 px-5 py-6 sm:px-8 sm:py-8">
+      <div className="border-b border-[#DCE0DD] px-5 py-6 sm:px-8 sm:py-8">
         <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <p className="text-xs font-medium text-[#0F766E]">
-              Enforced HSK 3.0 Standard · 40 Full-Length Mock Examinations · 2,400 Questions
-            </p>
-            <h1 className="mt-1.5 font-editorial text-2xl font-bold tracking-[-0.02em] text-[#0F172A] sm:text-3xl">
-              HSK 3.0 Mock Exam Center
+            <h1 className="font-editorial text-[28px] font-bold tracking-[-0.02em] text-[#101418] sm:text-3xl">
+              HSK 3.0 mock exam center
             </h1>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600">
-              Complete timed mock tests and guided study sessions strictly aligned to the enforced
-              HSK 3.0 vocabulary, character recognition, handwriting, and grammar syllabus for
-              Levels 1–3.
+            <p className="mt-2 text-base leading-relaxed text-[#4B5563]">
+              Complete 40 timed mock examinations strictly aligned to the enforced HSK 3.0
+              vocabulary, character recognition, handwriting, and grammar syllabus for Levels 1 to 3.
             </p>
           </div>
 
@@ -207,7 +203,7 @@ export function Hsk30MockExamView({
           <div
             role="tablist"
             aria-label="Select HSK 3.0 Mock Test Level"
-            className="grid grid-cols-3 gap-1.5 rounded-xl border border-slate-200 bg-[#F8FAFC] p-1.5 sm:w-auto"
+            className="grid grid-cols-3 gap-1 border border-[#DCE0DD] bg-[#F4F5F4] p-1 sm:w-auto"
           >
             {LEVELS.map((lvl) => {
               const s = HSK30_EXAM_SPECS[lvl];
@@ -220,10 +216,10 @@ export function Hsk30MockExamView({
                   aria-selected={active}
                   onClick={() => onSelectLevel(lvl)}
                   data-testid={`mock-level-tab-${lvl}`}
-                  className={`flex min-w-0 flex-col items-start rounded-lg px-2.5 py-2 text-left transition-colors cursor-pointer sm:min-w-[132px] sm:px-4 ${
+                  className={`flex min-w-0 flex-col items-start px-2.5 py-2 text-left transition-colors cursor-pointer sm:min-w-[132px] sm:px-4 ${
                     active
-                      ? 'bg-[#0F172A] text-white'
-                      : 'text-slate-700 hover:bg-white hover:text-[#0F172A]'
+                      ? 'bg-[#101418] text-white'
+                      : 'text-[#4B5563] hover:bg-white hover:text-[#101418]'
                   }`}
                 >
                   <span className="font-editorial text-sm font-bold whitespace-nowrap">
@@ -231,7 +227,7 @@ export function Hsk30MockExamView({
                   </span>
                   <span
                     className={`mt-0.5 font-mono text-[11px] tabular-nums whitespace-nowrap ${
-                      active ? 'text-[#2DD4BF]' : 'text-slate-500'
+                      active ? 'text-[#E26D62]' : 'text-slate-500'
                     }`}
                   >
                     {s.testCount} Tests
@@ -244,11 +240,11 @@ export function Hsk30MockExamView({
         </div>
 
         {/* Enforced HSK 3.0 Syllabus Specification Band */}
-        <div className="mt-6 overflow-hidden rounded-xl border border-slate-200 bg-[#F8FAFC]">
+        <div className="mt-6 overflow-hidden rounded-xl border border-slate-200 bg-[#F4F5F4]">
           <div className="grid grid-cols-2 gap-px bg-slate-200 sm:grid-cols-3 lg:grid-cols-6">
-            <div className="bg-[#F8FAFC] p-4">
+            <div className="bg-[#F4F5F4] p-4">
               <div className="text-[11px] font-medium text-slate-500">Cumulative Words</div>
-              <div className="mt-1 font-mono text-lg font-bold text-[#0F172A] tabular-nums">
+              <div className="mt-1 font-mono text-lg font-bold text-[#101418] tabular-nums">
                 {spec.cumulativeWords.toLocaleString()}
               </div>
               <div className="mt-0.5 font-mono text-[11px] text-slate-500 tabular-nums">
@@ -256,17 +252,17 @@ export function Hsk30MockExamView({
               </div>
             </div>
 
-            <div className="bg-[#F8FAFC] p-4">
+            <div className="bg-[#F4F5F4] p-4">
               <div className="text-[11px] font-medium text-slate-500">Recognition Hanzi</div>
-              <div className="mt-1 font-mono text-lg font-bold text-[#0F172A] tabular-nums">
+              <div className="mt-1 font-mono text-lg font-bold text-[#101418] tabular-nums">
                 {spec.recognitionChars.toLocaleString()}
               </div>
               <div className="mt-0.5 font-mono text-[11px] text-slate-500">{spec.cefr}</div>
             </div>
 
-            <div className="bg-[#F8FAFC] p-4">
+            <div className="bg-[#F4F5F4] p-4">
               <div className="text-[11px] font-medium text-slate-500">Writing Hanzi</div>
-              <div className="mt-1 font-mono text-lg font-bold text-[#0F172A] tabular-nums">
+              <div className="mt-1 font-mono text-lg font-bold text-[#101418] tabular-nums">
                 {spec.writingChars > 0 ? spec.writingChars : 'Not Tested'}
               </div>
               <div className="mt-0.5 font-mono text-[11px] text-slate-500">
@@ -274,9 +270,9 @@ export function Hsk30MockExamView({
               </div>
             </div>
 
-            <div className="bg-[#F8FAFC] p-4">
+            <div className="bg-[#F4F5F4] p-4">
               <div className="text-[11px] font-medium text-slate-500">Grammar Points</div>
-              <div className="mt-1 font-mono text-lg font-bold text-[#0F172A] tabular-nums">
+              <div className="mt-1 font-mono text-lg font-bold text-[#101418] tabular-nums">
                 {spec.grammarPoints}
               </div>
               <div className="mt-0.5 font-mono text-[11px] text-slate-500">
@@ -284,9 +280,9 @@ export function Hsk30MockExamView({
               </div>
             </div>
 
-            <div className="bg-[#F8FAFC] p-4">
+            <div className="bg-[#F4F5F4] p-4">
               <div className="text-[11px] font-medium text-slate-500">Exam Format</div>
-              <div className="mt-1 font-mono text-lg font-bold text-[#0F172A] tabular-nums">
+              <div className="mt-1 font-mono text-lg font-bold text-[#101418] tabular-nums">
                 {spec.totalQuestions} Qs · {spec.durationMinutes}m
               </div>
               <div className="mt-0.5 font-mono text-[11px] text-slate-500 tabular-nums">
@@ -295,9 +291,9 @@ export function Hsk30MockExamView({
               </div>
             </div>
 
-            <div className="bg-[#F8FAFC] p-4">
+            <div className="bg-[#F4F5F4] p-4">
               <div className="text-[11px] font-medium text-slate-500">Passing Benchmark</div>
-              <div className="mt-1 font-mono text-lg font-bold text-[#0F766E] tabular-nums">
+              <div className="mt-1 font-mono text-lg font-bold text-[#B83227] tabular-nums">
                 {spec.passScore} / {spec.maxScore}
               </div>
               <div className="mt-0.5 font-mono text-[11px] text-slate-500">
@@ -310,21 +306,21 @@ export function Hsk30MockExamView({
             <p className="leading-relaxed">{spec.syllabusNote}</p>
             <div className="flex flex-wrap items-center gap-4 shrink-0 font-mono text-[11px] text-slate-500 tabular-nums">
               <span className="inline-flex items-center gap-1.5">
-                <Headphones className="h-3.5 w-3.5 text-[#0F766E]" />
+                <Headphones className="h-3.5 w-3.5 text-[#B83227]" />
                 {spec.listeningCount} Listening
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <BookOpen className="h-3.5 w-3.5 text-[#0F766E]" />
+                <BookOpen className="h-3.5 w-3.5 text-[#B83227]" />
                 {spec.readingCount} Reading
               </span>
               {spec.writingCount > 0 && (
                 <span className="inline-flex items-center gap-1.5">
-                  <PenLine className="h-3.5 w-3.5 text-[#0F766E]" />
+                  <PenLine className="h-3.5 w-3.5 text-[#B83227]" />
                   {spec.writingCount} Writing
                 </span>
               )}
               {spec.requiresSpeakingCompanion && (
-                <span className="inline-flex items-center gap-1.5 text-[#0F766E] font-medium">
+                <span className="inline-flex items-center gap-1.5 text-[#B83227] font-medium">
                   <Mic className="h-3.5 w-3.5" />
                   3 HSKK Speaking
                 </span>
@@ -335,23 +331,23 @@ export function Hsk30MockExamView({
       </div>
 
       {/* Level Progress Summary & Filter Controls */}
-      <div className="flex flex-col justify-between gap-4 border-b border-slate-200 bg-[#F8FAFC] px-5 py-4 sm:flex-row sm:items-center sm:px-8">
+      <div className="flex flex-col justify-between gap-4 border-b border-slate-200 bg-[#F4F5F4] px-5 py-4 sm:flex-row sm:items-center sm:px-8">
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs">
           <div className="flex items-baseline gap-2">
             <span className="text-slate-500">Passed</span>
-            <span className="font-mono text-sm font-bold text-[#0F172A] tabular-nums">
+            <span className="font-mono text-sm font-bold text-[#101418] tabular-nums">
               {levelStats.passed} / {spec.testCount}
             </span>
           </div>
           <div className="flex items-baseline gap-2">
             <span className="text-slate-500">Attempted</span>
-            <span className="font-mono text-sm font-bold text-[#0F172A] tabular-nums">
+            <span className="font-mono text-sm font-bold text-[#101418] tabular-nums">
               {levelStats.attempted}
             </span>
           </div>
           <div className="flex items-baseline gap-2">
             <span className="text-slate-500">Avg Best</span>
-            <span className="font-mono text-sm font-bold text-[#0F766E] tabular-nums">
+            <span className="font-mono text-sm font-bold text-[#B83227] tabular-nums">
               {levelStats.avgBest !== null ? `${levelStats.avgBest} / ${spec.maxScore}` : '—'}
             </span>
           </div>
@@ -380,8 +376,8 @@ export function Hsk30MockExamView({
                 onClick={() => setStatusFilter(tab.id)}
                 className={`rounded-lg px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
                   active
-                    ? 'bg-[#0F766E] text-white'
-                    : 'border border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-[#0F172A]'
+                    ? 'bg-[#B83227] text-white'
+                    : 'border border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-[#101418]'
                 }`}
               >
                 {tab.label}
@@ -394,14 +390,14 @@ export function Hsk30MockExamView({
       {/* Exam Catalog Grid */}
       <div className="p-5 sm:p-8">
         {filteredSummaries.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-slate-300 bg-[#F8FAFC] px-6 py-12 text-center">
+          <div className="rounded-xl border border-dashed border-slate-300 bg-[#F4F5F4] px-6 py-12 text-center">
             <p className="text-sm font-medium text-slate-700">
               No {spec.label} mock tests match this filter yet.
             </p>
             <button
               type="button"
               onClick={() => setStatusFilter('all')}
-              className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-[#0F172A] hover:bg-slate-50 cursor-pointer"
+              className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-[#101418] hover:bg-slate-50 cursor-pointer"
             >
               Show all {spec.testCount} {spec.label} mock tests
             </button>
@@ -420,7 +416,7 @@ export function Hsk30MockExamView({
                 <article
                   key={item.id}
                   data-testid={`mock-test-card-${item.id}`}
-                  className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 transition-colors hover:border-[#0F766E]"
+                  className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 transition-colors hover:border-[#B83227]"
                 >
                   <div>
                     {/* Top Row: Test Number + Dual-Coded Status */}
@@ -430,7 +426,7 @@ export function Hsk30MockExamView({
                       </span>
 
                       {res?.passed ? (
-                        <span className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-[#0F766E] tabular-nums">
+                        <span className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-[#B83227] tabular-nums">
                           <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
                           Passed · {res.bestScore}/{res.maxScore}
                         </span>
@@ -440,7 +436,7 @@ export function Hsk30MockExamView({
                           Best · {res.bestScore}/{res.maxScore}
                         </span>
                       ) : draftAnswered > 0 ? (
-                        <span className="inline-flex items-center gap-1 font-mono text-xs font-medium text-[#0F766E] tabular-nums">
+                        <span className="inline-flex items-center gap-1 font-mono text-xs font-medium text-[#B83227] tabular-nums">
                           <FileEdit className="h-3.5 w-3.5" aria-hidden="true" />
                           Draft · {draftAnswered}/{spec.totalQuestions}
                         </span>
@@ -453,7 +449,7 @@ export function Hsk30MockExamView({
                     </div>
 
                     {/* Titles */}
-                    <h2 className="mt-2.5 font-editorial text-base font-bold text-[#0F172A]">
+                    <h2 className="mt-2.5 font-editorial text-base font-bold text-[#101418]">
                       {item.title}
                     </h2>
                     <div className="mt-0.5 font-hanzi text-xs text-slate-500">
@@ -487,7 +483,7 @@ export function Hsk30MockExamView({
                         type="button"
                         onClick={() => handleStartTest(item.testNumber, 'timed')}
                         data-testid={`start-timed-${item.id}`}
-                        className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#0F766E] px-3 py-2 text-xs font-semibold text-white whitespace-nowrap transition-colors hover:bg-[#115E59] cursor-pointer"
+                        className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#B83227] px-3 py-2 text-xs font-semibold text-white whitespace-nowrap transition-colors hover:bg-[#96261D] cursor-pointer"
                       >
                         <Play className="h-3.5 w-3.5" aria-hidden="true" />
                         {draftAnswered > 0 ? 'Resume Exam' : 'Timed Exam'}
@@ -496,7 +492,7 @@ export function Hsk30MockExamView({
                         type="button"
                         onClick={() => handleStartTest(item.testNumber, 'study')}
                         data-testid={`start-study-${item.id}`}
-                        className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-[#0F172A] whitespace-nowrap transition-colors hover:border-[#0F766E] hover:text-[#0F766E] cursor-pointer"
+                        className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-[#101418] whitespace-nowrap transition-colors hover:border-[#B83227] hover:text-[#B83227] cursor-pointer"
                       >
                         Study Mode
                       </button>

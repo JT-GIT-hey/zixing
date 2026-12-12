@@ -280,8 +280,12 @@ export default function App() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col overflow-x-clip bg-[#F8FAFC] text-[#0F172A]">
-      <Header activeView={activeView} onNavigate={(view) => handleNavigate(view)} />
+    <div className="flex min-h-screen flex-col overflow-x-clip bg-[#F4F5F4] text-[#101418]">
+      <Header
+        activeView={activeView}
+        onNavigate={(view) => handleNavigate(view)}
+        transparentAtTop={activeView === 'overview'}
+      />
 
       <main className="flex-1">
         {activeView === 'overview' && (
@@ -300,7 +304,7 @@ export default function App() {
 
         {activeView !== 'overview' && (
           <div className="mx-auto max-w-[1320px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+            <div className="overflow-hidden border border-[#DCE0DD] bg-white">
               {activeView === 'dictionary' && (
                 <DictionaryView
                   selectedChar={selectedChar}

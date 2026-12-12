@@ -424,23 +424,18 @@ export function LanguageStudioView({
   return (
     <div className="bg-white">
       {/* Studio Workspace Header & Sub-Tab Bar */}
-      <div className="border-b border-[#E2E8F0] bg-[#F8FAFC] px-4 pt-5 sm:px-6">
-        <div className="flex flex-col justify-between gap-3 pb-4 sm:flex-row sm:items-end">
-          <div>
-            <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0F766E]">
-              Advanced Mandarin Studio
-            </div>
-            <h1 className="mt-0.5 font-editorial text-2xl font-bold tracking-tight text-[#0F172A]">
-              Language Mastery &amp; Writing Studio
-            </h1>
-          </div>
+      <div className="border-b border-[#DCE0DD] bg-[#F4F5F4] px-6 pt-6 sm:px-8">
+        <div className="flex flex-col justify-between gap-3 pb-5 sm:flex-row sm:items-end">
+          <h1 className="font-editorial text-[28px] font-bold tracking-tight text-[#101418] sm:text-3xl">
+            Language mastery and writing studio
+          </h1>
 
           <button
             type="button"
             onClick={onOpenRadicals}
-            className="inline-flex items-center gap-1.5 self-start rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs font-semibold text-[#0F172A] hover:border-[#0F766E] hover:text-[#0F766E] sm:self-auto cursor-pointer"
+            className="inline-flex items-center gap-1.5 self-start text-sm font-semibold text-[#B83227] hover:underline sm:self-auto cursor-pointer"
           >
-            Radical Dictionary (293) <ArrowRight className="h-3.5 w-3.5" />
+            Radical dictionary (293) <ArrowRight className="h-3.5 w-3.5" />
           </button>
         </div>
 
@@ -459,14 +454,14 @@ export function LanguageStudioView({
                 role="tab"
                 aria-selected={active}
                 onClick={() => onSubTabChange(tab.id)}
-                className={`relative flex shrink-0 items-center gap-1.5 whitespace-nowrap px-3 py-2.5 text-xs font-medium cursor-pointer transition-colors ${
+                className={`relative flex shrink-0 items-center gap-1.5 whitespace-nowrap px-3 py-3 text-sm font-medium cursor-pointer transition-colors ${
                   active
-                    ? 'border-b-2 border-[#0F766E] font-semibold text-[#0F766E]'
-                    : 'text-[#475569] hover:text-[#0F172A]'
+                    ? 'border-b-2 border-[#B83227] font-semibold text-[#101418]'
+                    : 'text-[#4B5563] hover:text-[#101418]'
                 }`}
               >
                 <span>{tab.label}</span>
-                <span className="font-hanzi text-[11px] opacity-75">{tab.zh}</span>
+                <span className="font-hanzi text-xs opacity-80">{tab.zh}</span>
               </button>
             );
           })}
@@ -482,8 +477,8 @@ export function LanguageStudioView({
           <div className="border-b border-[#E2E8F0] lg:col-span-4 lg:border-r lg:border-b-0">
             <div className="border-b border-[#E2E8F0] p-4">
               <div className="flex items-center justify-between gap-2 pb-2">
-                <span className="text-xs font-semibold text-[#0F172A]">Chengyu Library</span>
-                <span className="font-mono text-[11px] text-[#0F766E] tabular-nums">
+                <span className="text-xs font-semibold text-[#101418]">Chengyu Library</span>
+                <span className="font-mono text-[11px] text-[#B83227] tabular-nums">
                   {filteredIdioms.length} / {allIdioms.length} idioms
                 </span>
               </div>
@@ -499,7 +494,7 @@ export function LanguageStudioView({
                     setIdiomLimit(40);
                   }}
                   placeholder="Search Chengyu, pinyin, or meaning..."
-                  className="w-full rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] py-2 pr-3 pl-9 text-xs text-[#0F172A] placeholder:text-[#64748B] focus:border-[#0F766E] focus:bg-white focus:outline-none"
+                  className="w-full rounded-lg border border-[#E2E8F0] bg-[#F4F5F4] py-2 pr-3 pl-9 text-xs text-[#101418] placeholder:text-[#64748B] focus:border-[#B83227] focus:bg-white focus:outline-none"
                 />
               </div>
 
@@ -514,8 +509,8 @@ export function LanguageStudioView({
                     }}
                     className={`rounded border px-2 py-0.5 font-mono text-[10px] font-medium cursor-pointer ${
                       idiomHsk === lvl
-                        ? 'border-[#0F172A] bg-[#0F172A] text-white'
-                        : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:border-[#0F172A]'
+                        ? 'border-[#101418] bg-[#101418] text-white'
+                        : 'border-[#E2E8F0] bg-[#F4F5F4] text-[#475569] hover:border-[#101418]'
                     }`}
                   >
                     {lvl}
@@ -534,8 +529,8 @@ export function LanguageStudioView({
                     }}
                     className={`rounded-md border px-2 py-1 text-[11px] font-medium cursor-pointer ${
                       idiomTheme === theme
-                        ? 'border-[#0F766E] bg-[#0F766E] text-white'
-                        : 'border-[#E2E8F0] bg-white text-[#475569] hover:border-[#0F172A]'
+                        ? 'border-[#B83227] bg-[#B83227] text-white'
+                        : 'border-[#E2E8F0] bg-white text-[#475569] hover:border-[#101418]'
                     }`}
                   >
                     {theme}
@@ -555,7 +550,7 @@ export function LanguageStudioView({
                       setIdiomTheme('All');
                       setIdiomHsk('All');
                     }}
-                    className="mt-2 font-semibold text-[#0F766E] hover:underline cursor-pointer"
+                    className="mt-2 font-semibold text-[#B83227] hover:underline cursor-pointer"
                   >
                     Reset filters
                   </button>
@@ -570,7 +565,7 @@ export function LanguageStudioView({
                         type="button"
                         onClick={() => setSelectedIdiomId(item.id)}
                         className={`flex w-full items-start justify-between gap-3 p-4 text-left cursor-pointer transition-colors ${
-                          active ? 'bg-[#F0FDFA]' : 'bg-white hover:bg-[#F8FAFC]'
+                          active ? 'bg-[#FDF2F1]' : 'bg-white hover:bg-[#F4F5F4]'
                         }`}
                       >
                         <div className="min-w-0">
@@ -578,11 +573,11 @@ export function LanguageStudioView({
                             <span className="font-mono text-[11px] text-[#64748B] tabular-nums">
                               {String(idx + 1).padStart(3, '0')}
                             </span>
-                            <span className="font-hanzi text-lg font-semibold text-[#0F172A]">
+                            <span className="font-hanzi text-lg font-semibold text-[#101418]">
                               {item.idiom}
                             </span>
                           </div>
-                          <div className="mt-0.5 font-mono text-[11px] text-[#0F766E]">
+                          <div className="mt-0.5 font-mono text-[11px] text-[#B83227]">
                             {item.pinyin}
                           </div>
                           <p className="mt-1 line-clamp-2 text-xs text-[#475569]">{item.literal}</p>
@@ -599,7 +594,7 @@ export function LanguageStudioView({
                       <button
                         type="button"
                         onClick={() => setIdiomLimit((n) => n + 40)}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2 text-xs font-semibold text-[#0F172A] hover:border-[#0F766E] hover:text-[#0F766E] cursor-pointer"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#F4F5F4] px-4 py-2 text-xs font-semibold text-[#101418] hover:border-[#B83227] hover:text-[#B83227] cursor-pointer"
                       >
                         <ChevronDown className="h-3.5 w-3.5" />
                         Load More Idioms ({filteredIdioms.length - idiomLimit} remaining)
@@ -616,31 +611,31 @@ export function LanguageStudioView({
             <div className="p-5 sm:p-7 lg:col-span-8">
               <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#E2E8F0] pb-5">
                 <div>
-                  <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-[#0F766E]">
+                  <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-[#B83227]">
                     <span>{activeIdiom.theme}</span>
                     <span>·</span>
                     <span>HSK {activeIdiom.hskLevel}</span>
                     <span>·</span>
                     <span className="text-[#64748B]">{activeIdiom.source}</span>
                   </div>
-                  <h2 className="mt-1.5 font-hanzi text-4xl font-bold tracking-wide text-[#0F172A]">
+                  <h2 className="mt-1.5 font-hanzi text-4xl font-bold tracking-wide text-[#101418]">
                     {activeIdiom.idiom}
                   </h2>
-                  <div className="mt-1 font-mono text-sm text-[#0F766E]">{activeIdiom.pinyin}</div>
+                  <div className="mt-1 font-mono text-sm text-[#B83227]">{activeIdiom.pinyin}</div>
                 </div>
 
                 <div className="flex flex-wrap gap-2">
                   <button
                     type="button"
                     onClick={() => void speakMandarin(activeIdiom.idiom)}
-                    className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#0F766E] px-3.5 text-xs font-semibold text-white hover:bg-[#115E59] cursor-pointer"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#B83227] px-3.5 text-xs font-semibold text-white hover:bg-[#96261D] cursor-pointer"
                   >
                     <Volume2 className="h-3.5 w-3.5" /> Pronounce
                   </button>
                   <button
                     type="button"
                     onClick={() => onPracticePassage(activeIdiom.idiom)}
-                    className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3.5 text-xs font-medium text-[#0F172A] hover:border-[#0F172A] cursor-pointer"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3.5 text-xs font-medium text-[#101418] hover:border-[#101418] cursor-pointer"
                   >
                     <PenLine className="h-3.5 w-3.5" /> Write Chengyu
                   </button>
@@ -649,7 +644,7 @@ export function LanguageStudioView({
 
               {/* Character-by-character click tiles */}
               <div className="mt-5">
-                <div className="text-xs font-semibold text-[#0F172A]">
+                <div className="text-xs font-semibold text-[#101418]">
                   Inspect Characters in Dictionary
                 </div>
                 <div className="mt-2 flex flex-wrap gap-2">
@@ -658,7 +653,7 @@ export function LanguageStudioView({
                       key={`${ch}-${idx}`}
                       type="button"
                       onClick={() => onOpenChar(ch)}
-                      className="flex h-12 w-12 items-center justify-center rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] font-hanzi text-2xl text-[#0F172A] hover:border-[#0F766E] hover:text-[#0F766E] cursor-pointer"
+                      className="flex h-12 w-12 items-center justify-center rounded-lg border border-[#E2E8F0] bg-[#F4F5F4] font-hanzi text-2xl text-[#101418] hover:border-[#B83227] hover:text-[#B83227] cursor-pointer"
                       title={`Open ${ch} in Dictionary`}
                     >
                       {ch}
@@ -669,51 +664,51 @@ export function LanguageStudioView({
 
               {/* Literal vs Figurative Meaning */}
               <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
+                <div className="rounded-xl border border-[#E2E8F0] bg-[#F4F5F4] p-4">
                   <div className="font-mono text-[11px] font-semibold uppercase tracking-wide text-[#64748B]">
                     Literal Meaning
                   </div>
-                  <p className="mt-1.5 text-sm font-medium text-[#0F172A]">{activeIdiom.literal}</p>
+                  <p className="mt-1.5 text-sm font-medium text-[#101418]">{activeIdiom.literal}</p>
                 </div>
-                <div className="rounded-xl border border-[#CCFBF1] bg-[#F0FDFA] p-4">
-                  <div className="font-mono text-[11px] font-semibold uppercase tracking-wide text-[#0F766E]">
+                <div className="rounded-xl border border-[#F5D0CD] bg-[#FDF2F1] p-4">
+                  <div className="font-mono text-[11px] font-semibold uppercase tracking-wide text-[#B83227]">
                     Figurative Meaning
                   </div>
-                  <p className="mt-1.5 text-sm text-[#0F172A]">{activeIdiom.meaning}</p>
+                  <p className="mt-1.5 text-sm text-[#101418]">{activeIdiom.meaning}</p>
                 </div>
               </div>
 
               {/* Historical Origin Story */}
               <div className="mt-5 rounded-xl border border-[#E2E8F0] bg-white p-4">
-                <div className="text-xs font-semibold text-[#0F172A]">
+                <div className="text-xs font-semibold text-[#101418]">
                   Historical Origin ({activeIdiom.source})
                 </div>
                 <p className="mt-1.5 text-sm leading-relaxed text-[#334155]">{activeIdiom.origin}</p>
-                <p className="mt-2.5 text-xs text-[#0F766E]">
+                <p className="mt-2.5 text-xs text-[#B83227]">
                   <span className="font-semibold">Usage Tip:</span> {activeIdiom.usageTip}
                 </p>
               </div>
 
               {/* Authentic Examples */}
               <div className="mt-6">
-                <h3 className="text-xs font-semibold text-[#0F172A]">Examples in Modern Context</h3>
+                <h3 className="text-xs font-semibold text-[#101418]">Examples in Modern Context</h3>
                 <div className="mt-3 space-y-3">
                   {activeIdiom.examples.map((ex, idx) => (
                     <div
                       key={idx}
-                      className="flex flex-col justify-between gap-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 sm:flex-row sm:items-start"
+                      className="flex flex-col justify-between gap-3 rounded-xl border border-[#E2E8F0] bg-[#F4F5F4] p-4 sm:flex-row sm:items-start"
                     >
                       <div>
-                        <p className="font-hanzi text-base text-[#0F172A]">{ex.chinese}</p>
-                        <p className="mt-0.5 font-mono text-xs text-[#0F766E]">{ex.pinyin}</p>
+                        <p className="font-hanzi text-base text-[#101418]">{ex.chinese}</p>
+                        <p className="mt-0.5 font-mono text-xs text-[#B83227]">{ex.pinyin}</p>
                         <p className="mt-1 text-xs text-[#475569]">{ex.english}</p>
                       </div>
                       <button
                         type="button"
                         onClick={() => void speakMandarin(ex.chinese)}
-                        className="inline-flex h-8 shrink-0 items-center gap-1 rounded-md border border-[#E2E8F0] bg-white px-2.5 text-xs font-medium text-[#0F172A] hover:border-[#0F172A] cursor-pointer"
+                        className="inline-flex h-8 shrink-0 items-center gap-1 rounded-md border border-[#E2E8F0] bg-white px-2.5 text-xs font-medium text-[#101418] hover:border-[#101418] cursor-pointer"
                       >
-                        <Volume2 className="h-3.5 w-3.5 text-[#0F766E]" /> Listen
+                        <Volume2 className="h-3.5 w-3.5 text-[#B83227]" /> Listen
                       </button>
                     </div>
                   ))}
@@ -733,8 +728,8 @@ export function LanguageStudioView({
           <div className="border-b border-[#E2E8F0] lg:col-span-4 lg:border-r lg:border-b-0">
             <div className="border-b border-[#E2E8F0] p-4">
               <div className="flex items-center justify-between gap-2 pb-2">
-                <span className="text-xs font-semibold text-[#0F172A]">Near-Synonym Sets</span>
-                <span className="font-mono text-[11px] text-[#0F766E] tabular-nums">
+                <span className="text-xs font-semibold text-[#101418]">Near-Synonym Sets</span>
+                <span className="font-mono text-[11px] text-[#B83227] tabular-nums">
                   {filteredSynonyms.length} / {allSynonyms.length} sets
                 </span>
               </div>
@@ -749,7 +744,7 @@ export function LanguageStudioView({
                     setSynonymLimit(35);
                   }}
                   placeholder="Search synonyms (e.g. 觉得, 适合, 提高)..."
-                  className="w-full rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] py-2 pr-3 pl-9 text-xs text-[#0F172A] placeholder:text-[#64748B] focus:border-[#0F766E] focus:bg-white focus:outline-none"
+                  className="w-full rounded-lg border border-[#E2E8F0] bg-[#F4F5F4] py-2 pr-3 pl-9 text-xs text-[#101418] placeholder:text-[#64748B] focus:border-[#B83227] focus:bg-white focus:outline-none"
                 />
               </div>
 
@@ -764,8 +759,8 @@ export function LanguageStudioView({
                     }}
                     className={`rounded border px-2 py-0.5 font-mono text-[10px] font-medium cursor-pointer ${
                       synonymHsk === lvl
-                        ? 'border-[#0F766E] bg-[#0F766E] text-white'
-                        : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:border-[#0F172A]'
+                        ? 'border-[#B83227] bg-[#B83227] text-white'
+                        : 'border-[#E2E8F0] bg-[#F4F5F4] text-[#475569] hover:border-[#101418]'
                     }`}
                   >
                     {lvl}
@@ -784,7 +779,7 @@ export function LanguageStudioView({
                       setSynonymQuery('');
                       setSynonymHsk('All');
                     }}
-                    className="mt-2 font-semibold text-[#0F766E] hover:underline cursor-pointer"
+                    className="mt-2 font-semibold text-[#B83227] hover:underline cursor-pointer"
                   >
                     Reset filters
                   </button>
@@ -799,7 +794,7 @@ export function LanguageStudioView({
                         type="button"
                         onClick={() => setSelectedSynonymId(set.id)}
                         className={`flex w-full items-start justify-between gap-2 p-4 text-left cursor-pointer transition-colors ${
-                          active ? 'bg-[#F0FDFA]' : 'bg-white hover:bg-[#F8FAFC]'
+                          active ? 'bg-[#FDF2F1]' : 'bg-white hover:bg-[#F4F5F4]'
                         }`}
                       >
                         <div className="min-w-0">
@@ -807,13 +802,13 @@ export function LanguageStudioView({
                             <span className="font-mono text-[11px] text-[#64748B] tabular-nums">
                               {String(idx + 1).padStart(3, '0')}
                             </span>
-                            <span className="font-hanzi text-base font-semibold text-[#0F172A]">
+                            <span className="font-hanzi text-base font-semibold text-[#101418]">
                               {set.title}
                             </span>
                           </div>
                           <p className="mt-1 line-clamp-2 text-xs text-[#475569]">{set.summary}</p>
                         </div>
-                        <span className="shrink-0 font-mono text-[11px] text-[#0F766E]">
+                        <span className="shrink-0 font-mono text-[11px] text-[#B83227]">
                           {set.hskLevel}
                         </span>
                       </button>
@@ -825,7 +820,7 @@ export function LanguageStudioView({
                       <button
                         type="button"
                         onClick={() => setSynonymLimit((n) => n + 35)}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2 text-xs font-semibold text-[#0F172A] hover:border-[#0F766E] hover:text-[#0F766E] cursor-pointer"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#F4F5F4] px-4 py-2 text-xs font-semibold text-[#101418] hover:border-[#B83227] hover:text-[#B83227] cursor-pointer"
                       >
                         <ChevronDown className="h-3.5 w-3.5" />
                         Load More Sets ({filteredSynonyms.length - synonymLimit} remaining)
@@ -841,10 +836,10 @@ export function LanguageStudioView({
           {activeSynonym && (
             <div className="p-5 sm:p-7 lg:col-span-8">
               <div className="border-b border-[#E2E8F0] pb-4">
-                <div className="font-mono text-xs font-semibold text-[#0F766E]">
+                <div className="font-mono text-xs font-semibold text-[#B83227]">
                   {activeSynonym.hskLevel} · Nuance Comparison
                 </div>
-                <h2 className="mt-1 font-hanzi text-3xl font-bold text-[#0F172A]">
+                <h2 className="mt-1 font-hanzi text-3xl font-bold text-[#101418]">
                   {activeSynonym.title}
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-[#334155]">
@@ -861,21 +856,21 @@ export function LanguageStudioView({
                 {activeSynonym.words.map((w) => (
                   <div
                     key={w.word}
-                    className="flex flex-col justify-between rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4"
+                    className="flex flex-col justify-between rounded-xl border border-[#E2E8F0] bg-[#F4F5F4] p-4"
                   >
                     <div>
                       <div className="flex items-baseline justify-between gap-2">
                         <div>
-                          <span className="font-hanzi text-2xl font-bold text-[#0F172A]">
+                          <span className="font-hanzi text-2xl font-bold text-[#101418]">
                             {w.word}
                           </span>
-                          <span className="ml-2 font-mono text-xs text-[#0F766E]">{w.pinyin}</span>
+                          <span className="ml-2 font-mono text-xs text-[#B83227]">{w.pinyin}</span>
                         </div>
                         <button
                           type="button"
                           onClick={() => void speakMandarin(w.word)}
                           aria-label={`Pronounce ${w.word}`}
-                          className="flex h-7 w-7 items-center justify-center rounded-md border border-[#E2E8F0] bg-white text-[#0F172A] hover:border-[#0F766E] cursor-pointer"
+                          className="flex h-7 w-7 items-center justify-center rounded-md border border-[#E2E8F0] bg-white text-[#101418] hover:border-[#B83227] cursor-pointer"
                         >
                           <Volume2 className="h-3.5 w-3.5" />
                         </button>
@@ -883,7 +878,7 @@ export function LanguageStudioView({
                       <div className="mt-1.5 font-mono text-[11px] text-[#64748B]">
                         {w.register}
                       </div>
-                      <p className="mt-2.5 text-xs leading-relaxed text-[#0F172A]">
+                      <p className="mt-2.5 text-xs leading-relaxed text-[#101418]">
                         {w.coreNuance}
                       </p>
                       <div className="mt-2.5 rounded-md bg-white px-2.5 py-1.5 font-mono text-[11px] text-[#334155]">
@@ -893,12 +888,12 @@ export function LanguageStudioView({
 
                     <div className="mt-4 border-t border-[#E2E8F0] pt-3">
                       <div className="flex items-start justify-between gap-2">
-                        <p className="font-hanzi text-sm text-[#0F172A]">{w.example}</p>
+                        <p className="font-hanzi text-sm text-[#101418]">{w.example}</p>
                         <button
                           type="button"
                           onClick={() => void speakMandarin(w.example)}
                           aria-label={`Listen to ${w.word} example`}
-                          className="shrink-0 text-[#0F766E] hover:text-[#0F172A] cursor-pointer"
+                          className="shrink-0 text-[#B83227] hover:text-[#101418] cursor-pointer"
                         >
                           <Volume2 className="h-3.5 w-3.5" />
                         </button>
@@ -914,7 +909,7 @@ export function LanguageStudioView({
 
               {/* Common Learner Mistake */}
               <div className="mt-6 rounded-xl border border-[#E2E8F0] bg-white p-4">
-                <div className="text-xs font-semibold text-[#0F172A]">Common Learner Pitfall</div>
+                <div className="text-xs font-semibold text-[#101418]">Common Learner Pitfall</div>
                 <div className="mt-2.5 grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <div className="rounded-lg bg-rose-50/70 p-3">
                     <div className="font-mono text-[11px] font-semibold text-rose-700">AVOID</div>
@@ -922,11 +917,11 @@ export function LanguageStudioView({
                       {activeSynonym.commonMistake.wrong}
                     </p>
                   </div>
-                  <div className="rounded-lg bg-[#F0FDFA] p-3">
-                    <div className="font-mono text-[11px] font-semibold text-[#0F766E]">
+                  <div className="rounded-lg bg-[#FDF2F1] p-3">
+                    <div className="font-mono text-[11px] font-semibold text-[#B83227]">
                       NATURAL
                     </div>
-                    <p className="mt-1 font-hanzi text-sm text-[#0F172A]">
+                    <p className="mt-1 font-hanzi text-sm text-[#101418]">
                       {activeSynonym.commonMistake.right}
                     </p>
                   </div>
@@ -938,7 +933,7 @@ export function LanguageStudioView({
 
               {/* Quick Check Interactive Quiz */}
               <div className="mt-6 border-t border-[#E2E8F0] pt-5">
-                <h3 className="text-xs font-semibold text-[#0F172A]">Quick Check</h3>
+                <h3 className="text-xs font-semibold text-[#101418]">Quick Check</h3>
                 <div className="mt-3 space-y-4">
                   {activeSynonym.quiz.map((q, qIdx) => {
                     const key = `${activeSynonym.id}-${qIdx}`;
@@ -948,16 +943,16 @@ export function LanguageStudioView({
                     return (
                       <div
                         key={key}
-                        className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4"
+                        className="rounded-xl border border-[#E2E8F0] bg-[#F4F5F4] p-4"
                       >
-                        <p className="font-hanzi text-base text-[#0F172A]">{q.prompt}</p>
+                        <p className="font-hanzi text-base text-[#101418]">{q.prompt}</p>
                         <p className="mt-0.5 text-xs text-[#64748B]">{q.english}</p>
                         <div className="mt-3 flex flex-wrap gap-2">
                           {q.options.map((opt, optIdx) => {
                             let cls =
-                              'border-[#E2E8F0] bg-white text-[#0F172A] hover:border-[#0F766E]';
+                              'border-[#E2E8F0] bg-white text-[#101418] hover:border-[#B83227]';
                             if (answered && optIdx === q.answerIndex) {
-                              cls = 'border-[#0F766E] bg-[#0F766E] text-white';
+                              cls = 'border-[#B83227] bg-[#B83227] text-white';
                             } else if (answered && chosen === optIdx && !isCorrect) {
                               cls = 'border-rose-500 bg-rose-50 text-rose-700';
                             }
@@ -978,7 +973,7 @@ export function LanguageStudioView({
                         {answered && (
                           <div
                             className={`mt-3 flex items-start gap-2 text-xs ${
-                              isCorrect ? 'text-[#0F766E]' : 'text-rose-700'
+                              isCorrect ? 'text-[#B83227]' : 'text-rose-700'
                             }`}
                           >
                             {isCorrect ? (
@@ -1006,8 +1001,8 @@ export function LanguageStudioView({
         <section className="p-5 sm:p-6">
           <div className="flex flex-col justify-between gap-4 border-b border-[#E2E8F0] pb-5 sm:flex-row sm:items-center">
             <div>
-              <h2 className="font-editorial text-xl font-semibold text-[#0F172A]">
-                Collocation Trainer <span className="font-hanzi text-[#0F766E]">词语搭配</span>
+              <h2 className="font-editorial text-xl font-semibold text-[#101418]">
+                Collocation Trainer <span className="font-hanzi text-[#B83227]">词语搭配</span>
               </h2>
               <p className="mt-1 text-xs text-[#475569]">
                 Master {ALL_COLLOCATIONS.length} natural word partnerships native Mandarin speakers
@@ -1018,15 +1013,15 @@ export function LanguageStudioView({
             <div
               role="group"
               aria-label="Collocation mode"
-              className="inline-flex shrink-0 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-1"
+              className="inline-flex shrink-0 rounded-lg border border-[#E2E8F0] bg-[#F4F5F4] p-1"
             >
               <button
                 type="button"
                 onClick={() => setCollMode('reference')}
                 className={`rounded-md px-3.5 py-1.5 text-xs font-medium cursor-pointer ${
                   collMode === 'reference'
-                    ? 'bg-[#0F172A] text-white'
-                    : 'text-[#475569] hover:text-[#0F172A]'
+                    ? 'bg-[#101418] text-white'
+                    : 'text-[#475569] hover:text-[#101418]'
                 }`}
               >
                 Reference ({ALL_COLLOCATIONS.length})
@@ -1036,8 +1031,8 @@ export function LanguageStudioView({
                 onClick={() => setCollMode('trainer')}
                 className={`rounded-md px-3.5 py-1.5 text-xs font-medium cursor-pointer ${
                   collMode === 'trainer'
-                    ? 'bg-[#0F766E] text-white'
-                    : 'text-[#475569] hover:text-[#0F172A]'
+                    ? 'bg-[#B83227] text-white'
+                    : 'text-[#475569] hover:text-[#101418]'
                 }`}
               >
                 Interactive Quiz
@@ -1060,8 +1055,8 @@ export function LanguageStudioView({
                   }}
                   className={`rounded-md border px-3 py-1 text-xs font-medium cursor-pointer ${
                     collPatternFilter === pat
-                      ? 'border-[#0F766E] bg-[#0F766E] text-white'
-                      : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:border-[#0F172A]'
+                      ? 'border-[#B83227] bg-[#B83227] text-white'
+                      : 'border-[#E2E8F0] bg-[#F4F5F4] text-[#475569] hover:border-[#101418]'
                   }`}
                 >
                   {pat}
@@ -1082,8 +1077,8 @@ export function LanguageStudioView({
                   }}
                   className={`rounded border px-2 py-1 font-mono text-[11px] font-medium cursor-pointer ${
                     collHskFilter === lvl
-                      ? 'border-[#0F172A] bg-[#0F172A] text-white'
-                      : 'border-[#E2E8F0] bg-white text-[#475569] hover:border-[#0F172A]'
+                      ? 'border-[#101418] bg-[#101418] text-white'
+                      : 'border-[#E2E8F0] bg-white text-[#475569] hover:border-[#101418]'
                   }`}
                 >
                   {lvl}
@@ -1106,7 +1101,7 @@ export function LanguageStudioView({
                       setCollLimit(24);
                     }}
                     placeholder="Search pairs, pinyin, or English meaning..."
-                    className="w-full rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] py-2 pr-3 pl-9 text-xs text-[#0F172A] placeholder:text-[#64748B] focus:border-[#0F766E] focus:bg-white focus:outline-none"
+                    className="w-full rounded-lg border border-[#E2E8F0] bg-[#F4F5F4] py-2 pr-3 pl-9 text-xs text-[#101418] placeholder:text-[#64748B] focus:border-[#B83227] focus:bg-white focus:outline-none"
                   />
                 </div>
                 <span className="font-mono text-xs text-[#64748B] tabular-nums">
@@ -1115,7 +1110,7 @@ export function LanguageStudioView({
               </div>
 
               {visibleCollocations.length === 0 ? (
-                <div className="mt-6 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-8 text-center text-xs text-[#64748B]">
+                <div className="mt-6 rounded-xl border border-[#E2E8F0] bg-[#F4F5F4] p-8 text-center text-xs text-[#64748B]">
                   <p>No collocations match your active search and filters.</p>
                   <button
                     type="button"
@@ -1124,7 +1119,7 @@ export function LanguageStudioView({
                       setCollPatternFilter('All');
                       setCollHskFilter('All');
                     }}
-                    className="mt-2 font-semibold text-[#0F766E] hover:underline cursor-pointer"
+                    className="mt-2 font-semibold text-[#B83227] hover:underline cursor-pointer"
                   >
                     Reset filters
                   </button>
@@ -1135,7 +1130,7 @@ export function LanguageStudioView({
                     {visibleCollocations.map((item) => (
                       <div
                         key={item.id}
-                        className="flex flex-col justify-between rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4"
+                        className="flex flex-col justify-between rounded-xl border border-[#E2E8F0] bg-[#F4F5F4] p-4"
                       >
                         <div>
                           <div className="flex items-start justify-between gap-2">
@@ -1143,35 +1138,35 @@ export function LanguageStudioView({
                               <div className="font-mono text-[11px] text-[#64748B]">
                                 {item.patternType} · HSK {item.hskLevel}
                               </div>
-                              <div className="mt-1 flex items-center gap-1.5 font-hanzi text-2xl font-bold text-[#0F172A]">
-                                <span className="text-[#0F766E]">{item.partnerA}</span>
+                              <div className="mt-1 flex items-center gap-1.5 font-hanzi text-2xl font-bold text-[#101418]">
+                                <span className="text-[#B83227]">{item.partnerA}</span>
                                 <span className="text-sm font-normal text-[#94A3B8]">+</span>
                                 <span>{item.partnerB}</span>
                               </div>
-                              <div className="font-mono text-xs text-[#0F766E]">{item.pinyin}</div>
+                              <div className="font-mono text-xs text-[#B83227]">{item.pinyin}</div>
                             </div>
                             <button
                               type="button"
                               onClick={() => void speakMandarin(item.pair)}
                               aria-label={`Pronounce ${item.pair}`}
-                              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#E2E8F0] bg-white text-[#0F172A] hover:border-[#0F766E] cursor-pointer"
+                              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#E2E8F0] bg-white text-[#101418] hover:border-[#B83227] cursor-pointer"
                             >
                               <Volume2 className="h-3.5 w-3.5" />
                             </button>
                           </div>
 
-                          <p className="mt-2 text-xs font-medium text-[#0F172A]">{item.meaning}</p>
+                          <p className="mt-2 text-xs font-medium text-[#101418]">{item.meaning}</p>
                           <p className="mt-1 text-[11px] text-rose-700">{item.commonTrap}</p>
                         </div>
 
                         <div className="mt-3 border-t border-[#E2E8F0] pt-3">
                           <div className="flex items-start justify-between gap-2">
-                            <p className="font-hanzi text-sm text-[#0F172A]">{item.example}</p>
+                            <p className="font-hanzi text-sm text-[#101418]">{item.example}</p>
                             <button
                               type="button"
                               onClick={() => void speakMandarin(item.example)}
                               aria-label={`Listen to ${item.pair} example`}
-                              className="shrink-0 text-[#0F766E] hover:text-[#0F172A] cursor-pointer"
+                              className="shrink-0 text-[#B83227] hover:text-[#101418] cursor-pointer"
                             >
                               <Volume2 className="h-3.5 w-3.5" />
                             </button>
@@ -1187,7 +1182,7 @@ export function LanguageStudioView({
                       <button
                         type="button"
                         onClick={() => setCollLimit((n) => n + 24)}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-5 py-2.5 text-xs font-semibold text-[#0F172A] hover:border-[#0F766E] hover:text-[#0F766E] cursor-pointer"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-5 py-2.5 text-xs font-semibold text-[#101418] hover:border-[#B83227] hover:text-[#B83227] cursor-pointer"
                       >
                         <ChevronDown className="h-3.5 w-3.5" />
                         Load More Collocations ({filteredCollocations.length - collLimit} remaining)
@@ -1198,9 +1193,9 @@ export function LanguageStudioView({
               )}
             </div>
           ) : (
-            <div className="mx-auto mt-6 max-w-2xl rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6">
+            <div className="mx-auto mt-6 max-w-2xl rounded-2xl border border-[#E2E8F0] bg-[#F4F5F4] p-6">
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span className="font-mono font-semibold text-[#0F766E] tabular-nums">
+                <span className="font-mono font-semibold text-[#B83227] tabular-nums">
                   Question {String((drillIndex % drillPool.length) + 1).padStart(2, '0')} /{' '}
                   {drillPool.length} · {currentDrill.patternType} · HSK {currentDrill.hskLevel}
                 </span>
@@ -1211,7 +1206,7 @@ export function LanguageStudioView({
                   <button
                     type="button"
                     onClick={handleShuffleDrill}
-                    className="inline-flex items-center gap-1 text-[#0F766E] hover:text-[#0F172A] cursor-pointer"
+                    className="inline-flex items-center gap-1 text-[#B83227] hover:text-[#101418] cursor-pointer"
                   >
                     <Shuffle className="h-3 w-3" /> Shuffle
                   </button>
@@ -1223,19 +1218,19 @@ export function LanguageStudioView({
                       setDrillPicked(null);
                       setDrillScore({ correct: 0, total: 0 });
                     }}
-                    className="inline-flex items-center gap-1 text-[#64748B] hover:text-[#0F172A] cursor-pointer"
+                    className="inline-flex items-center gap-1 text-[#64748B] hover:text-[#101418] cursor-pointer"
                   >
                     <RotateCcw className="h-3 w-3" /> Reset
                   </button>
                 </div>
               </div>
 
-              <p className="mt-5 font-hanzi text-2xl leading-relaxed text-[#0F172A]">
+              <p className="mt-5 font-hanzi text-2xl leading-relaxed text-[#101418]">
                 {currentDrill.drillPrompt}
               </p>
               <p className="mt-1.5 text-xs text-[#64748B]">
                 Choose the natural Mandarin collocation partner for{' '}
-                <span className="font-hanzi font-semibold text-[#0F172A]">
+                <span className="font-hanzi font-semibold text-[#101418]">
                   {currentDrill.partnerB}
                 </span>{' '}
                 (
@@ -1251,10 +1246,10 @@ export function LanguageStudioView({
               <div className="mt-5 grid grid-cols-2 gap-3">
                 {drillOptions.map((opt) => {
                   let style =
-                    'border-[#E2E8F0] bg-white text-[#0F172A] hover:border-[#0F766E]';
+                    'border-[#E2E8F0] bg-white text-[#101418] hover:border-[#B83227]';
                   if (drillPicked !== null) {
                     if (opt === currentDrill.correctAnswer) {
-                      style = 'border-[#0F766E] bg-[#0F766E] text-white';
+                      style = 'border-[#B83227] bg-[#B83227] text-white';
                     } else if (opt === drillPicked) {
                       style = 'border-rose-500 bg-rose-50 text-rose-700';
                     }
@@ -1278,7 +1273,7 @@ export function LanguageStudioView({
                     <div
                       className={`flex items-center gap-2 text-sm font-semibold ${
                         drillPicked === currentDrill.correctAnswer
-                          ? 'text-[#0F766E]'
+                          ? 'text-[#B83227]'
                           : 'text-rose-700'
                       }`}
                     >
@@ -1298,7 +1293,7 @@ export function LanguageStudioView({
                           currentDrill.drillPrompt.replace('____', currentDrill.correctAnswer)
                         )
                       }
-                      className="inline-flex items-center gap-1 text-xs font-medium text-[#0F766E] cursor-pointer"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[#B83227] cursor-pointer"
                     >
                       <Volume2 className="h-3.5 w-3.5" /> Listen
                     </button>
@@ -1307,7 +1302,7 @@ export function LanguageStudioView({
                   <button
                     type="button"
                     onClick={handleNextDrill}
-                    className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-[#0F172A] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1E293B] cursor-pointer"
+                    className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-[#101418] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1E293B] cursor-pointer"
                   >
                     Next Collocation <ArrowRight className="h-3.5 w-3.5" />
                   </button>
@@ -1327,9 +1322,9 @@ export function LanguageStudioView({
           <div className="border-b border-[#E2E8F0] pb-6">
             <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
               <div>
-                <h2 className="font-editorial text-xl font-semibold text-[#0F172A]">
+                <h2 className="font-editorial text-xl font-semibold text-[#101418]">
                   Essential Classical Function Words{' '}
-                  <span className="font-hanzi text-[#0F766E]">文言虚词</span>
+                  <span className="font-hanzi text-[#B83227]">文言虚词</span>
                 </h2>
                 <p className="mt-1 text-xs text-[#475569]">
                   {EXPANDED_CLASSICAL_PARTICLES.length} classical particles and literary markers
@@ -1346,14 +1341,14 @@ export function LanguageStudioView({
                     value={particleQuery}
                     onChange={(e) => setParticleQuery(e.target.value)}
                     placeholder="Filter particles (之, 乎, 盖)..."
-                    className="w-full rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] py-1.5 pr-3 pl-8 text-xs text-[#0F172A] placeholder:text-[#64748B] focus:border-[#0F766E] focus:bg-white focus:outline-none"
+                    className="w-full rounded-lg border border-[#E2E8F0] bg-[#F4F5F4] py-1.5 pr-3 pl-8 text-xs text-[#101418] placeholder:text-[#64748B] focus:border-[#B83227] focus:bg-white focus:outline-none"
                   />
                 </div>
                 {!particleQuery.trim() && (
                   <button
                     type="button"
                     onClick={() => setShowAllParticles((v) => !v)}
-                    className="rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-semibold text-[#0F766E] hover:border-[#0F766E] cursor-pointer"
+                    className="rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-semibold text-[#B83227] hover:border-[#B83227] cursor-pointer"
                   >
                     {showAllParticles
                       ? 'Show Core 8'
@@ -1367,34 +1362,34 @@ export function LanguageStudioView({
               {visibleParticles.map((p) => (
                 <div
                   key={p.char}
-                  className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5"
+                  className="rounded-xl border border-[#E2E8F0] bg-[#F4F5F4] p-3.5"
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-baseline gap-2">
                       <button
                         type="button"
                         onClick={() => onOpenChar(p.char)}
-                        className="font-hanzi text-2xl font-bold text-[#0F766E] hover:underline cursor-pointer"
+                        className="font-hanzi text-2xl font-bold text-[#B83227] hover:underline cursor-pointer"
                       >
                         {p.char}
                       </button>
                       <span className="font-mono text-xs text-[#64748B]">{p.pinyin}</span>
                     </div>
-                    <span className="font-hanzi text-xs font-medium text-[#0F172A]">
+                    <span className="font-hanzi text-xs font-medium text-[#101418]">
                       ≈ {p.modernEquivalent}
                     </span>
                   </div>
                   <p className="mt-2 text-xs leading-relaxed text-[#334155]">{p.coreRole}</p>
                   <div className="mt-2.5 border-t border-[#E2E8F0] pt-2">
                     <div className="flex items-center justify-between gap-1">
-                      <span className="font-hanzi text-xs font-medium text-[#0F172A]">
+                      <span className="font-hanzi text-xs font-medium text-[#101418]">
                         {p.classicalExample}
                       </span>
                       <button
                         type="button"
                         onClick={() => void speakMandarin(p.classicalExample)}
                         aria-label={`Listen to ${p.char} classical example`}
-                        className="shrink-0 text-[#0F766E] cursor-pointer"
+                        className="shrink-0 text-[#B83227] cursor-pointer"
                       >
                         <Volume2 className="h-3.5 w-3.5" />
                       </button>
@@ -1410,7 +1405,7 @@ export function LanguageStudioView({
           <div className="mt-6">
             <div className="flex flex-col justify-between gap-3 pb-4 lg:flex-row lg:items-center">
               <div>
-                <h3 className="text-sm font-semibold text-[#0F172A]">
+                <h3 className="text-sm font-semibold text-[#101418]">
                   Guided Classical Anthology ({filteredClassicalTexts.length} /{' '}
                   {EXPANDED_CLASSICAL_TEXTS.length} readings)
                 </h3>
@@ -1425,8 +1420,8 @@ export function LanguageStudioView({
                       }}
                       className={`rounded-md border px-2.5 py-1 text-[11px] font-medium cursor-pointer ${
                         classicalTrack === track
-                          ? 'border-[#0F766E] bg-[#0F766E] text-white'
-                          : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:border-[#0F172A]'
+                          ? 'border-[#B83227] bg-[#B83227] text-white'
+                          : 'border-[#E2E8F0] bg-[#F4F5F4] text-[#475569] hover:border-[#101418]'
                       }`}
                     >
                       {track}
@@ -1446,8 +1441,8 @@ export function LanguageStudioView({
                     }}
                     className={`rounded border px-2 py-1 font-mono text-[10px] font-medium cursor-pointer ${
                       classicalDiff === diff
-                        ? 'border-[#0F172A] bg-[#0F172A] text-white'
-                        : 'border-[#E2E8F0] bg-white text-[#475569] hover:border-[#0F172A]'
+                        ? 'border-[#101418] bg-[#101418] text-white'
+                        : 'border-[#E2E8F0] bg-white text-[#475569] hover:border-[#101418]'
                     }`}
                   >
                     {diff}
@@ -1469,7 +1464,7 @@ export function LanguageStudioView({
                       setClassicalLimit(25);
                     }}
                     placeholder="Search title, source, quote, or theme..."
-                    className="w-full rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] py-2 pr-3 pl-9 text-xs text-[#0F172A] placeholder:text-[#64748B] focus:border-[#0F766E] focus:bg-white focus:outline-none"
+                    className="w-full rounded-lg border border-[#E2E8F0] bg-[#F4F5F4] py-2 pr-3 pl-9 text-xs text-[#101418] placeholder:text-[#64748B] focus:border-[#B83227] focus:bg-white focus:outline-none"
                   />
                 </div>
 
@@ -1483,17 +1478,17 @@ export function LanguageStudioView({
                         onClick={() => setSelectedClassicalId(txt.id)}
                         className={`w-full rounded-xl border p-3.5 text-left cursor-pointer transition-colors ${
                           active
-                            ? 'border-[#0F766E] bg-[#F0FDFA]'
-                            : 'border-[#E2E8F0] bg-white hover:bg-[#F8FAFC]'
+                            ? 'border-[#B83227] bg-[#FDF2F1]'
+                            : 'border-[#E2E8F0] bg-white hover:bg-[#F4F5F4]'
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span className="font-mono text-[11px] text-[#64748B] tabular-nums">
                             {String(idx + 1).padStart(3, '0')} · {txt.difficulty}
                           </span>
-                          <span className="text-[11px] text-[#0F766E]">{txt.era}</span>
+                          <span className="text-[11px] text-[#B83227]">{txt.era}</span>
                         </div>
-                        <div className="mt-1 font-hanzi text-base font-semibold text-[#0F172A]">
+                        <div className="mt-1 font-hanzi text-base font-semibold text-[#101418]">
                           {txt.title}
                         </div>
                         <div className="mt-0.5 text-xs text-[#475569]">{txt.theme}</div>
@@ -1506,7 +1501,7 @@ export function LanguageStudioView({
                       <button
                         type="button"
                         onClick={() => setClassicalLimit((n) => n + 25)}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2 text-xs font-semibold text-[#0F172A] hover:border-[#0F766E] hover:text-[#0F766E] cursor-pointer"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#F4F5F4] px-4 py-2 text-xs font-semibold text-[#101418] hover:border-[#B83227] hover:text-[#B83227] cursor-pointer"
                       >
                         <ChevronDown className="h-3.5 w-3.5" />
                         Load More Readings ({filteredClassicalTexts.length - classicalLimit}{' '}
@@ -1518,13 +1513,13 @@ export function LanguageStudioView({
               </div>
 
               {activeClassical && (
-                <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5 lg:col-span-8">
+                <div className="rounded-2xl border border-[#E2E8F0] bg-[#F4F5F4] p-5 lg:col-span-8">
                   <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#E2E8F0] pb-4">
                     <div>
-                      <div className="font-mono text-xs text-[#0F766E]">
+                      <div className="font-mono text-xs text-[#B83227]">
                         {activeClassical.track} · {activeClassical.source} · {activeClassical.era}
                       </div>
-                      <h3 className="mt-1 font-hanzi text-2xl font-bold text-[#0F172A]">
+                      <h3 className="mt-1 font-hanzi text-2xl font-bold text-[#101418]">
                         {activeClassical.title}
                       </h3>
                       <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">
@@ -1538,7 +1533,7 @@ export function LanguageStudioView({
                         onClick={() => setShowClassicalPinyin((v) => !v)}
                         className={`rounded-md border px-2.5 py-1 text-xs font-medium cursor-pointer ${
                           showClassicalPinyin
-                            ? 'border-[#0F766E] bg-[#0F766E] text-white'
+                            ? 'border-[#B83227] bg-[#B83227] text-white'
                             : 'border-[#E2E8F0] bg-white text-[#475569]'
                         }`}
                       >
@@ -1549,7 +1544,7 @@ export function LanguageStudioView({
                         onClick={() => setShowModernVernacular((v) => !v)}
                         className={`rounded-md border px-2.5 py-1 text-xs font-medium cursor-pointer ${
                           showModernVernacular
-                            ? 'border-[#0F172A] bg-[#0F172A] text-white'
+                            ? 'border-[#101418] bg-[#101418] text-white'
                             : 'border-[#E2E8F0] bg-white text-[#475569]'
                         }`}
                       >
@@ -1560,9 +1555,9 @@ export function LanguageStudioView({
                         onClick={() =>
                           void speakMandarin(activeClassical.lines.map((l) => l.classical).join(''))
                         }
-                        className="inline-flex items-center gap-1 rounded-md border border-[#E2E8F0] bg-white px-2.5 py-1 text-xs font-medium text-[#0F172A] hover:border-[#0F766E] cursor-pointer"
+                        className="inline-flex items-center gap-1 rounded-md border border-[#E2E8F0] bg-white px-2.5 py-1 text-xs font-medium text-[#101418] hover:border-[#B83227] cursor-pointer"
                       >
-                        <Volume2 className="h-3.5 w-3.5 text-[#0F766E]" /> Recite All
+                        <Volume2 className="h-3.5 w-3.5 text-[#B83227]" /> Recite All
                       </button>
                     </div>
                   </div>
@@ -1571,24 +1566,24 @@ export function LanguageStudioView({
                     {activeClassical.lines.map((line, idx) => (
                       <div key={idx} className="rounded-xl border border-[#E2E8F0] bg-white p-4">
                         <div className="flex items-start justify-between gap-2">
-                          <p className="font-hanzi text-lg font-medium text-[#0F172A]">
+                          <p className="font-hanzi text-lg font-medium text-[#101418]">
                             {line.classical}
                           </p>
                           <button
                             type="button"
                             onClick={() => void speakMandarin(line.classical)}
                             aria-label={`Recite classical line ${idx + 1}`}
-                            className="shrink-0 text-[#0F766E] hover:text-[#0F172A] cursor-pointer"
+                            className="shrink-0 text-[#B83227] hover:text-[#101418] cursor-pointer"
                           >
                             <Volume2 className="h-4 w-4" />
                           </button>
                         </div>
                         {showClassicalPinyin && (
-                          <p className="mt-1 font-mono text-xs text-[#0F766E]">{line.pinyin}</p>
+                          <p className="mt-1 font-mono text-xs text-[#B83227]">{line.pinyin}</p>
                         )}
                         {showModernVernacular && (
                           <p className="mt-2 font-hanzi text-xs text-[#334155]">
-                            <span className="font-semibold text-[#0F172A]">白话：</span>
+                            <span className="font-semibold text-[#101418]">白话：</span>
                             {line.modern}
                           </p>
                         )}
@@ -1599,14 +1594,14 @@ export function LanguageStudioView({
 
                   {/* Key Classical Word Glosses */}
                   <div className="mt-5 border-t border-[#E2E8F0] pt-4">
-                    <div className="text-xs font-semibold text-[#0F172A]">Key Classical Glosses</div>
+                    <div className="text-xs font-semibold text-[#101418]">Key Classical Glosses</div>
                     <div className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
                       {activeClassical.keyGlosses.map((g) => (
                         <div
                           key={g.word}
                           className="flex items-baseline gap-2 rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-xs"
                         >
-                          <span className="font-hanzi text-base font-bold text-[#0F766E]">
+                          <span className="font-hanzi text-base font-bold text-[#B83227]">
                             {g.word}
                           </span>
                           <span className="font-mono text-[11px] text-[#64748B]">{g.pinyin}</span>
@@ -1629,8 +1624,8 @@ export function LanguageStudioView({
         <section className="p-5 sm:p-6">
           <div className="flex flex-col justify-between gap-4 border-b border-[#E2E8F0] pb-5 lg:flex-row lg:items-center">
             <div>
-              <h2 className="font-editorial text-xl font-semibold text-[#0F172A]">
-                Academic Chinese <span className="font-hanzi text-[#0F766E]">学术汉语</span>
+              <h2 className="font-editorial text-xl font-semibold text-[#101418]">
+                Academic Chinese <span className="font-hanzi text-[#B83227]">学术汉语</span>
               </h2>
               <p className="mt-1 text-xs text-[#475569]">
                 {totalAcademicTerms.toLocaleString()} specialized HSK 4–9 vocabulary terms and 40
@@ -1649,7 +1644,7 @@ export function LanguageStudioView({
                   setAcademicLimit(20);
                 }}
                 placeholder="Filter terms in this discipline..."
-                className="w-full rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] py-2 pr-3 pl-9 text-xs text-[#0F172A] placeholder:text-[#64748B] focus:border-[#0F766E] focus:bg-white focus:outline-none"
+                className="w-full rounded-lg border border-[#E2E8F0] bg-[#F4F5F4] py-2 pr-3 pl-9 text-xs text-[#101418] placeholder:text-[#64748B] focus:border-[#B83227] focus:bg-white focus:outline-none"
               />
             </div>
           </div>
@@ -1671,18 +1666,18 @@ export function LanguageStudioView({
                   }}
                   className={`rounded-xl border p-3.5 text-left cursor-pointer transition-colors ${
                     active
-                      ? 'border-[#0F766E] bg-[#F0FDFA]'
-                      : 'border-[#E2E8F0] bg-white hover:bg-[#F8FAFC]'
+                      ? 'border-[#B83227] bg-[#FDF2F1]'
+                      : 'border-[#E2E8F0] bg-white hover:bg-[#F4F5F4]'
                   }`}
                 >
                   <div className="flex items-baseline justify-between gap-2">
-                    <span className="text-xs font-semibold text-[#0F172A]">{domain.label}</span>
-                    <span className="font-hanzi text-xs font-medium text-[#0F766E]">
+                    <span className="text-xs font-semibold text-[#101418]">{domain.label}</span>
+                    <span className="font-hanzi text-xs font-medium text-[#B83227]">
                       {domain.chineseLabel}
                     </span>
                   </div>
                   <p className="mt-1 line-clamp-2 text-[11px] text-[#64748B]">{domain.summary}</p>
-                  <div className="mt-2 font-mono text-[10px] font-medium text-[#0F766E] tabular-nums">
+                  <div className="mt-2 font-mono text-[10px] font-medium text-[#B83227] tabular-nums">
                     {domain.terms.length} terms · {domain.frames.length} frames
                   </div>
                 </button>
@@ -1703,8 +1698,8 @@ export function LanguageStudioView({
                   }}
                   className={`rounded border px-2.5 py-1 font-mono text-[11px] font-medium cursor-pointer ${
                     academicHsk === band
-                      ? 'border-[#0F172A] bg-[#0F172A] text-white'
-                      : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:border-[#0F172A]'
+                      ? 'border-[#101418] bg-[#101418] text-white'
+                      : 'border-[#E2E8F0] bg-[#F4F5F4] text-[#475569] hover:border-[#101418]'
                   }`}
                 >
                   {band}
@@ -1721,16 +1716,16 @@ export function LanguageStudioView({
             {visibleAcademicTerms.map((term) => (
               <div
                 key={term.term}
-                className="flex flex-col justify-between rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4"
+                className="flex flex-col justify-between rounded-xl border border-[#E2E8F0] bg-[#F4F5F4] p-4"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <div className="flex items-baseline gap-2">
-                        <span className="font-hanzi text-2xl font-bold text-[#0F172A]">
+                        <span className="font-hanzi text-2xl font-bold text-[#101418]">
                           {term.term}
                         </span>
-                        <span className="font-mono text-xs text-[#0F766E]">{term.pinyin}</span>
+                        <span className="font-mono text-xs text-[#B83227]">{term.pinyin}</span>
                       </div>
                       <p className="mt-1 text-xs font-medium text-[#334155]">{term.english}</p>
                     </div>
@@ -1740,7 +1735,7 @@ export function LanguageStudioView({
                         type="button"
                         onClick={() => void speakMandarin(term.term)}
                         aria-label={`Pronounce ${term.term}`}
-                        className="flex h-8 w-8 items-center justify-center rounded-md border border-[#E2E8F0] bg-white text-[#0F172A] hover:border-[#0F766E] cursor-pointer"
+                        className="flex h-8 w-8 items-center justify-center rounded-md border border-[#E2E8F0] bg-white text-[#101418] hover:border-[#B83227] cursor-pointer"
                       >
                         <Volume2 className="h-3.5 w-3.5" />
                       </button>
@@ -1761,12 +1756,12 @@ export function LanguageStudioView({
 
                 <div className="mt-3.5 border-t border-[#E2E8F0] pt-3">
                   <div className="flex items-start justify-between gap-2">
-                    <p className="font-hanzi text-sm text-[#0F172A]">{term.example}</p>
+                    <p className="font-hanzi text-sm text-[#101418]">{term.example}</p>
                     <button
                       type="button"
                       onClick={() => void speakMandarin(term.example)}
                       aria-label={`Listen to ${term.term} example`}
-                      className="shrink-0 text-[#0F766E] cursor-pointer"
+                      className="shrink-0 text-[#B83227] cursor-pointer"
                     >
                       <Volume2 className="h-3.5 w-3.5" />
                     </button>
@@ -1785,7 +1780,7 @@ export function LanguageStudioView({
               <button
                 type="button"
                 onClick={() => setAcademicLimit((n) => n + 20)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-5 py-2.5 text-xs font-semibold text-[#0F172A] hover:border-[#0F766E] hover:text-[#0F766E] cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-5 py-2.5 text-xs font-semibold text-[#101418] hover:border-[#B83227] hover:text-[#B83227] cursor-pointer"
               >
                 <ChevronDown className="h-3.5 w-3.5" />
                 Load More Terms ({filteredAcademicTerms.length - academicLimit} remaining)
@@ -1796,15 +1791,15 @@ export function LanguageStudioView({
           {/* Reusable Academic Sentence Frames (10 per domain = 40 total) */}
           <div className="mt-7 border-t border-[#E2E8F0] pt-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="flex items-center gap-1.5 text-xs font-semibold text-[#0F172A]">
-                <BookOpen className="h-4 w-4 text-[#0F766E]" /> Reusable Academic Sentence Frames (
+              <h3 className="flex items-center gap-1.5 text-xs font-semibold text-[#101418]">
+                <BookOpen className="h-4 w-4 text-[#B83227]" /> Reusable Academic Sentence Frames (
                 {activeAcademicDomain.label} · {activeAcademicDomain.frames.length})
               </h3>
               {activeAcademicDomain.frames.length > 4 && (
                 <button
                   type="button"
                   onClick={() => setShowAllFrames((v) => !v)}
-                  className="text-xs font-semibold text-[#0F766E] hover:underline cursor-pointer"
+                  className="text-xs font-semibold text-[#B83227] hover:underline cursor-pointer"
                 >
                   {showAllFrames
                     ? 'Show Top 4 Frames'
@@ -1816,25 +1811,25 @@ export function LanguageStudioView({
               {visibleAcademicFrames.map((f, idx) => (
                 <div
                   key={idx}
-                  className="rounded-xl border border-[#CCFBF1] bg-[#F0FDFA] p-4"
+                  className="rounded-xl border border-[#F5D0CD] bg-[#FDF2F1] p-4"
                 >
-                  <div className="font-mono text-[11px] font-semibold uppercase tracking-wide text-[#0F766E]">
+                  <div className="font-mono text-[11px] font-semibold uppercase tracking-wide text-[#B83227]">
                     {f.functionLabel}
                   </div>
-                  <p className="mt-1 font-hanzi text-base font-semibold text-[#0F172A]">
+                  <p className="mt-1 font-hanzi text-base font-semibold text-[#101418]">
                     {f.frame}
                   </p>
                   <p className="mt-0.5 font-mono text-[11px] text-[#475569]">{f.pinyin}</p>
-                  <div className="mt-2.5 flex items-start justify-between gap-2 border-t border-[#CCFBF1] pt-2.5">
+                  <div className="mt-2.5 flex items-start justify-between gap-2 border-t border-[#F5D0CD] pt-2.5">
                     <div>
-                      <p className="font-hanzi text-xs text-[#0F172A]">{f.example}</p>
+                      <p className="font-hanzi text-xs text-[#101418]">{f.example}</p>
                       <p className="mt-0.5 text-xs text-[#475569]">{f.english}</p>
                     </div>
                     <button
                       type="button"
                       onClick={() => void speakMandarin(f.example)}
                       aria-label={`Listen to ${f.functionLabel} example`}
-                      className="shrink-0 text-[#0F766E] cursor-pointer"
+                      className="shrink-0 text-[#B83227] cursor-pointer"
                     >
                       <Volume2 className="h-3.5 w-3.5" />
                     </button>
@@ -1855,9 +1850,9 @@ export function LanguageStudioView({
           <div className="border-b border-[#E2E8F0] pb-6">
             <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
               <div>
-                <h2 className="font-editorial text-xl font-semibold text-[#0F172A]">
+                <h2 className="font-editorial text-xl font-semibold text-[#101418]">
                   Formal vs Informal Chinese{' '}
-                  <span className="font-hanzi text-[#0F766E]">书面语 vs 口语</span>
+                  <span className="font-hanzi text-[#B83227]">书面语 vs 口语</span>
                 </h2>
                 <p className="mt-1 text-xs text-[#475569]">
                   Compare {EXPANDED_REGISTER_TRANSFORMATIONS.length} real-world scenarios across
@@ -1873,7 +1868,7 @@ export function LanguageStudioView({
                   id="register-scenario-select"
                   value={safeTransformIdx}
                   onChange={(e) => setSelectedTransformIdx(Number(e.target.value))}
-                  className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 text-xs font-medium text-[#0F172A] focus:border-[#0F766E] focus:bg-white focus:outline-none"
+                  className="rounded-lg border border-[#E2E8F0] bg-[#F4F5F4] px-3 py-1.5 text-xs font-medium text-[#101418] focus:border-[#B83227] focus:bg-white focus:outline-none"
                 >
                   {EXPANDED_REGISTER_TRANSFORMATIONS.map((tf, idx) => (
                     <option key={tf.id} value={idx}>
@@ -1890,7 +1885,7 @@ export function LanguageStudioView({
                         EXPANDED_REGISTER_TRANSFORMATIONS.length
                     )
                   }
-                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#0F172A] hover:border-[#0F766E] cursor-pointer"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#101418] hover:border-[#B83227] cursor-pointer"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" />
                 </button>
@@ -1905,21 +1900,21 @@ export function LanguageStudioView({
                       (safeTransformIdx + 1) % EXPANDED_REGISTER_TRANSFORMATIONS.length
                     )
                   }
-                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#0F172A] hover:border-[#0F766E] cursor-pointer"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#101418] hover:border-[#B83227] cursor-pointer"
                 >
                   <ArrowRight className="h-3.5 w-3.5" />
                 </button>
               </div>
             </div>
 
-            <div className="mt-4 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5">
+            <div className="mt-4 rounded-2xl border border-[#E2E8F0] bg-[#F4F5F4] p-5">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <div className="text-xs font-medium text-[#475569]">
                   Scenario:{' '}
-                  <span className="font-semibold text-[#0F172A]">{activeTransform.scenario}</span>
+                  <span className="font-semibold text-[#101418]">{activeTransform.scenario}</span>
                 </div>
                 <div className="text-xs text-[#475569]">
-                  Meaning: <span className="text-[#0F172A]">{activeTransform.english}</span>
+                  Meaning: <span className="text-[#101418]">{activeTransform.english}</span>
                 </div>
               </div>
 
@@ -1937,14 +1932,14 @@ export function LanguageStudioView({
                     text: activeTransform.polite,
                     py: activeTransform.politePinyin,
                     boxCls: 'border-[#CBD5E1] bg-white',
-                    labelCls: 'text-[#0F172A]',
+                    labelCls: 'text-[#101418]',
                   },
                   {
                     label: 'Formal Written · 书面语',
                     text: activeTransform.formal,
                     py: activeTransform.formalPinyin,
-                    boxCls: 'border-[#CCFBF1] bg-[#F0FDFA]',
-                    labelCls: 'text-[#0F766E]',
+                    boxCls: 'border-[#F5D0CD] bg-[#FDF2F1]',
+                    labelCls: 'text-[#B83227]',
                   },
                 ].map((tier) => (
                   <div key={tier.label} className={`rounded-xl border p-4 ${tier.boxCls}`}>
@@ -1956,12 +1951,12 @@ export function LanguageStudioView({
                         type="button"
                         onClick={() => void speakMandarin(tier.text)}
                         aria-label={`Listen to ${tier.label}`}
-                        className="text-[#0F766E] hover:text-[#0F172A] cursor-pointer"
+                        className="text-[#B83227] hover:text-[#101418] cursor-pointer"
                       >
                         <Volume2 className="h-3.5 w-3.5" />
                       </button>
                     </div>
-                    <p className="mt-2 font-hanzi text-base leading-relaxed text-[#0F172A]">
+                    <p className="mt-2 font-hanzi text-base leading-relaxed text-[#101418]">
                       {tier.text}
                     </p>
                     <p className="mt-1 font-mono text-[11px] text-[#64748B]">{tier.py}</p>
@@ -1970,11 +1965,11 @@ export function LanguageStudioView({
               </div>
 
               <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-[#475569]">
-                <span className="font-semibold text-[#0F172A]">Key Register Shifts:</span>
+                <span className="font-semibold text-[#101418]">Key Register Shifts:</span>
                 {activeTransform.keyShifts.map((shift) => (
                   <span
                     key={shift}
-                    className="rounded border border-[#E2E8F0] bg-white px-2 py-0.5 font-hanzi text-xs text-[#0F766E]"
+                    className="rounded border border-[#E2E8F0] bg-white px-2 py-0.5 font-hanzi text-xs text-[#B83227]"
                   >
                     {shift}
                   </span>
@@ -1987,7 +1982,7 @@ export function LanguageStudioView({
           <div className="mt-6">
             <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
               <div>
-                <h3 className="text-xs font-semibold text-[#0F172A]">
+                <h3 className="text-xs font-semibold text-[#101418]">
                   High-Frequency Expression Equivalents ({filteredRegisterPairs.length} /{' '}
                   {EXPANDED_REGISTER_PAIRS.length} pairs)
                 </h3>
@@ -2002,8 +1997,8 @@ export function LanguageStudioView({
                       }}
                       className={`rounded-md border px-2.5 py-1 text-[11px] font-medium cursor-pointer ${
                         registerCategory === cat
-                          ? 'border-[#0F766E] bg-[#0F766E] text-white'
-                          : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:border-[#0F172A]'
+                          ? 'border-[#B83227] bg-[#B83227] text-white'
+                          : 'border-[#E2E8F0] bg-[#F4F5F4] text-[#475569] hover:border-[#101418]'
                       }`}
                     >
                       {cat}
@@ -2023,14 +2018,14 @@ export function LanguageStudioView({
                     setRegisterLimit(25);
                   }}
                   placeholder="Search spoken, formal, or meaning..."
-                  className="w-full rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] py-2 pr-3 pl-9 text-xs text-[#0F172A] placeholder:text-[#64748B] focus:border-[#0F766E] focus:bg-white focus:outline-none"
+                  className="w-full rounded-lg border border-[#E2E8F0] bg-[#F4F5F4] py-2 pr-3 pl-9 text-xs text-[#101418] placeholder:text-[#64748B] focus:border-[#B83227] focus:bg-white focus:outline-none"
                 />
               </div>
             </div>
 
             <div className="mt-4 overflow-x-auto rounded-xl border border-[#E2E8F0]">
               <table className="w-full min-w-[640px] border-collapse text-left text-xs">
-                <thead className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-[11px] font-semibold uppercase tracking-wide text-[#475569]">
+                <thead className="border-b border-[#E2E8F0] bg-[#F4F5F4] text-[11px] font-semibold uppercase tracking-wide text-[#475569]">
                   <tr>
                     <th className="px-4 py-3">Casual Spoken (口语)</th>
                     <th className="px-4 py-3">Formal Written (书面语)</th>
@@ -2040,16 +2035,16 @@ export function LanguageStudioView({
                 </thead>
                 <tbody className="divide-y divide-[#E2E8F0] bg-white">
                   {visibleRegisterPairs.map((pair) => (
-                    <tr key={pair.id} className="hover:bg-[#F8FAFC]">
+                    <tr key={pair.id} className="hover:bg-[#F4F5F4]">
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-2">
-                          <span className="font-hanzi text-base font-medium text-[#0F172A]">
+                          <span className="font-hanzi text-base font-medium text-[#101418]">
                             {pair.informal}
                           </span>
                           <button
                             type="button"
                             onClick={() => void speakMandarin(pair.informal.split('/')[0].trim())}
-                            className="text-[#64748B] hover:text-[#0F766E] cursor-pointer"
+                            className="text-[#64748B] hover:text-[#B83227] cursor-pointer"
                             aria-label={`Pronounce ${pair.informal}`}
                           >
                             <Volume2 className="h-3.5 w-3.5" />
@@ -2061,23 +2056,23 @@ export function LanguageStudioView({
                       </td>
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-2">
-                          <span className="font-hanzi text-base font-semibold text-[#0F766E]">
+                          <span className="font-hanzi text-base font-semibold text-[#B83227]">
                             {pair.formal}
                           </span>
                           <button
                             type="button"
                             onClick={() => void speakMandarin(pair.formal.split('/')[0].trim())}
-                            className="text-[#0F766E] hover:text-[#0F172A] cursor-pointer"
+                            className="text-[#B83227] hover:text-[#101418] cursor-pointer"
                             aria-label={`Pronounce ${pair.formal}`}
                           >
                             <Volume2 className="h-3.5 w-3.5" />
                           </button>
                         </div>
-                        <div className="font-mono text-[11px] text-[#0F766E]">
+                        <div className="font-mono text-[11px] text-[#B83227]">
                           {pair.formalPinyin}
                         </div>
                       </td>
-                      <td className="px-4 py-3 font-medium text-[#0F172A]">{pair.meaning}</td>
+                      <td className="px-4 py-3 font-medium text-[#101418]">{pair.meaning}</td>
                       <td className="px-4 py-3 text-[#475569]">{pair.contextNote}</td>
                     </tr>
                   ))}
@@ -2090,7 +2085,7 @@ export function LanguageStudioView({
                 <button
                   type="button"
                   onClick={() => setRegisterLimit((n) => n + 25)}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-5 py-2.5 text-xs font-semibold text-[#0F172A] hover:border-[#0F766E] hover:text-[#0F766E] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-5 py-2.5 text-xs font-semibold text-[#101418] hover:border-[#B83227] hover:text-[#B83227] cursor-pointer"
                 >
                   <ChevronDown className="h-3.5 w-3.5" />
                   Load More Expressions ({filteredRegisterPairs.length - registerLimit} remaining)

@@ -118,8 +118,8 @@ export function WritingAssistantPanel({ onPracticePassage }: WritingAssistantPan
       <div className="border-b border-[#E2E8F0] p-5 sm:p-6">
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
           <div>
-            <h2 className="font-editorial text-xl font-semibold text-[#0F172A]">
-              Chinese Writing Assistant <span className="font-hanzi text-[#0F766E]">写作助手</span>
+            <h2 className="font-editorial text-xl font-semibold text-[#101418]">
+              Chinese Writing Assistant <span className="font-hanzi text-[#B83227]">写作助手</span>
             </h2>
             <p className="mt-1 text-xs leading-relaxed text-[#475569]">
               Paste or compose a Mandarin paragraph to catch learner grammar errors, collocation
@@ -130,15 +130,15 @@ export function WritingAssistantPanel({ onPracticePassage }: WritingAssistantPan
           <div
             role="group"
             aria-label="Target writing register"
-            className="inline-flex shrink-0 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-1"
+            className="inline-flex shrink-0 rounded-lg border border-[#E2E8F0] bg-[#F4F5F4] p-1"
           >
             <button
               type="button"
               onClick={() => setRegisterMode('standard')}
               className={`rounded-md px-3 py-1.5 text-xs font-medium cursor-pointer transition-colors ${
                 registerMode === 'standard'
-                  ? 'bg-[#0F172A] text-white'
-                  : 'text-[#475569] hover:text-[#0F172A]'
+                  ? 'bg-[#101418] text-white'
+                  : 'text-[#475569] hover:text-[#101418]'
               }`}
             >
               Standard Everyday
@@ -148,8 +148,8 @@ export function WritingAssistantPanel({ onPracticePassage }: WritingAssistantPan
               onClick={() => setRegisterMode('formal')}
               className={`rounded-md px-3 py-1.5 text-xs font-medium cursor-pointer transition-colors ${
                 registerMode === 'formal'
-                  ? 'bg-[#0F766E] text-white'
-                  : 'text-[#475569] hover:text-[#0F172A]'
+                  ? 'bg-[#B83227] text-white'
+                  : 'text-[#475569] hover:text-[#101418]'
               }`}
             >
               Formal / Academic
@@ -179,8 +179,8 @@ export function WritingAssistantPanel({ onPracticePassage }: WritingAssistantPan
                 }}
                 className={`rounded border px-2 py-0.5 font-mono text-[11px] font-medium cursor-pointer ${
                   sampleLevelFilter === lvl
-                    ? 'border-[#0F172A] bg-[#0F172A] text-white'
-                    : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:border-[#0F172A]'
+                    ? 'border-[#101418] bg-[#101418] text-white'
+                    : 'border-[#E2E8F0] bg-[#F4F5F4] text-[#475569] hover:border-[#101418]'
                 }`}
               >
                 {lvl}
@@ -196,7 +196,7 @@ export function WritingAssistantPanel({ onPracticePassage }: WritingAssistantPan
               id="writing-sample-select"
               value={activeSampleId}
               onChange={(e) => handleLoadSample(e.target.value)}
-              className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 text-xs font-medium text-[#0F172A] focus:border-[#0F766E] focus:bg-white focus:outline-none"
+              className="rounded-lg border border-[#E2E8F0] bg-[#F4F5F4] px-3 py-1.5 text-xs font-medium text-[#101418] focus:border-[#B83227] focus:bg-white focus:outline-none"
             >
               {!activeSample && <option value="">Custom Draft</option>}
               {visibleSamples.map((sample) => (
@@ -215,7 +215,7 @@ export function WritingAssistantPanel({ onPracticePassage }: WritingAssistantPan
                   visibleSamples[(idx <= 0 ? visibleSamples.length : idx) - 1] || visibleSamples[0];
                 if (prev) handleLoadSample(prev.id);
               }}
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#0F172A] hover:border-[#0F766E] cursor-pointer"
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#101418] hover:border-[#B83227] cursor-pointer"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
             </button>
@@ -227,7 +227,7 @@ export function WritingAssistantPanel({ onPracticePassage }: WritingAssistantPan
                 const next = visibleSamples[(idx + 1) % visibleSamples.length] || visibleSamples[0];
                 if (next) handleLoadSample(next.id);
               }}
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#0F172A] hover:border-[#0F766E] cursor-pointer"
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#101418] hover:border-[#B83227] cursor-pointer"
             >
               <ArrowRight className="h-3.5 w-3.5" />
             </button>
@@ -236,7 +236,7 @@ export function WritingAssistantPanel({ onPracticePassage }: WritingAssistantPan
 
         {activeSample && (
           <p className="mt-2 text-[11px] text-[#64748B]">
-            <span className="font-semibold text-[#0F766E]">{activeSample.genre}:</span>{' '}
+            <span className="font-semibold text-[#B83227]">{activeSample.genre}:</span>{' '}
             {activeSample.description}
           </p>
         )}
@@ -249,7 +249,7 @@ export function WritingAssistantPanel({ onPracticePassage }: WritingAssistantPan
           <div className="flex items-center justify-between gap-2">
             <label
               htmlFor="writing-assistant-editor"
-              className="text-xs font-semibold text-[#0F172A]"
+              className="text-xs font-semibold text-[#101418]"
             >
               Your Mandarin Draft
             </label>
@@ -267,7 +267,7 @@ export function WritingAssistantPanel({ onPracticePassage }: WritingAssistantPan
             }}
             rows={8}
             placeholder="在此输入中文短文或句子，系统将实时检查语法、搭配、标点与书面语表达……"
-            className="mt-2.5 w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 font-hanzi text-base leading-relaxed text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#0F766E] focus:bg-white focus:outline-none"
+            className="mt-2.5 w-full rounded-xl border border-[#E2E8F0] bg-[#F4F5F4] p-4 font-hanzi text-base leading-relaxed text-[#101418] placeholder:text-[#94A3B8] focus:border-[#B83227] focus:bg-white focus:outline-none"
           />
 
           {/* Editor Action Bar */}
@@ -277,15 +277,15 @@ export function WritingAssistantPanel({ onPracticePassage }: WritingAssistantPan
                 type="button"
                 onClick={() => void speakMandarin(essayText)}
                 disabled={analysis.stats.chineseCharCount === 0}
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3 text-xs font-medium text-[#0F172A] hover:border-[#0F172A] disabled:opacity-40 cursor-pointer"
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3 text-xs font-medium text-[#101418] hover:border-[#101418] disabled:opacity-40 cursor-pointer"
               >
-                <Volume2 className="h-3.5 w-3.5 text-[#0F766E]" /> Read Aloud
+                <Volume2 className="h-3.5 w-3.5 text-[#B83227]" /> Read Aloud
               </button>
               <button
                 type="button"
                 onClick={() => onPracticePassage(essayText)}
                 disabled={analysis.stats.chineseCharCount === 0}
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3 text-xs font-medium text-[#475569] hover:border-[#0F172A] hover:text-[#0F172A] disabled:opacity-40 cursor-pointer"
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3 text-xs font-medium text-[#475569] hover:border-[#101418] hover:text-[#101418] disabled:opacity-40 cursor-pointer"
               >
                 <PenLine className="h-3.5 w-3.5" /> Practice Writing
               </button>
@@ -296,7 +296,7 @@ export function WritingAssistantPanel({ onPracticePassage }: WritingAssistantPan
                   setActiveSampleId('');
                   setAppliedCount(0);
                 }}
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3 text-xs font-medium text-[#64748B] hover:border-[#0F172A] hover:text-[#0F172A] cursor-pointer"
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3 text-xs font-medium text-[#64748B] hover:border-[#101418] hover:text-[#101418] cursor-pointer"
               >
                 <RotateCcw className="h-3.5 w-3.5" /> Clear
               </button>
@@ -306,7 +306,7 @@ export function WritingAssistantPanel({ onPracticePassage }: WritingAssistantPan
               <button
                 type="button"
                 onClick={handleApplyAll}
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#0F766E] px-3.5 text-xs font-semibold text-white hover:bg-[#115E59] cursor-pointer"
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#B83227] px-3.5 text-xs font-semibold text-white hover:bg-[#96261D] cursor-pointer"
               >
                 <Wand2 className="h-3.5 w-3.5" /> Apply All Fixes ({actionableCount})
               </button>
@@ -315,28 +315,28 @@ export function WritingAssistantPanel({ onPracticePassage }: WritingAssistantPan
 
           {/* Diagnostic Summary Grid */}
           <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3">
+            <div className="rounded-xl border border-[#E2E8F0] bg-[#F4F5F4] p-3">
               <div className="font-mono text-[11px] text-[#64748B]">Clarity Score</div>
-              <div className="mt-1 font-editorial text-2xl font-bold text-[#0F172A] tabular-nums">
+              <div className="mt-1 font-editorial text-2xl font-bold text-[#101418] tabular-nums">
                 {analysis.score}
                 <span className="text-xs font-normal text-[#64748B]">/100</span>
               </div>
             </div>
-            <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3">
+            <div className="rounded-xl border border-[#E2E8F0] bg-[#F4F5F4] p-3">
               <div className="font-mono text-[11px] text-[#64748B]">Est. HSK Band</div>
-              <div className="mt-1 font-editorial text-base font-bold text-[#0F766E]">
+              <div className="mt-1 font-editorial text-base font-bold text-[#B83227]">
                 {analysis.stats.hskSummary.recommendedBand}
               </div>
             </div>
-            <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3">
+            <div className="rounded-xl border border-[#E2E8F0] bg-[#F4F5F4] p-3">
               <div className="font-mono text-[11px] text-[#64748B]">Lexical Variety</div>
-              <div className="mt-1 font-editorial text-2xl font-bold text-[#0F172A] tabular-nums">
+              <div className="mt-1 font-editorial text-2xl font-bold text-[#101418] tabular-nums">
                 {analysis.stats.lexicalDiversityPct}%
               </div>
             </div>
-            <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3">
+            <div className="rounded-xl border border-[#E2E8F0] bg-[#F4F5F4] p-3">
               <div className="font-mono text-[11px] text-[#64748B]">Avg Sentence</div>
-              <div className="mt-1 font-editorial text-2xl font-bold text-[#0F172A] tabular-nums">
+              <div className="mt-1 font-editorial text-2xl font-bold text-[#101418] tabular-nums">
                 {analysis.stats.avgSentenceLength}
                 <span className="text-xs font-normal text-[#64748B]"> chars</span>
               </div>
@@ -345,27 +345,27 @@ export function WritingAssistantPanel({ onPracticePassage }: WritingAssistantPan
 
           {/* Polished Preview */}
           {actionableCount > 0 && analysis.improvedText !== essayText.trim() && (
-            <div className="mt-5 rounded-xl border border-[#CCFBF1] bg-[#F0FDFA] p-4">
+            <div className="mt-5 rounded-xl border border-[#F5D0CD] bg-[#FDF2F1] p-4">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[11px] font-semibold uppercase tracking-wide text-[#0F766E]">
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-wide text-[#B83227]">
                   Suggested Polished Version
                 </span>
                 <button
                   type="button"
                   onClick={() => void speakMandarin(analysis.improvedText)}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-[#0F766E] hover:underline cursor-pointer"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-[#B83227] hover:underline cursor-pointer"
                 >
                   <Volume2 className="h-3.5 w-3.5" /> Listen
                 </button>
               </div>
-              <p className="mt-2 font-hanzi text-base leading-relaxed text-[#0F172A]">
+              <p className="mt-2 font-hanzi text-base leading-relaxed text-[#101418]">
                 {analysis.improvedText}
               </p>
             </div>
           )}
 
           {appliedCount > 0 && actionableCount === 0 && (
-            <div className="mt-5 flex items-center gap-2 rounded-xl border border-[#CCFBF1] bg-[#F0FDFA] px-4 py-3 text-xs font-medium text-[#0F766E]">
+            <div className="mt-5 flex items-center gap-2 rounded-xl border border-[#F5D0CD] bg-[#FDF2F1] px-4 py-3 text-xs font-medium text-[#B83227]">
               <CheckCircle2 className="h-4 w-4 shrink-0" />
               All suggested improvements have been applied ({appliedCount} refinements made).
             </div>
@@ -377,7 +377,7 @@ export function WritingAssistantPanel({ onPracticePassage }: WritingAssistantPan
           {/* 1. Grammar, Collocation & Punctuation */}
           <div>
             <div className="flex items-baseline justify-between">
-              <h3 className="text-xs font-semibold text-[#0F172A]">
+              <h3 className="text-xs font-semibold text-[#101418]">
                 Grammar, Collocation &amp; Punctuation
               </h3>
               <span className="font-mono text-[11px] text-[#64748B] tabular-nums">
@@ -386,8 +386,8 @@ export function WritingAssistantPanel({ onPracticePassage }: WritingAssistantPan
             </div>
 
             {analysis.grammarIssues.length === 0 ? (
-              <div className="mt-3 flex items-center gap-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 text-xs text-[#334155]">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0F766E]" />
+              <div className="mt-3 flex items-center gap-2 rounded-xl border border-[#E2E8F0] bg-[#F4F5F4] p-4 text-xs text-[#334155]">
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#B83227]" />
                 No grammar or punctuation errors detected in your current draft.
               </div>
             ) : (
@@ -395,7 +395,7 @@ export function WritingAssistantPanel({ onPracticePassage }: WritingAssistantPan
                 {analysis.grammarIssues.map((issue) => (
                   <div
                     key={issue.id}
-                    className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5"
+                    className="rounded-xl border border-[#E2E8F0] bg-[#F4F5F4] p-3.5"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
@@ -407,7 +407,7 @@ export function WritingAssistantPanel({ onPracticePassage }: WritingAssistantPan
                           >
                             {issue.category}
                           </span>
-                          <span className="text-xs font-semibold text-[#0F172A]">
+                          <span className="text-xs font-semibold text-[#101418]">
                             {issue.title}
                           </span>
                         </div>
@@ -416,7 +416,7 @@ export function WritingAssistantPanel({ onPracticePassage }: WritingAssistantPan
                             {issue.matchedText}
                           </span>
                           <ArrowRight className="h-3.5 w-3.5 text-[#64748B]" />
-                          <span className="rounded bg-[#F0FDFA] px-2 py-0.5 font-semibold text-[#0F766E]">
+                          <span className="rounded bg-[#FDF2F1] px-2 py-0.5 font-semibold text-[#B83227]">
                             {issue.replacement}
                           </span>
                         </div>
@@ -428,7 +428,7 @@ export function WritingAssistantPanel({ onPracticePassage }: WritingAssistantPan
                       <button
                         type="button"
                         onClick={() => handleApplySingleIssue(issue)}
-                        className="shrink-0 rounded-md border border-[#0F766E] bg-white px-2.5 py-1 text-xs font-semibold text-[#0F766E] hover:bg-[#0F766E] hover:text-white cursor-pointer"
+                        className="shrink-0 rounded-md border border-[#B83227] bg-white px-2.5 py-1 text-xs font-semibold text-[#B83227] hover:bg-[#B83227] hover:text-white cursor-pointer"
                       >
                         Apply Fix
                       </button>
@@ -442,7 +442,7 @@ export function WritingAssistantPanel({ onPracticePassage }: WritingAssistantPan
           {/* 2. Formal / Academic Register Upgrades */}
           <div className="mt-6 border-t border-[#E2E8F0] pt-5">
             <div className="flex items-baseline justify-between">
-              <h3 className="text-xs font-semibold text-[#0F172A]">
+              <h3 className="text-xs font-semibold text-[#101418]">
                 Written &amp; Formal Register Upgrades
               </h3>
               <span className="font-mono text-[11px] text-[#64748B] tabular-nums">
@@ -465,7 +465,7 @@ export function WritingAssistantPanel({ onPracticePassage }: WritingAssistantPan
                       <div className="flex items-center gap-2 font-hanzi text-sm">
                         <span className="text-[#475569]">{item.matchedText}</span>
                         <ArrowRight className="h-3.5 w-3.5 text-[#64748B]" />
-                        <span className="font-semibold text-[#0F766E]">{item.replacement}</span>
+                        <span className="font-semibold text-[#B83227]">{item.replacement}</span>
                       </div>
                       <p className="mt-1 text-xs leading-relaxed text-[#64748B]">
                         {item.explanation}
@@ -474,7 +474,7 @@ export function WritingAssistantPanel({ onPracticePassage }: WritingAssistantPan
                     <button
                       type="button"
                       onClick={() => handleApplySingleIssue(item)}
-                      className="shrink-0 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-xs font-medium text-[#0F172A] hover:border-[#0F766E] hover:text-[#0F766E] cursor-pointer"
+                      className="shrink-0 rounded-md border border-[#E2E8F0] bg-[#F4F5F4] px-2.5 py-1 text-xs font-medium text-[#101418] hover:border-[#B83227] hover:text-[#B83227] cursor-pointer"
                     >
                       Upgrade
                     </button>
@@ -487,18 +487,18 @@ export function WritingAssistantPanel({ onPracticePassage }: WritingAssistantPan
           {/* 3. Cohesion & Discourse Tips */}
           {analysis.cohesionTips.length > 0 && (
             <div className="mt-6 border-t border-[#E2E8F0] pt-5">
-              <h3 className="flex items-center gap-1.5 text-xs font-semibold text-[#0F172A]">
-                <Sparkles className="h-3.5 w-3.5 text-[#0F766E]" /> Flow &amp; Cohesion Notes
+              <h3 className="flex items-center gap-1.5 text-xs font-semibold text-[#101418]">
+                <Sparkles className="h-3.5 w-3.5 text-[#B83227]" /> Flow &amp; Cohesion Notes
               </h3>
               <div className="mt-3 space-y-2">
                 {analysis.cohesionTips.map((tip) => (
                   <div
                     key={tip.id}
-                    className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-xs"
+                    className="rounded-xl border border-[#E2E8F0] bg-[#F4F5F4] p-3 text-xs"
                   >
-                    <div className="font-semibold text-[#0F172A]">{tip.title}</div>
+                    <div className="font-semibold text-[#101418]">{tip.title}</div>
                     <p className="mt-0.5 text-[#475569]">{tip.detail}</p>
-                    <p className="mt-1 text-[#0F766E]">{tip.suggestion}</p>
+                    <p className="mt-1 text-[#B83227]">{tip.suggestion}</p>
                   </div>
                 ))}
               </div>

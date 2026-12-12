@@ -391,17 +391,17 @@ export function ReadingLibraryView({
   const activeDifficultyScore = activeReading.difficultyScore ?? activeStoryNum;
 
   return (
-    <section aria-label="Graded Reading Library" className="bg-white text-[#0F172A]">
+    <section aria-label="Graded Reading Library" className="bg-white text-[#101418]">
       {/* Top Library Header & HSK Band Selector */}
       <div className="border-b border-slate-200 bg-white px-6 py-5 sm:px-8">
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <div>
-            <p className="text-xs font-medium text-[#0F766E]">
+            <p className="text-xs font-medium text-[#B83227]">
               {TOTAL_GRADED_READINGS_COUNT} Graded Stories &amp; Articles ·{' '}
               {READINGS_PER_HSK_LEVEL} Progressive Readings per HSK Level (HSK 1–9) ·{' '}
               {completedReadings.length} Completed
             </p>
-            <h2 className="mt-1 font-editorial text-xl font-bold text-[#0F172A] sm:text-2xl">
+            <h2 className="mt-1 font-editorial text-xl font-bold text-[#101418] sm:text-2xl">
               Graded Reading Library
             </h2>
           </div>
@@ -437,14 +437,14 @@ export function ReadingLibraryView({
                 }}
                 className={`rounded-lg px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                   active
-                    ? 'bg-[#0F172A] text-white'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200 hover:text-[#0F172A]'
+                    ? 'bg-[#101418] text-white'
+                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200 hover:text-[#101418]'
                 }`}
               >
                 <span>{formatHskBandLabel(level)}</span>{' '}
                 <span
                   className={`ml-1.5 font-mono text-[11px] tabular-nums ${
-                    active ? 'text-[#2DD4BF]' : 'text-slate-500'
+                    active ? 'text-[#E26D62]' : 'text-slate-500'
                   }`}
                 >
                   {done}/{READINGS_PER_HSK_LEVEL}
@@ -480,14 +480,14 @@ export function ReadingLibraryView({
                   }}
                   className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
                     active
-                      ? 'border-[#0F766E] bg-[#0F766E] text-white'
+                      ? 'border-[#B83227] bg-[#B83227] text-white'
                       : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50'
                   }`}
                 >
                   <span>{tf.label}</span>{' '}
                   <span
                     className={`ml-1 font-mono text-[11px] tabular-nums ${
-                      active ? 'text-[#CCFBF1]' : 'text-slate-400'
+                      active ? 'text-[#F5D0CD]' : 'text-slate-400'
                     }`}
                   >
                     ({tf.range})
@@ -509,14 +509,14 @@ export function ReadingLibraryView({
                 onChange={(e) => setSearchQuery(e.target.value)}
                 aria-label="Search stories by number, title, or topic"
                 placeholder="Search #, title, or topic..."
-                className="w-full rounded-lg border border-slate-200 bg-[#F8FAFC] py-1.5 pr-8 pl-8 text-xs text-[#0F172A] placeholder:text-slate-400 focus:border-[#0F766E] focus:bg-white focus:outline-none"
+                className="w-full rounded-lg border border-slate-200 bg-[#F4F5F4] py-1.5 pr-8 pl-8 text-xs text-[#101418] placeholder:text-slate-400 focus:border-[#B83227] focus:bg-white focus:outline-none"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
                   aria-label="Clear reading search"
-                  className="absolute top-1/2 right-2 -translate-y-1/2 text-slate-400 hover:text-[#0F172A] cursor-pointer"
+                  className="absolute top-1/2 right-2 -translate-y-1/2 text-slate-400 hover:text-[#101418] cursor-pointer"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -553,7 +553,7 @@ export function ReadingLibraryView({
 
         {/* Paginated Progressive Story Selector Grid (6 per page) */}
         {pageReadings.length === 0 ? (
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-[#F8FAFC] px-4 py-4 text-xs text-slate-600">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-[#F4F5F4] px-4 py-4 text-xs text-slate-600">
             <span>
               No {formatHskBandLabel(selectedHskLevel)} readings matched “{searchQuery}”.
             </span>
@@ -563,7 +563,7 @@ export function ReadingLibraryView({
                 setTierFilter('All');
                 setSearchQuery('');
               }}
-              className="font-semibold text-[#0F766E] hover:underline cursor-pointer"
+              className="font-semibold text-[#B83227] hover:underline cursor-pointer"
             >
               Reset Filters
             </button>
@@ -584,13 +584,13 @@ export function ReadingLibraryView({
                   aria-pressed={active}
                   className={`flex flex-col justify-between rounded-xl border p-3.5 text-left transition-colors cursor-pointer ${
                     active
-                      ? 'border-[#0F766E] bg-[#F0FDFA]/60'
-                      : 'border-slate-200 bg-[#F8FAFC] hover:border-slate-300 hover:bg-white'
+                      ? 'border-[#B83227] bg-[#FDF2F1]/60'
+                      : 'border-slate-200 bg-[#F4F5F4] hover:border-slate-300 hover:bg-white'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 text-[11px] text-slate-500">
                     <span className="inline-flex items-center gap-1.5 font-mono tabular-nums">
-                      <span className="font-semibold text-[#0F172A]">#{numLabel}</span>
+                      <span className="font-semibold text-[#101418]">#{numLabel}</span>
                       <span>{reading.difficultyTier ?? 'Warm-Up'}</span>
                       <span
                         className="inline-flex items-center gap-0.5"
@@ -600,20 +600,20 @@ export function ReadingLibraryView({
                           <span
                             key={seg}
                             className={`h-1.5 w-2 rounded-xs ${
-                              seg <= tierIdx ? 'bg-[#0F766E]' : 'bg-slate-200'
+                              seg <= tierIdx ? 'bg-[#B83227]' : 'bg-slate-200'
                             }`}
                           />
                         ))}
                       </span>
                     </span>
-                    <span className="font-mono tabular-nums text-[#0F766E]">
+                    <span className="font-mono tabular-nums text-[#B83227]">
                       {done ? 'Done · ' : ''}
                       {stats.knownPercentage}% familiar
                     </span>
                   </div>
 
                   <div className="mt-1.5">
-                    <div className="truncate font-hanzi text-base font-bold text-[#0F172A]">
+                    <div className="truncate font-hanzi text-base font-bold text-[#101418]">
                       {reading.titleChinese}
                     </div>
                     <div className="truncate text-xs font-medium text-slate-600">
@@ -635,7 +635,7 @@ export function ReadingLibraryView({
       </div>
 
       {/* Interactive Reader Controls Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-[#F8FAFC] px-6 py-3.5 sm:px-8">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-[#F4F5F4] px-6 py-3.5 sm:px-8">
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
@@ -643,7 +643,7 @@ export function ReadingLibraryView({
             aria-pressed={showPinyin}
             className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
               showPinyin
-                ? 'border-[#0F172A] bg-[#0F172A] text-white'
+                ? 'border-[#101418] bg-[#101418] text-white'
                 : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
             }`}
           >
@@ -657,7 +657,7 @@ export function ReadingLibraryView({
             aria-pressed={showTranslation}
             className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
               showTranslation
-                ? 'border-[#0F172A] bg-[#0F172A] text-white'
+                ? 'border-[#101418] bg-[#101418] text-white'
                 : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
             }`}
           >
@@ -688,7 +688,7 @@ export function ReadingLibraryView({
               aria-label="My mastered HSK vocabulary level"
               value={masteredHskLevel}
               onChange={(e) => setMasteredHskLevel(Number(e.target.value))}
-              className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-[#0F172A] focus:border-[#0F766E] focus:outline-none"
+              className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-[#101418] focus:border-[#B83227] focus:outline-none"
             >
               <option value={0}>New Learner (Highlight HSK 1+)</option>
               <option value={1}>Know HSK 1 (Highlight HSK 2+)</option>
@@ -705,7 +705,7 @@ export function ReadingLibraryView({
               aria-label="Audio narration speed"
               value={narrationSpeed}
               onChange={(e) => setNarrationSpeed(Number(e.target.value))}
-              className="rounded-lg border border-slate-200 bg-white px-2 py-1.5 font-mono text-xs text-[#0F172A]"
+              className="rounded-lg border border-slate-200 bg-white px-2 py-1.5 font-mono text-xs text-[#101418]"
             >
               <option value={0.72}>0.75x</option>
               <option value={0.9}>1.0x</option>
@@ -718,7 +718,7 @@ export function ReadingLibraryView({
               className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                 isNarrating
                   ? 'bg-rose-600 text-white hover:bg-rose-700'
-                  : 'bg-[#0F766E] text-white hover:bg-[#115E59]'
+                  : 'bg-[#B83227] text-white hover:bg-[#96261D]'
               }`}
             >
               {isNarrating ? (
@@ -745,12 +745,12 @@ export function ReadingLibraryView({
           <div className="border-b border-slate-200 pb-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-                <span className="font-semibold text-[#0F766E]">
+                <span className="font-semibold text-[#B83227]">
                   {formatHskBandLabel(activeReading.hskLevel)} · Story #{activeStoryNum} of{' '}
                   {READINGS_PER_HSK_LEVEL}
                 </span>
                 <span aria-hidden="true">·</span>
-                <span className="font-medium text-[#0F172A]">
+                <span className="font-medium text-[#101418]">
                   {activeReading.difficultyTier ?? 'Warm-Up'}
                 </span>
                 <span aria-hidden="true">·</span>
@@ -775,7 +775,7 @@ export function ReadingLibraryView({
                   disabled={!prevReading}
                   onClick={() => prevReading && handleSelectStory(prevReading)}
                   aria-label="Previous story"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:border-[#0F766E] hover:text-[#0F766E] disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:border-[#B83227] hover:text-[#B83227] disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" />
                 </button>
@@ -784,18 +784,18 @@ export function ReadingLibraryView({
                   disabled={!nextReading}
                   onClick={() => nextReading && handleSelectStory(nextReading)}
                   aria-label="Next tougher story"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:border-[#0F766E] hover:text-[#0F766E] disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:border-[#B83227] hover:text-[#B83227] disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
                 >
                   <ArrowRight className="h-3.5 w-3.5" />
                 </button>
               </div>
             </div>
 
-            <h3 className="mt-2.5 font-hanzi text-2xl font-bold text-[#0F172A] sm:text-3xl">
+            <h3 className="mt-2.5 font-hanzi text-2xl font-bold text-[#101418] sm:text-3xl">
               {activeReading.titleChinese}
             </h3>
             {showPinyin && (
-              <p className="mt-1 font-mono text-xs text-[#0F766E]">{activeReading.titlePinyin}</p>
+              <p className="mt-1 font-mono text-xs text-[#B83227]">{activeReading.titlePinyin}</p>
             )}
             <p className="mt-1 text-base font-medium text-slate-600">{activeReading.titleEnglish}</p>
 
@@ -807,7 +807,7 @@ export function ReadingLibraryView({
                     <span
                       key={seg}
                       className={`h-1.5 w-5 rounded-xs ${
-                        seg <= activeTierNum ? 'bg-[#0F766E]' : 'bg-slate-200'
+                        seg <= activeTierNum ? 'bg-[#B83227]' : 'bg-slate-200'
                       }`}
                     />
                   ))}
@@ -816,7 +816,7 @@ export function ReadingLibraryView({
                   {activeReading.category} · {activeReading.sentences.length} sentences
                 </span>
               </div>
-              <span className="font-mono tabular-nums text-[#0F766E]">
+              <span className="font-mono tabular-nums text-[#B83227]">
                 {coverage.knownUniqueWords}/{coverage.totalUniqueWords} words familiar (
                 {coverage.knownPercentage}%)
               </span>
@@ -834,7 +834,7 @@ export function ReadingLibraryView({
                 <article
                   key={sentence.id}
                   className={`rounded-xl px-3 py-5 transition-colors ${
-                    isSpeaking ? 'bg-[#F0FDFA]' : ''
+                    isSpeaking ? 'bg-[#FDF2F1]' : ''
                   }`}
                 >
                   <div className="flex items-start justify-between gap-3">
@@ -866,10 +866,10 @@ export function ReadingLibraryView({
                             aria-label={`${tok.text} (${tok.pinyin}): ${tok.meaning}`}
                             className={`group inline-flex flex-col items-center rounded-md px-1 py-1 transition-colors cursor-pointer ${
                               isSelected
-                                ? 'bg-[#CCFBF1] text-[#0F172A] ring-1 ring-[#0F766E]'
+                                ? 'bg-[#F5D0CD] text-[#101418] ring-1 ring-[#B83227]'
                                 : highlightUnfamiliar && unfamiliar
-                                  ? 'border-b-2 border-amber-400 bg-amber-50/90 text-[#0F172A] hover:bg-amber-100'
-                                  : 'text-[#0F172A] hover:bg-slate-100'
+                                  ? 'border-b-2 border-amber-400 bg-amber-50/90 text-[#101418] hover:bg-amber-100'
+                                  : 'text-[#101418] hover:bg-slate-100'
                             }`}
                           >
                             {showPinyin && (
@@ -877,7 +877,7 @@ export function ReadingLibraryView({
                                 className={`mb-1 font-mono text-[11px] leading-none ${
                                   highlightUnfamiliar && unfamiliar
                                     ? 'font-medium text-amber-800'
-                                    : 'text-slate-500 group-hover:text-[#0F766E]'
+                                    : 'text-slate-500 group-hover:text-[#B83227]'
                                 }`}
                               >
                                 {tok.pinyin}
@@ -900,8 +900,8 @@ export function ReadingLibraryView({
                         title="Listen to sentence"
                         className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border transition-colors cursor-pointer ${
                           isSpeaking
-                            ? 'border-[#0F766E] bg-[#0F766E] text-white'
-                            : 'border-slate-200 bg-white text-slate-600 hover:border-[#0F766E] hover:text-[#0F766E]'
+                            ? 'border-[#B83227] bg-[#B83227] text-white'
+                            : 'border-slate-200 bg-white text-slate-600 hover:border-[#B83227] hover:text-[#B83227]'
                         }`}
                       >
                         <Volume2 className="h-3.5 w-3.5" />
@@ -919,8 +919,8 @@ export function ReadingLibraryView({
                         title="Toggle sentence translation"
                         className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border transition-colors cursor-pointer ${
                           isTransVisible
-                            ? 'border-[#0F172A] bg-[#0F172A] text-white'
-                            : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-[#0F172A]'
+                            ? 'border-[#101418] bg-[#101418] text-white'
+                            : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-[#101418]'
                         }`}
                       >
                         <Languages className="h-3.5 w-3.5" />
@@ -942,7 +942,7 @@ export function ReadingLibraryView({
           <div className="mt-6 border-t border-slate-200 pt-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h4 className="font-editorial text-lg font-bold text-[#0F172A]">
+                <h4 className="font-editorial text-lg font-bold text-[#101418]">
                   Comprehension Check
                 </h4>
                 <p className="mt-0.5 text-xs text-slate-600">
@@ -952,7 +952,7 @@ export function ReadingLibraryView({
               </div>
 
               {quizSubmitted && (
-                <div className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#0F766E] tabular-nums">
+                <div className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#B83227] tabular-nums">
                   <CheckCircle2 className="h-4 w-4" />
                   Score: {quizScore}/{activeReading.questions.length}
                 </div>
@@ -967,9 +967,9 @@ export function ReadingLibraryView({
                 return (
                   <div
                     key={q.id}
-                    className="rounded-xl border border-slate-200 bg-[#F8FAFC] p-4 sm:p-5"
+                    className="rounded-xl border border-slate-200 bg-[#F4F5F4] p-4 sm:p-5"
                   >
-                    <div className="text-sm font-semibold text-[#0F172A]">
+                    <div className="text-sm font-semibold text-[#101418]">
                       {qIdx + 1}. {q.question}
                     </div>
 
@@ -989,7 +989,7 @@ export function ReadingLibraryView({
                           }
                         } else if (isPicked) {
                           styleClass =
-                            'border-[#0F766E] bg-[#F0FDFA] text-[#0F172A] font-semibold';
+                            'border-[#B83227] bg-[#FDF2F1] text-[#101418] font-semibold';
                         }
 
                         return (
@@ -1005,7 +1005,7 @@ export function ReadingLibraryView({
                           >
                             <span>{opt}</span>
                             {quizSubmitted && isRightOption && (
-                              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#0F766E]" />
+                              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#B83227]" />
                             )}
                             {quizSubmitted && isPicked && !isRightOption && (
                               <XCircle className="h-3.5 w-3.5 shrink-0 text-rose-600" />
@@ -1018,7 +1018,7 @@ export function ReadingLibraryView({
                     {quizSubmitted && (
                       <p
                         className={`mt-3 text-xs leading-relaxed ${
-                          isCorrect ? 'text-[#0F766E]' : 'text-slate-700'
+                          isCorrect ? 'text-[#B83227]' : 'text-slate-700'
                         }`}
                       >
                         {isCorrect ? 'Correct — ' : 'Explanation — '}
@@ -1035,7 +1035,7 @@ export function ReadingLibraryView({
                 type="button"
                 disabled={!allQuestionsAnswered}
                 onClick={handleSubmitQuiz}
-                className="rounded-lg bg-[#0F766E] px-4 py-2 text-xs font-semibold text-white whitespace-nowrap transition-colors hover:bg-[#115E59] disabled:cursor-not-allowed disabled:bg-slate-300 cursor-pointer"
+                className="rounded-lg bg-[#B83227] px-4 py-2 text-xs font-semibold text-white whitespace-nowrap transition-colors hover:bg-[#96261D] disabled:cursor-not-allowed disabled:bg-slate-300 cursor-pointer"
               >
                 Check Comprehension Answers
               </button>
@@ -1060,7 +1060,7 @@ export function ReadingLibraryView({
               type="button"
               disabled={!prevReading}
               onClick={() => prevReading && handleSelectStory(prevReading)}
-              className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-[#0F172A] transition-colors hover:border-slate-400 disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-[#101418] transition-colors hover:border-slate-400 disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               {prevReading
@@ -1072,7 +1072,7 @@ export function ReadingLibraryView({
               <button
                 type="button"
                 onClick={() => handleSelectStory(nextReading)}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#0F172A] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#0F766E] cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#101418] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#B83227] cursor-pointer"
               >
                 Next Tougher Story (#{nextReading.storyNumber})
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -1089,13 +1089,13 @@ export function ReadingLibraryView({
                   const firstNext = getReadingsForHskLevel(nextBand)[0];
                   if (firstNext) setSelectedReadingId(firstNext.id);
                 }}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#0F766E] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#115E59] cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#B83227] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#96261D] cursor-pointer"
               >
                 Advance to {formatHskBandLabel(selectedHskLevel + 1)} Story #1
                 <ArrowRight className="h-3.5 w-3.5" />
               </button>
             ) : (
-              <span className="font-mono text-xs font-semibold text-[#0F766E]">
+              <span className="font-mono text-xs font-semibold text-[#B83227]">
                 Final Mastery Story (#100 of 100)
               </span>
             )}
@@ -1105,13 +1105,13 @@ export function ReadingLibraryView({
         {/* Right: Clickable Word Inspector & Unfamiliar Vocabulary Tracker */}
         <aside
           aria-label="Vocabulary inspector and unfamiliar words"
-          className="bg-[#F8FAFC] p-5 sm:p-6 lg:col-span-4"
+          className="bg-[#F4F5F4] p-5 sm:p-6 lg:col-span-4"
         >
           <div className="lg:sticky lg:top-20">
             {/* Selected Word Inspector */}
             <div className="rounded-xl border border-slate-200 bg-white p-5">
               <div className="flex items-center justify-between text-xs text-slate-500">
-                <span className="font-semibold text-[#0F172A]">Word Inspector</span>
+                <span className="font-semibold text-[#101418]">Word Inspector</span>
                 <span>Click any word in the story</span>
               </div>
 
@@ -1119,10 +1119,10 @@ export function ReadingLibraryView({
                 <div className="mt-4">
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <div className="font-hanzi text-3xl font-bold text-[#0F172A]">
+                      <div className="font-hanzi text-3xl font-bold text-[#101418]">
                         {selectedToken.text}
                       </div>
-                      <div className="mt-1 font-mono text-sm font-medium text-[#0F766E]">
+                      <div className="mt-1 font-mono text-sm font-medium text-[#B83227]">
                         {selectedToken.pinyin}
                       </div>
                     </div>
@@ -1130,7 +1130,7 @@ export function ReadingLibraryView({
                       type="button"
                       onClick={() => void speakMandarin(selectedToken.text, 0.9)}
                       aria-label={`Pronounce ${selectedToken.text}`}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-[#F8FAFC] px-3 py-2 text-xs font-semibold text-[#0F172A] hover:border-[#0F766E] hover:text-[#0F766E] cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-[#F4F5F4] px-3 py-2 text-xs font-semibold text-[#101418] hover:border-[#B83227] hover:text-[#B83227] cursor-pointer"
                     >
                       <Volume2 className="h-3.5 w-3.5" />
                       Listen
@@ -1152,7 +1152,7 @@ export function ReadingLibraryView({
                       className={
                         selectedTokenUnfamiliar
                           ? 'font-semibold text-amber-700'
-                          : 'font-semibold text-[#0F766E]'
+                          : 'font-semibold text-[#B83227]'
                       }
                     >
                       {selectedTokenUnfamiliar ? 'Unfamiliar' : 'Familiar / Known'}
@@ -1165,7 +1165,7 @@ export function ReadingLibraryView({
                       <button
                         type="button"
                         onClick={() => handleMarkWordKnown(selectedToken.text)}
-                        className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#0F766E] px-3 py-2 text-xs font-semibold text-white whitespace-nowrap hover:bg-[#115E59] cursor-pointer"
+                        className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#B83227] px-3 py-2 text-xs font-semibold text-white whitespace-nowrap hover:bg-[#96261D] cursor-pointer"
                       >
                         <Check className="h-3.5 w-3.5" />
                         Mark as Known
@@ -1191,11 +1191,11 @@ export function ReadingLibraryView({
                             onAddSavedChars(selectedTokenChars);
                           }
                         }}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-[#0F172A] whitespace-nowrap hover:bg-slate-50 cursor-pointer"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-[#101418] whitespace-nowrap hover:bg-slate-50 cursor-pointer"
                       >
                         {selectedTokenChars.every((ch) => savedCharSet.has(ch)) ? (
                           <>
-                            <BookmarkCheck className="h-3.5 w-3.5 text-[#0F766E]" />
+                            <BookmarkCheck className="h-3.5 w-3.5 text-[#B83227]" />
                             In Vault
                           </>
                         ) : (
@@ -1220,7 +1220,7 @@ export function ReadingLibraryView({
                             key={ch}
                             type="button"
                             onClick={() => onOpenChar(ch)}
-                            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-[#F8FAFC] px-2.5 py-1 font-hanzi text-sm font-semibold text-[#0F172A] hover:border-[#0F766E] hover:text-[#0F766E] cursor-pointer"
+                            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-[#F4F5F4] px-2.5 py-1 font-hanzi text-sm font-semibold text-[#101418] hover:border-[#B83227] hover:text-[#B83227] cursor-pointer"
                           >
                             {ch}
                             <BookOpen className="h-3 w-3 text-slate-400" />
@@ -1241,10 +1241,10 @@ export function ReadingLibraryView({
             {/* Unfamiliar Vocabulary List */}
             <div className="mt-5 rounded-xl border border-slate-200 bg-white p-5">
               <div className="flex items-center justify-between gap-2">
-                <h4 className="text-xs font-bold text-[#0F172A]">
+                <h4 className="text-xs font-bold text-[#101418]">
                   Unfamiliar Words ({coverage.unfamiliarUniqueWords})
                 </h4>
-                <span className="font-mono text-[11px] text-[#0F766E] tabular-nums">
+                <span className="font-mono text-[11px] text-[#B83227] tabular-nums">
                   {coverage.knownPercentage}% known
                 </span>
               </div>
@@ -1252,7 +1252,7 @@ export function ReadingLibraryView({
               {/* Coverage Bar */}
               <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
                 <div
-                  className="h-full rounded-full bg-[#0F766E] transition-all"
+                  className="h-full rounded-full bg-[#B83227] transition-all"
                   style={{ width: `${coverage.knownPercentage}%` }}
                 />
               </div>
@@ -1279,10 +1279,10 @@ export function ReadingLibraryView({
                           className="min-w-0 flex-1 text-left cursor-pointer"
                         >
                           <div className="flex items-baseline gap-2">
-                            <span className="font-hanzi text-sm font-bold text-[#0F172A]">
+                            <span className="font-hanzi text-sm font-bold text-[#101418]">
                               {tok.text}
                             </span>
-                            <span className="font-mono text-[11px] text-[#0F766E]">
+                            <span className="font-mono text-[11px] text-[#B83227]">
                               {tok.pinyin}
                             </span>
                           </div>
@@ -1292,7 +1292,7 @@ export function ReadingLibraryView({
                           type="button"
                           onClick={() => handleMarkWordKnown(tok.text)}
                           aria-label={`Mark ${tok.text} as known`}
-                          className="shrink-0 rounded-md border border-slate-200 px-2 py-1 text-[11px] font-medium text-slate-600 hover:border-[#0F766E] hover:text-[#0F766E] cursor-pointer"
+                          className="shrink-0 rounded-md border border-slate-200 px-2 py-1 text-[11px] font-medium text-slate-600 hover:border-[#B83227] hover:text-[#B83227] cursor-pointer"
                         >
                           Know
                         </button>
@@ -1303,12 +1303,12 @@ export function ReadingLibraryView({
                   <button
                     type="button"
                     onClick={handleSaveUnfamiliarToVault}
-                    className="mt-3 w-full rounded-lg border border-slate-200 bg-[#F8FAFC] px-3 py-2 text-xs font-semibold text-[#0F172A] transition-colors hover:border-[#0F766E] hover:text-[#0F766E] cursor-pointer"
+                    className="mt-3 w-full rounded-lg border border-slate-200 bg-[#F4F5F4] px-3 py-2 text-xs font-semibold text-[#101418] transition-colors hover:border-[#B83227] hover:text-[#B83227] cursor-pointer"
                   >
                     Save Unfamiliar Words to Vault
                   </button>
                   {vaultSavedFeedback && (
-                    <p className="mt-2 text-[11px] font-medium text-[#0F766E]">
+                    <p className="mt-2 text-[11px] font-medium text-[#B83227]">
                       {vaultSavedFeedback}
                     </p>
                   )}
@@ -1322,7 +1322,7 @@ export function ReadingLibraryView({
                     activeReading.sentences.map((s) => sentenceTokensToChinese(s.tokens)).join('')
                   )
                 }
-                className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#0F172A] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-slate-800 cursor-pointer"
+                className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#101418] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-slate-800 cursor-pointer"
               >
                 <PenLine className="h-3.5 w-3.5" />
                 Practice Writing This Passage

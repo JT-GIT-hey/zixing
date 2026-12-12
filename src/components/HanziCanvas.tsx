@@ -163,11 +163,11 @@ export const HanziCanvas = forwardRef<HanziCanvasHandle, HanziCanvasProps>(
           padding: Math.round(size * 0.09),
           showOutline,
           showCharacter: mode !== 'quiz',
-          strokeColor: '#0F172A',
-          radicalColor: highlightRadical ? '#0F766E' : '#0F172A',
-          outlineColor: '#CBD5E1',
-          drawingColor: '#0F172A',
-          highlightColor: '#0F766E',
+          strokeColor: '#101418',
+          radicalColor: highlightRadical ? '#B83227' : '#101418',
+          outlineColor: '#D1D5DB',
+          drawingColor: '#101418',
+          highlightColor: '#B83227',
           drawingWidth: Math.max(14, Math.round(size * 0.085)),
           strokeAnimationSpeed: speed,
           delayBetweenStrokes: Math.max(120, Math.round(320 / speed)),
@@ -264,7 +264,7 @@ export const HanziCanvas = forwardRef<HanziCanvasHandle, HanziCanvasProps>(
         {loadError && (
           <div className="absolute inset-0 z-20 flex items-center justify-center bg-white/95">
             <span
-              className="font-hanzi text-[#0F172A]"
+              className="font-hanzi text-[#101418]"
               style={{ fontSize: Math.round(size * 0.62), lineHeight: 1 }}
             >
               {char}
@@ -392,10 +392,10 @@ export function StrokeSequenceStrip({
               ))}
               {/* Completed strokes in slate ink */}
               {data.strokes.slice(0, stepIdx).map((pathD, j) => (
-                <path key={`p-${j}`} d={pathD} fill="#0F172A" />
+                <path key={`p-${j}`} d={pathD} fill="#101418" />
               ))}
               {/* Current step stroke in imperial jade */}
-              <path d={data.strokes[stepIdx]} fill="#0F766E" />
+              <path d={data.strokes[stepIdx]} fill="#B83227" />
             </g>
           </svg>
         </div>
